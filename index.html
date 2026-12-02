@@ -247,6 +247,21 @@
       .skills-map { margin-top:40px; }
     }
     @media print { .growing-projects,.skills-map { break-inside:avoid; } }
+
+    .kmeans-overview { display:grid; grid-template-columns:144px minmax(0,1fr); gap:20px; align-items:start; }
+    .kmeans-preview {
+      width:100%; aspect-ratio:1356 / 1027; border-radius:6px;
+      background-image:url("assets/kmeans-rabanales.webp");
+      background-size:151.032448% 140.993184%;
+      background-position:16.184971% 55.106888%;
+      background-repeat:no-repeat;
+    }
+    .kmeans-overview .description { margin-top:8px; }
+    .kmeans-method { display:inline-block; margin-top:12px; color:var(--green); font-size:12px; }
+    @media(max-width:520px) {
+      .kmeans-overview { grid-template-columns:1fr; gap:14px; }
+      .kmeans-preview { max-width:220px; }
+    }
   </style>
 </head>
 <body>
@@ -320,6 +335,20 @@
             </div>
             <p class="description" data-i18n="gisDescription">Spatial analysis with QGIS to map nitrate pollution risk areas, watercourse buffer zones and hedgerows, supporting water protection and biodiversity conservation on farms.</p>
             <span class="project-cta"><span data-i18n="map">View map · PDF</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+          </a>
+        </article>
+        <article class="project-wide">
+          <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
+            <div class="project-meta"><span data-i18n="kmeansCategory">QGIS · Python · Spyder · K-means</span></div>
+            <div class="kmeans-overview">
+              <div class="kmeans-preview" aria-hidden="true"></div>
+              <div>
+                <h3 data-i18n="kmeansTitle">Agricultural field zoning with K-means</h3>
+                <p class="description" data-i18n="kmeansDescription">From geographic data to management zones: topographic data processing in QGIS, exploratory analysis in Python with Spyder, then unsupervised K-means clustering to identify two zones with distinct characteristics.</p>
+                <span class="kmeans-method" data-i18n="kmeansMethod">Unsupervised clustering</span>
+              </div>
+            </div>
+            <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
           </a>
         </article>
       </div>
@@ -432,7 +461,13 @@
     "agtechTitle": "AgTech and data",
     "agtechDescription": "Python, QGIS, remote sensing and decision support tools.",
     "riskTitle": "Agricultural risk management",
-    "riskDescription": "Identifying hazards, assessing losses and preparing insurance claim files."
+    "riskDescription": "Identifying hazards, assessing losses and preparing insurance claim files.",
+    "kmeansCategory": "QGIS · Python · Spyder · K-means",
+    "kmeansTitle": "Agricultural field zoning with K-means",
+    "kmeansDescription": "From geographic data to management zones: topographic data processing in QGIS, exploratory analysis in Python with Spyder, then unsupervised K-means clustering to identify two zones with distinct characteristics.",
+    "kmeansReport": "View workflow and map · PDF",
+    "kmeansLabel": "Open the K-means zoning workflow and map (PDF in English, opens in a new tab)",
+    "kmeansMethod": "Unsupervised clustering"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -478,7 +513,13 @@
     "agtechTitle": "AgTech et données",
     "agtechDescription": "Python, QGIS, télédétection et outils d’aide à la décision.",
     "riskTitle": "Risques agricoles",
-    "riskDescription": "Identification des aléas, estimation des pertes et préparation de dossiers de sinistres."
+    "riskDescription": "Identification des aléas, estimation des pertes et préparation de dossiers de sinistres.",
+    "kmeansCategory": "QGIS · Python · Spyder · K-means",
+    "kmeansTitle": "Zonage d’une parcelle agricole par K-means",
+    "kmeansDescription": "Des données géographiques aux zones de gestion : traitement des données topographiques sous QGIS, analyse exploratoire en Python avec Spyder, puis classification non supervisée par K-means pour identifier deux zones aux caractéristiques distinctes.",
+    "kmeansReport": "Voir le schéma et la carte · PDF",
+    "kmeansLabel": "Ouvrir le schéma et la carte du zonage par K-means (PDF en français, nouvel onglet)",
+    "kmeansMethod": "Classification non supervisée"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -524,7 +565,13 @@
     "agtechTitle": "AgTech y datos",
     "agtechDescription": "Python, QGIS, teledetección y herramientas de apoyo a la toma de decisiones.",
     "riskTitle": "Gestión de riesgos agrícolas",
-    "riskDescription": "Identificación de riesgos, estimación de pérdidas y preparación de expedientes de siniestros."
+    "riskDescription": "Identificación de riesgos, estimación de pérdidas y preparación de expedientes de siniestros.",
+    "kmeansCategory": "QGIS · Python · Spyder · K-means",
+    "kmeansTitle": "Zonificación de una parcela agrícola con K-means",
+    "kmeansDescription": "De los datos geográficos a las zonas de manejo: tratamiento de datos topográficos en QGIS, análisis exploratorio en Python con Spyder y agrupamiento no supervisado mediante K-means para identificar dos zonas con características distintas.",
+    "kmeansReport": "Ver el esquema y el mapa · PDF",
+    "kmeansLabel": "Abrir el esquema y el mapa de zonificación con K-means (PDF en español, nueva pestaña)",
+    "kmeansMethod": "Agrupamiento no supervisado"
   }
 };
       const root = document.documentElement;
@@ -578,6 +625,7 @@
         languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
         document.title = 'Naïm HAMIDI — ' + text.role;
         document.querySelector('meta[name="description"]').content = 'Naïm Hamidi — ' + text.role + '. ' + text.slogan1 + ' ' + text.slogan2 + ' ' + text.availability + '.';
+        document.querySelector('#kmeans-project-link').href = 'assets/Kmeans_Rabanales_' + language.toUpperCase() + '.pdf';
         renderSkill();
         updateThemeLabel();
       }
