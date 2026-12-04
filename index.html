@@ -7,6 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fdfdfb">
   <title>Naïm HAMIDI — Agricultural Engineer · AgTech</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&amp;display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23213830'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E">
   <!-- Apply the saved theme before painting, to avoid a flash of the wrong theme. -->
   <script>
@@ -262,6 +263,54 @@
       .kmeans-overview { grid-template-columns:1fr; gap:14px; }
       .kmeans-preview { max-width:220px; }
     }
+
+    /* Project categories, handwritten on the field notebook. */
+    .projects .project-grid { grid-template-columns:minmax(0,1fr); gap:34px; }
+    .project-category { min-width:0; }
+    .projects .category-heading {
+      margin:0 0 16px; color:var(--green);
+      font-family:"Caveat","Segoe Print","Bradley Hand",cursive;
+      font-size:1.875rem; line-height:1.2; font-weight:600; letter-spacing:0;
+    }
+    .category-heading>span {
+      display:inline-block; position:relative; isolation:isolate;
+      max-width:calc(100% - 6px); padding:0 5px 10px 2px;
+      transform:rotate(-.8deg);
+    }
+    .category-heading>span::before {
+      content:""; position:absolute; z-index:-1;
+      left:0; right:0; bottom:8px; height:9px; background:var(--badge);
+      clip-path:polygon(1% 25%,97% 0,100% 68%,3% 100%);
+    }
+    .category-heading>span::after {
+      content:""; position:absolute; pointer-events:none;
+      left:1px; right:-3px; bottom:2px; height:5px;
+      border-top:2px solid currentColor; border-bottom:1px solid currentColor;
+      border-radius:48% 35% 45% 28%; transform:rotate(.5deg); opacity:.7;
+    }
+    #category-environment>span { transform:rotate(.5deg); }
+    #category-decision>span { transform:rotate(-.4deg); }
+    .project-title { margin:0 0 14px; font-size:1.125rem; line-height:1.4; font-weight:600; letter-spacing:-.3px; }
+    .project-facts { margin:0 0 20px; display:grid; grid-template-columns:78px minmax(0,1fr); gap:5px 10px; }
+    .project-facts dt { color:var(--muted); font-size:.75rem; }
+    .project-facts dd { margin:0; font-size:.75rem; overflow-wrap:anywhere; }
+    .project-presentation { display:grid; align-items:start; gap:20px; }
+    .project-with-image { grid-template-columns:150px minmax(0,1fr); }
+    .project-with-icon { grid-template-columns:48px minmax(0,1fr); gap:16px; }
+    .project-category .description { margin:0; font-size:.875rem; }
+    .project-category .project-cta { margin-top:20px; }
+    .project-map-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:10px; background:var(--badge); color:var(--green); }
+    .project-map-icon svg { width:24px; height:24px; }
+    @media(max-width:520px) {
+      .projects .category-heading { font-size:1.625rem; }
+      .project-with-image { grid-template-columns:1fr; gap:14px; }
+      .project-category .kmeans-preview { width:100%; max-width:220px; }
+      .project-with-icon { grid-template-columns:40px minmax(0,1fr); gap:12px; }
+      .project-map-icon { width:40px; height:40px; }
+      .project-facts { grid-template-columns:1fr; gap:0; }
+      .project-facts dd+dt { margin-top:6px; }
+    }
+    @media print { .project-category { break-inside:avoid; } }
   </style>
 </head>
 <body>
@@ -297,46 +346,55 @@
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-grid">
-        <!-- PROJECT 1 — Environmental self-assessment -->
-        <article class="project-wide">
-          <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Environmental Self-Assessment (opens in a new tab)">
-            <div class="project-meta"><span data-i18n="assessment">Self-assessment</span><span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11m0 5C5 17 3 12 4 7c5 0 8 3 8 7m0-2c0-6 4-9 9-9 0 6-3 10-9 10"/></svg></span></div>
-            <div class="project-top">
-              <h3 data-i18n="envTitle">Environmental Self-Assessment</h3>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </div>
-            <p class="description" data-i18n="envDescription">A guided questionnaire helping farmers review environmental requirements and identify points to check on their farm.</p>
-            <span class="project-cta"><span data-i18n="explore">Explore project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
-          </a>
-        </article>
-
-        <div class="mobile-drawing between" aria-hidden="true"><div class="sketch screen"></div></div>
-        <!-- PROJECT 2 — QGIS mapping -->
-        <article class="project-wide">
-          <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
-            <div class="project-meta"><span data-i18n="gis">QGIS · Spatial analysis</span><span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></span></div>
-            <div class="project-top">
-              <h3 data-i18n="gisTitle">Spatial Analysis of Nitrate Pollution Risk Areas and Biodiversity Feature Conservation on Farms</h3>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </div>
-            <p class="description" data-i18n="gisDescription">Spatial analysis with QGIS to map nitrate pollution risk areas, watercourse buffer zones and hedgerows, supporting water protection and biodiversity conservation on farms.</p>
-            <span class="project-cta"><span data-i18n="map">View map · PDF</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
-          </a>
-        </article>
-        <article class="project-wide">
-          <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
-            <div class="project-meta"><span data-i18n="kmeansCategory">QGIS · Python · Spyder · K-means</span></div>
-            <div class="kmeans-overview">
-              <div class="kmeans-preview" aria-hidden="true"></div>
-              <div>
-                <h3 data-i18n="kmeansTitle">Agricultural field zoning with K-means</h3>
-                <p class="description" data-i18n="kmeansDescription">From geographic data to management zones: topographic data processing in QGIS, exploratory analysis in Python with Spyder, then unsupervised K-means clustering to identify two zones with distinct characteristics.</p>
-                <span class="kmeans-method" data-i18n="kmeansMethod">Unsupervised clustering</span>
+        <section class="project-category" aria-labelledby="category-precision">
+          <h3 class="category-heading" id="category-precision"><span data-i18n="categoryPrecision">Precision agriculture</span></h3>
+          <article>
+            <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
+              <h4 class="project-title" data-i18n="kmeansTitle">Agricultural field zoning with K-means</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</dd>
+            </dl>
+              <div class="project-presentation project-with-image">
+                <div class="kmeans-preview" aria-hidden="true"></div>
+                <p class="description" data-i18n="kmeansDescription">Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.</p>
               </div>
-            </div>
-            <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
-          </a>
-        </article>
+              <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
+            </a>
+          </article>
+        </section>
+        <div class="mobile-drawing between" aria-hidden="true"><div class="sketch screen"></div></div>
+        <section class="project-category" aria-labelledby="category-environment">
+          <h3 class="category-heading" id="category-environment"><span data-i18n="categoryEnvironment">Environment and biodiversity</span></h3>
+          <article>
+            <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
+              <h4 class="project-title" data-i18n="gisTitle">Nitrate risks and biodiversity conservation</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="gisTools">QGIS</dd>
+            </dl>
+              <div class="project-presentation project-with-icon">
+                <span class="project-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></span>
+                <p class="description" data-i18n="gisDescription">Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.</p>
+              </div>
+              <span class="project-cta" data-i18n="map">View map · PDF</span>
+            </a>
+          </article>
+        </section>
+        <section class="project-category" aria-labelledby="category-decision">
+          <h3 class="category-heading" id="category-decision"><span data-i18n="categoryDecision">Advice and decision support</span></h3>
+          <article>
+            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Environmental Self-Assessment (opens in a new tab)">
+              <h4 class="project-title" data-i18n="envTitle">Environmental Self-Assessment</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="envMethods">Guided questionnaire · Decision rules</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="envTools">HTML · CSS · JavaScript</dd>
+            </dl>
+              <p class="description" data-i18n="envDescription">Help farmers review environmental requirements and identify points to check on their farm.</p>
+              <span class="project-cta" data-i18n="envReport">Explore the tool</span>
+            </a>
+          </article>
+        </section>
       </div>
       <section class="growing-projects" aria-labelledby="growing-title">
         <div class="field-sign" aria-hidden="true">
@@ -414,10 +472,10 @@
     "explore": "Explore project",
     "assessment": "Self-assessment",
     "envTitle": "Environmental Self-Assessment",
-    "envDescription": "A guided questionnaire helping farmers review environmental requirements and identify points to check on their farm.",
+    "envDescription": "Help farmers review environmental requirements and identify points to check on their farm.",
     "gis": "QGIS · Spatial analysis",
-    "gisTitle": "Spatial Analysis of Nitrate Pollution Risk Areas and Biodiversity Feature Conservation on Farms",
-    "gisDescription": "Spatial analysis with QGIS to map nitrate pollution risk areas, watercourse buffer zones and hedgerows, supporting water protection and biodiversity conservation on farms.",
+    "gisTitle": "Nitrate risks and biodiversity conservation",
+    "gisDescription": "Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.",
     "map": "View map · PDF",
     "languageLabel": "Choose a language",
     "lightMode": "Switch to light mode",
@@ -447,10 +505,22 @@
     "riskDescription": "Identifying hazards, assessing losses and preparing insurance claim files.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
     "kmeansTitle": "Agricultural field zoning with K-means",
-    "kmeansDescription": "From geographic data to management zones: topographic data processing in QGIS, exploratory analysis in Python with Spyder, then unsupervised K-means clustering to identify two zones with distinct characteristics.",
+    "kmeansDescription": "Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.",
     "kmeansReport": "View workflow and map · PDF",
     "kmeansLabel": "Open the K-means zoning workflow and map (PDF in English, opens in a new tab)",
-    "kmeansMethod": "Unsupervised clustering"
+    "kmeansMethod": "Unsupervised clustering",
+    "categoryPrecision": "Precision agriculture",
+    "categoryEnvironment": "Environment and biodiversity",
+    "categoryDecision": "Advice and decision support",
+    "methodsLabel": "Methods",
+    "toolsLabel": "Tools",
+    "kmeansMethods": "Descriptive statistics · Unsupervised clustering",
+    "kmeansTools": "QGIS · Python · Spyder · scikit-learn",
+    "gisMethods": "Spatial analysis · Layer overlay · Buffer zones",
+    "gisTools": "QGIS",
+    "envMethods": "Guided questionnaire · Decision rules",
+    "envTools": "HTML · CSS · JavaScript",
+    "envReport": "Explore the tool"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -463,10 +533,10 @@
     "explore": "Découvrir le projet",
     "assessment": "Autodiagnostic",
     "envTitle": "Autodiagnostic environnemental",
-    "envDescription": "Un questionnaire guidé pour aider les agriculteurs à faire le point sur les exigences environnementales et à identifier les points à vérifier sur leur exploitation.",
+    "envDescription": "Aider les agriculteurs à faire le point sur les exigences environnementales et à identifier les points à vérifier sur leur exploitation.",
     "gis": "QGIS · Analyse spatiale",
-    "gisTitle": "Analyse spatiale des zones à risque de pollution par les nitrates et préservation des éléments de biodiversité sur les exploitations agricoles",
-    "gisDescription": "Analyse spatiale avec QGIS pour cartographier les zones à risque de pollution par les nitrates, les zones tampons des cours d’eau et les haies, afin de contribuer à la protection de l’eau et de la biodiversité.",
+    "gisTitle": "Risques nitrates et préservation de la biodiversité",
+    "gisDescription": "Cartographier les secteurs à risque de pollution par les nitrates et les éléments de biodiversité pour accompagner la protection de l’eau et des habitats.",
     "map": "Voir la carte · PDF",
     "languageLabel": "Choisir une langue",
     "lightMode": "Activer le mode clair",
@@ -496,10 +566,22 @@
     "riskDescription": "Identification des aléas, estimation des pertes et préparation de dossiers de sinistres.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
     "kmeansTitle": "Zonage d’une parcelle agricole par K-means",
-    "kmeansDescription": "Des données géographiques aux zones de gestion : traitement des données topographiques sous QGIS, analyse exploratoire en Python avec Spyder, puis classification non supervisée par K-means pour identifier deux zones aux caractéristiques distinctes.",
+    "kmeansDescription": "Transformer des données topographiques en deux zones de gestion aux caractéristiques distinctes, pour mieux comprendre la variabilité de la parcelle.",
     "kmeansReport": "Voir le schéma et la carte · PDF",
     "kmeansLabel": "Ouvrir le schéma et la carte du zonage par K-means (PDF en français, nouvel onglet)",
-    "kmeansMethod": "Classification non supervisée"
+    "kmeansMethod": "Classification non supervisée",
+    "categoryPrecision": "Agriculture de précision",
+    "categoryEnvironment": "Environnement et biodiversité",
+    "categoryDecision": "Conseil et aide à la décision",
+    "methodsLabel": "Méthodes",
+    "toolsLabel": "Outils",
+    "kmeansMethods": "Statistiques descriptives · Classification non supervisée",
+    "kmeansTools": "QGIS · Python · Spyder · scikit-learn",
+    "gisMethods": "Analyse spatiale · Croisement de couches · Zones tampons",
+    "gisTools": "QGIS",
+    "envMethods": "Questionnaire guidé · Règles de décision",
+    "envTools": "HTML · CSS · JavaScript",
+    "envReport": "Découvrir l’outil"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -512,10 +594,10 @@
     "explore": "Ver el proyecto",
     "assessment": "Autoevaluación",
     "envTitle": "Autoevaluación ambiental",
-    "envDescription": "Un cuestionario guiado que ayuda a los agricultores a revisar los requisitos ambientales e identificar los aspectos que deben comprobar en su explotación.",
+    "envDescription": "Ayudar a los agricultores a revisar los requisitos ambientales e identificar los aspectos que deben comprobar en su explotación.",
     "gis": "QGIS · Análisis espacial",
-    "gisTitle": "Análisis espacial de zonas de riesgo de contaminación por nitratos y conservación de elementos de biodiversidad en explotaciones agrícolas",
-    "gisDescription": "Análisis espacial con QGIS para cartografiar zonas de riesgo de contaminación por nitratos, franjas de protección de cursos de agua y setos, contribuyendo a la protección del agua y la biodiversidad.",
+    "gisTitle": "Riesgos por nitratos y conservación de la biodiversidad",
+    "gisDescription": "Cartografiar las zonas de riesgo de contaminación por nitratos y los elementos de biodiversidad para apoyar la protección del agua y de los hábitats.",
     "map": "Ver el mapa · PDF",
     "languageLabel": "Elegir idioma",
     "lightMode": "Activar el modo claro",
@@ -545,10 +627,22 @@
     "riskDescription": "Identificación de riesgos, estimación de pérdidas y preparación de expedientes de siniestros.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
     "kmeansTitle": "Zonificación de una parcela agrícola con K-means",
-    "kmeansDescription": "De los datos geográficos a las zonas de manejo: tratamiento de datos topográficos en QGIS, análisis exploratorio en Python con Spyder y agrupamiento no supervisado mediante K-means para identificar dos zonas con características distintas.",
+    "kmeansDescription": "Transformar datos topográficos en dos zonas de manejo con características distintas para comprender mejor la variabilidad de la parcela.",
     "kmeansReport": "Ver el esquema y el mapa · PDF",
     "kmeansLabel": "Abrir el esquema y el mapa de zonificación con K-means (PDF en español, nueva pestaña)",
-    "kmeansMethod": "Agrupamiento no supervisado"
+    "kmeansMethod": "Agrupamiento no supervisado",
+    "categoryPrecision": "Agricultura de precisión",
+    "categoryEnvironment": "Medio ambiente y biodiversidad",
+    "categoryDecision": "Asesoramiento y apoyo a la decisión",
+    "methodsLabel": "Métodos",
+    "toolsLabel": "Herramientas",
+    "kmeansMethods": "Estadística descriptiva · Agrupamiento no supervisado",
+    "kmeansTools": "QGIS · Python · Spyder · scikit-learn",
+    "gisMethods": "Análisis espacial · Superposición de capas · Zonas de protección",
+    "gisTools": "QGIS",
+    "envMethods": "Cuestionario guiado · Reglas de decisión",
+    "envTools": "HTML · CSS · JavaScript",
+    "envReport": "Descubrir la herramienta"
   }
 };
       const root = document.documentElement;
