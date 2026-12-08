@@ -311,6 +311,12 @@
       .project-facts dd+dt { margin-top:6px; }
     }
     @media print { .project-category { break-inside:avoid; } }
+
+    .project-category>article+article { margin-top:16px; }
+    .looker-preview { display:block; width:100%; height:auto; border-radius:6px; }
+    .project-note { margin-top:12px; color:var(--muted); font-size:.75rem; }
+    @media(max-width:520px) { .looker-preview { max-width:220px; } }
+    .looker-actions { display:flex; flex-wrap:wrap; gap:0 20px; }
   </style>
 </head>
 <body>
@@ -383,6 +389,24 @@
         </section>
         <section class="project-category" aria-labelledby="category-decision">
           <h3 class="category-heading" id="category-decision"><span data-i18n="categoryDecision">Advice and decision support</span></h3>
+          <article>
+            <div class="project-card" id="looker-project">
+              <h4 class="project-title" data-i18n="lookerTitle">Olive irrigation needs: an interactive dashboard</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="lookerMethods">Data cleaning · Descriptive analysis · Water balance · Cost simulation</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="lookerTools">Looker Studio · Python (pandas) · QGIS</dd>
+              </dl>
+              <div class="project-presentation project-with-image">
+                <img class="looker-preview" src="assets/looker-olivar-preview.png" alt="" width="1060" height="597" loading="lazy">
+                <p class="description" data-i18n="lookerDescription">Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.</p>
+              </div>
+              <span class="project-note" data-i18n="lookerNote">Historical analysis · Cost simulation for a fictional case study</span>
+              <div class="looker-actions">
+                <a class="project-cta" id="looker-preview-link" href="assets/Looker_Olivar_Cordoba_Jaen_ES.pdf" target="_blank" rel="noopener noreferrer" data-i18n="lookerPreview" data-i18n-aria="lookerPreviewLabel" aria-label="View the four-page Looker project PDF (in Spanish, opens in a new tab)">View preview · PDF in Spanish</a>
+                <a class="project-cta" id="looker-project-link" href="https://datastudio.google.com/reporting/47932155-087a-4a59-a84e-d5882f1327db" target="_blank" rel="noopener noreferrer" data-i18n="lookerReport" data-i18n-aria="lookerLabel" aria-label="Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)">Explore the dashboard · ES</a>
+              </div>
+            </div>
+          </article>
           <article>
             <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Environmental Self-Assessment (opens in a new tab)">
               <h4 class="project-title" data-i18n="envTitle">Environmental Self-Assessment</h4>
@@ -520,7 +544,16 @@
     "gisTools": "QGIS",
     "envMethods": "Guided questionnaire · Decision rules",
     "envTools": "HTML · CSS · JavaScript",
-    "envReport": "Explore the tool"
+    "envReport": "Explore the tool",
+    "lookerTitle": "Olive irrigation needs: an interactive dashboard",
+    "lookerMethods": "Data cleaning · Descriptive analysis · Water balance · Cost simulation",
+    "lookerTools": "Looker Studio · Python (pandas) · QGIS",
+    "lookerDescription": "Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.",
+    "lookerNote": "Historical analysis · Cost simulation for a fictional case study",
+    "lookerReport": "Explore the dashboard · ES",
+    "lookerLabel": "Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)",
+    "lookerPreview": "View preview · PDF in Spanish",
+    "lookerPreviewLabel": "View the four-page Looker project PDF (in Spanish, opens in a new tab)"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -581,7 +614,16 @@
     "gisTools": "QGIS",
     "envMethods": "Questionnaire guidé · Règles de décision",
     "envTools": "HTML · CSS · JavaScript",
-    "envReport": "Découvrir l’outil"
+    "envReport": "Découvrir l’outil",
+    "lookerTitle": "Besoins d’irrigation de l’olivier : un tableau de bord interactif",
+    "lookerMethods": "Nettoyage des données · Analyse descriptive · Bilan hydrique · Simulation de coûts",
+    "lookerTools": "Looker Studio · Python (pandas) · QGIS",
+    "lookerDescription": "Analyser les données agroclimatiques de Cordoue et Jaén (2002–2025) pour estimer les besoins d’irrigation de l’olivier, comparer les années sèches et humides et simuler le coût de l’eau.",
+    "lookerNote": "Analyse historique · Simulation économique sur un cas fictif",
+    "lookerReport": "Explorer le tableau de bord · ES",
+    "lookerLabel": "Ouvrir le tableau de bord Looker Studio sur l’irrigation de l’olivier (en espagnol, nouvel onglet)",
+    "lookerPreview": "Voir l’aperçu · PDF en espagnol",
+    "lookerPreviewLabel": "Consulter les quatre pages du projet Looker en PDF (en espagnol, nouvel onglet)"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -642,7 +684,16 @@
     "gisTools": "QGIS",
     "envMethods": "Cuestionario guiado · Reglas de decisión",
     "envTools": "HTML · CSS · JavaScript",
-    "envReport": "Descubrir la herramienta"
+    "envReport": "Descubrir la herramienta",
+    "lookerTitle": "Necesidades de riego del olivar: un cuadro de mando interactivo",
+    "lookerMethods": "Limpieza de datos · Análisis descriptivo · Balance hídrico · Simulación de costes",
+    "lookerTools": "Looker Studio · Python (pandas) · QGIS",
+    "lookerDescription": "Analizar los datos agroclimáticos de Córdoba y Jaén (2002–2025) para estimar las necesidades de riego del olivar, comparar años secos y húmedos y simular el coste del agua.",
+    "lookerNote": "Análisis histórico · Simulación económica de un caso ficticio",
+    "lookerReport": "Explorar el cuadro de mando · ES",
+    "lookerLabel": "Abrir el cuadro de mando de Looker Studio sobre el riego del olivar (en español, nueva pestaña)",
+    "lookerPreview": "Ver el resumen · PDF en español",
+    "lookerPreviewLabel": "Consultar las cuatro páginas del proyecto Looker en PDF (en español, nueva pestaña)"
   }
 };
       const root = document.documentElement;
