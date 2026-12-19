@@ -164,3 +164,45 @@
 @media(pointer:coarse){#rv-edit label {min-height:44px}}
 @media(prefers-reduced-motion:reduce){#rv-edit .bin span {transition:none}}
 @container (max-width:320px) {#rv-edit .key {gap:4px 8px} #rv-edit .axis {font-size:11px} #rv-edit .bin span {font-size:11px} #rv-edit .review {gap:9px}}
+
+/* La Mojonera station and the Looker Studio report. */
+.flag-al {width:22px}
+#agroclima-almeria {container-type:inline-size;scroll-margin-top:24px;min-width:0;height:auto}
+#agroclima-almeria:hover {transform:none}
+#agroclima-almeria .project-facts {margin-bottom:14px}
+.climate-study {
+  margin-top:17px;padding-top:16px;border-top:1px solid var(--border);
+  display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:5%;align-items:center;
+}
+.climate-study h5 {margin:0 0 15px;color:var(--green);font:600 1.58rem/1.12 "Caveat","Segoe Print",cursive}
+.climate-study ol {margin:0;padding:0;list-style:none}
+.climate-study li {position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;line-height:1.48}
+.climate-study li:not(:last-child) {padding-bottom:15px}
+.climate-study li:not(:last-child)::after {
+  content:"";position:absolute;top:38px;bottom:4px;left:16px;border-left:1.5px dashed var(--badge-border);
+}
+.climate-study svg {fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:var(--green)}
+.climate-study li svg {width:34px;height:34px;padding:7px;background:var(--badge);border-radius:50%}
+.climate-study li strong {display:block;font-size:.83rem;font-weight:600;margin-bottom:2px}
+.climate-study li span {display:block;font-size:.8rem;color:var(--muted);text-wrap:pretty}
+.climate-pdf {display:grid;justify-items:center;gap:10px;text-align:center;border-radius:6px;line-height:1.4}
+.climate-pdf img {
+  display:block;width:100%;height:auto;border-radius:5px;border:1px solid var(--border);
+  box-shadow:0 3px 8px rgb(23 53 41 / 10%);transition:transform .18s ease;
+}
+.climate-pdf strong {display:flex;align-items:center;gap:4px;color:var(--green);font-size:.8rem;font-weight:600}
+.climate-pdf svg {width:14px;height:14px;stroke-width:2}
+.climate-pdf small {display:block;color:var(--muted);margin-top:3px;font-size:.75rem}
+.climate-pdf:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+  .climate-pdf:is(:hover,:focus-visible) img {transform:translateY(-3px)}
+}
+@container (max-width:500px) {
+  .climate-study {grid-template-columns:minmax(0,1fr);gap:18px}
+  .climate-pdf {grid-template-columns:64px minmax(0,1fr);padding:10px 12px;gap:15px;background:var(--badge);align-items:center;justify-items:start;text-align:left}
+  .climate-study h5 {font-size:1.48rem}
+  .climate-study li {gap:10px}
+}
+@media (max-width:520px) {
+  #agroclima-almeria {padding:clamp(12px,4vw,20px)}
+}

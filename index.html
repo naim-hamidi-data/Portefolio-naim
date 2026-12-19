@@ -610,6 +610,48 @@
               </div>
             </div>
           </article>
+          <article aria-labelledby="almeria-title">
+            <div class="project-card" id="agroclima-almeria">
+              <div class="project-place">
+                <span class="flag flag-es" aria-hidden="true"></span>
+                <!-- Flag of Province of Almería, EuropeanV, CC0. https://commons.wikimedia.org/wiki/File:Flag_of_Province_of_Almer%C3%ADa.svg -->
+                <img class="flag flag-al" src="assets/flag-almeria.png" width="22" height="14" alt="">
+                <span data-i18n="almeriaPlace">La Mojonera · Almería, Spain</span>
+              </div>
+              <h4 class="project-title" id="almeria-title" data-i18n="almeriaTitle">How do Almería’s greenhouses adapt to the local climate?</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="almeriaMethods">Climate data analysis · Water balance · Comparison of two decades</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd>SQL · BigQuery · Looker Studio</dd>
+              </dl>
+              <p class="description" data-i18n="almeriaDescription">Sunlight heats greenhouses in winter. In summer, shading and ventilation help prevent overheating. The study also explores how rainwater collected from greenhouse roofs can supplement irrigation during dry spells.</p>
+              <div class="climate-study">
+                <div>
+                  <h5 id="almeria-method" data-i18n="almeriaFlow">From weather records to a dashboard</h5>
+                  <ol role="list" aria-labelledby="almeria-method">
+                    <li>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.1" fill="#efb547" stroke="none"/><path d="M8 1v1.5M1 8h1.5M3 3l1 1m9-1-1 1M9 17H7a4 4 0 1 1 1.8-7.6A5.5 5.5 0 0 1 19 11a3 3 0 1 1 0 6h-3M11 16l-1 3m5-3-2 6m5-3-1 3"/></svg>
+                      <div><strong data-i18n="almeriaWeather">SIAR weather station · AL01</strong><span data-i18n="almeriaImport">Select 1,326 weekly outdoor weather records covering 25 years (2001–2025).</span></div>
+                    </li>
+                    <li>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+                      <div><strong data-i18n="almeriaSql">Data preparation in BigQuery</strong><span data-i18n="almeriaQuery">Standardise dates, identify missing values and calculate climate indicators with five SQL queries.</span></div>
+                    </li>
+                    <li>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-6m5 6V7m5 10v-4M7 7l6-4 5 5 3-3"/><circle cx="13" cy="3" r="1.75" fill="#efb547" stroke="none"/></svg>
+                      <div><strong data-i18n="almeriaCharts">Visualisation in Looker Studio</strong><span data-i18n="almeriaInterpret">Plot monthly temperature and solar radiation, identify periods of extreme heat and compare annual water balances.</span></div>
+                    </li>
+                  </ol>
+                </div>
+                <a class="climate-pdf" id="almeria-pdf" href="assets/Looker_Almeria_La_Mojonera_ES.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="almeriaPdfLabel" aria-label="Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab">
+                  <img src="assets/looker-almeria-preview.png" alt="" width="339" height="480" loading="lazy">
+                  <span>
+                    <strong><span data-i18n="almeriaOpen">View the dashboard</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></strong>
+                    <small data-i18n="almeriaPdf">PDF in Spanish</small>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
         </section>
         <section class="project-category" aria-labelledby="category-generative-ai">
           <h3 class="category-heading" id="category-generative-ai"><span data-i18n="categoryGenerative">Generative AI &amp; Prompt Engineering</span></h3>
@@ -974,7 +1016,21 @@
     "pAlmost": "11 / 12 · 91.67%",
     "pLink": "View the examples on GitHub",
     "pWineLink": "Back to the wine project",
-    "winePrompts": "Prompt examples"
+    "winePrompts": "Prompt examples",
+    "almeriaPlace": "La Mojonera · Almería, Spain",
+    "almeriaTitle": "How do Almería’s greenhouses adapt to the local climate?",
+    "almeriaMethods": "Climate data analysis · Water balance · Comparison of two decades",
+    "almeriaDescription": "Sunlight heats greenhouses in winter. In summer, shading and ventilation help prevent overheating. The study also explores how rainwater collected from greenhouse roofs can supplement irrigation during dry spells.",
+    "almeriaFlow": "From weather records to a dashboard",
+    "almeriaWeather": "SIAR weather station · AL01",
+    "almeriaImport": "Select 1,326 weekly outdoor weather records covering 25 years (2001–2025).",
+    "almeriaSql": "Data preparation in BigQuery",
+    "almeriaQuery": "Standardise dates, identify missing values and calculate climate indicators with five SQL queries.",
+    "almeriaCharts": "Visualisation in Looker Studio",
+    "almeriaInterpret": "Plot monthly temperature and solar radiation, identify periods of extreme heat and compare annual water balances.",
+    "almeriaOpen": "View the dashboard",
+    "almeriaPdf": "PDF in Spanish",
+    "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -1179,7 +1235,21 @@
     "pAlmost": "11 / 12 · 91,67 %",
     "pLink": "Voir les exemples sur GitHub",
     "pWineLink": "Revoir le projet vins",
-    "winePrompts": "Exemples de prompts"
+    "winePrompts": "Exemples de prompts",
+    "almeriaPlace": "La Mojonera · Almería, Espagne",
+    "almeriaTitle": "Comment les serres d’Almería s’adaptent-elles au climat ?",
+    "almeriaMethods": "Analyse de données climatiques · Bilan hydrique · Comparaison de deux décennies",
+    "almeriaDescription": "Le soleil chauffe les serres en hiver. En été, l’ombrage et la ventilation limitent les surchauffes. L’étude examine aussi comment la collecte des eaux de pluie sur les toits peut compléter l’irrigation en période sèche.",
+    "almeriaFlow": "Des relevés au tableau de bord",
+    "almeriaWeather": "Station météo SIAR · AL01",
+    "almeriaImport": "Sélectionner les 1 326 relevés hebdomadaires de la station extérieure sur 25 ans (2001–2025).",
+    "almeriaSql": "Nettoyage et calculs dans BigQuery",
+    "almeriaQuery": "Uniformiser les dates, repérer les données manquantes et calculer les indicateurs avec cinq requêtes SQL.",
+    "almeriaCharts": "Visualisation dans Looker Studio",
+    "almeriaInterpret": "Visualiser les variations mensuelles de température et de rayonnement, repérer les fortes chaleurs et comparer les bilans hydriques annuels.",
+    "almeriaOpen": "Voir le tableau de bord",
+    "almeriaPdf": "PDF en espagnol",
+    "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -1384,7 +1454,21 @@
     "pAlmost": "11 / 12 · 91,67 %",
     "pLink": "Ver los ejemplos en GitHub",
     "pWineLink": "Volver al proyecto de los vinos",
-    "winePrompts": "Ejemplos de prompts"
+    "winePrompts": "Ejemplos de prompts",
+    "almeriaPlace": "La Mojonera · Almería, España",
+    "almeriaTitle": "¿Cómo se adaptan los invernaderos de Almería al clima?",
+    "almeriaMethods": "Análisis de datos climáticos · Balance hídrico · Comparación de dos décadas",
+    "almeriaDescription": "El sol calienta los invernaderos en invierno. En verano, el sombreo y la ventilación ayudan a evitar el exceso de calor. El estudio también analiza cómo aprovechar el agua de lluvia recogida en las cubiertas para complementar el riego en periodos secos.",
+    "almeriaFlow": "De los registros al panel",
+    "almeriaWeather": "Estación meteorológica SIAR · AL01",
+    "almeriaImport": "Seleccionar los 1.326 registros semanales del clima exterior de 25 años (2001–2025).",
+    "almeriaSql": "Preparación y cálculos en BigQuery",
+    "almeriaQuery": "Unificar las fechas, detectar valores ausentes y calcular los indicadores con cinco consultas SQL.",
+    "almeriaCharts": "Visualización en Looker Studio",
+    "almeriaInterpret": "Visualizar las variaciones mensuales de temperatura y radiación, identificar episodios de calor extremo y comparar los balances hídricos anuales.",
+    "almeriaOpen": "Ver el panel",
+    "almeriaPdf": "PDF en español",
+    "almeriaPdfLabel": "Abrir el panel de Looker Studio de La Mojonera en PDF en español en una pestaña nueva"
   }
 };
       const root = document.documentElement;
