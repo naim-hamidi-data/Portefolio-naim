@@ -335,6 +335,14 @@
     .fruit-unknown span { color:var(--green); font-size:1.2rem; font-weight:650; }
     .fruit-details { min-width:0; margin-top:14px; }
     .fruit-details>summary { width:fit-content; padding:7px 12px; border:1px solid var(--badge-border); border-radius:7px; color:var(--green); background:var(--badge); font-size:.875rem; font-weight:650; cursor:pointer; }
+    .fruit-plain { display:grid; gap:7px; margin:11px 0 0; padding:0; list-style:none; }
+    .fruit-plain>li { display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; align-items:start; padding:8px 10px; border:1px solid var(--badge-border); border-radius:8px; background:var(--bg); }
+    .fruit-plain>li::before { content:""; justify-self:center; width:8px; height:8px; margin-top:5px; border:2px solid var(--green); border-radius:50%; }
+    .fruit-plain strong { color:var(--green); font-size:.86rem; }
+    .fruit-plain p { margin:2px 0 0; color:var(--muted); font-size:.83rem; line-height:1.55; }
+    .fruit-plain-example { margin:7px 0 0; padding:6px 9px; border-left:2px solid var(--green); background:var(--badge); color:var(--text); font-size:.83rem; line-height:1.55; }
+    .fruit-technical { margin-top:8px; }
+    .fruit-technical>summary { width:fit-content; padding:4px 0; color:var(--green); font-size:.8rem; font-weight:600; cursor:pointer; }
     .fruit-workflow { gap:14px; margin-top:12px; counter-reset:fruit-step; }
     .fruit-workflow>li { position:relative; display:grid; grid-template-columns:24px minmax(0,1fr); align-content:start; gap:8px; min-width:0; padding:9px 10px; border:1px solid var(--badge-border); border-radius:8px; background:var(--bg); counter-increment:fruit-step; }
     .fruit-workflow>li::before { content:counter(fruit-step); display:grid; place-items:center; width:20px; height:20px; border-radius:50%; color:var(--green); background:var(--badge); font-size:.7rem; font-weight:700; font-variant-numeric:tabular-nums; }
@@ -495,15 +503,24 @@
                 </ol>
               </section>
               <details class="fruit-details">
-                <summary data-i18n="fruitDetails">How it works: view the project diagram</summary>
-                <ol class="fruit-workflow" role="list">
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg><div><strong data-i18n="fruitEdaTitle">Exploratory data analysis (EDA)</strong><p data-i18n="fruitEdaText">59 fruits, four measurements, four types. Check data quality, distributions, unusual values and correlations.</p></div></li>
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5l4 4h7m-11-4 4 11h7m-3-10 3 3-3 3m0 1 3 3-3 3"/></svg><div><strong data-i18n="fruitSplitTitle">Data preparation</strong><p data-i18n="fruitSplitText">47 fruits for training and cross-validation. 12 real fruits held out for the final test.</p></div></li>
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6 6-6m-6 6v6"/><circle cx="6" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="12" cy="12" r="1.8" fill="#d68431"/><circle cx="12" cy="18" r="1.8"/></svg><div><strong data-i18n="fruitTrainTitle">Training and comparison</strong><p data-i18n="fruitTrainText">Six models compared on the same splits: KNN, SVM, decision tree, LDA, Naive Bayes and logistic regression.</p></div></li>
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><path d="M16 13v6m-3-3h6"/></svg><div><strong data-i18n="fruitSimTitle">Data simulation</strong><p data-i18n="fruitSimText">10,000 examples per method, generated either one measurement at a time or by simulating all four together for each fruit type.</p></div></li>
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5m5 0h6M4 12h10m5 0h1M4 18h3m5 0h8"/><circle cx="11.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="9.5" cy="18" r="2.5"/></svg><div><strong data-i18n="fruitTuneTitle">Decision tree tuning</strong><p data-i18n="fruitTuneText">Grid search to compare settings on real data and on data augmented with simulated examples.</p></div></li>
-                  <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg><div><strong data-i18n="fruitReviewTitle">Final test and error analysis</strong><p data-i18n="fruitReviewText">Evaluation on the 12 held-out fruits. KNN and SVM identify all 12. Joint simulation preserves the mass–width relationship better. Decision tree predictions show no gain on this test.</p></div></li>
+                <summary data-i18n="fruitDetails">How does the model learn to recognise fruit?</summary>
+                <ol class="fruit-plain" role="list">
+                  <li><div><strong data-i18n="fruitPlainData">Start with fruit whose names are known</strong><p data-i18n="fruitPlainDataText">Each fruit comes with four measurements and its name. For example, “orange” is written next to the measurements of an orange.</p></div></li>
+                  <li><div><strong data-i18n="fruitPlainLearn">Learn from 47 examples</strong><p data-i18n="fruitPlainLearnText">The model uses these examples to learn which measurements help tell an apple, a mandarin, an orange and a lemon apart.</p></div></li>
+                  <li><div><strong data-i18n="fruitPlainTest">Guess the names of 12 other fruits</strong><p data-i18n="fruitPlainTestText">The model sees only the measurements of these 12 fruits. Its guesses are then checked against the actual fruit names.</p></div></li>
                 </ol>
+                <p class="fruit-plain-example" data-i18n="fruitPlainExample">For example, the model says “orange”. If the fruit is an orange, that is one correct answer.</p>
+                <details class="fruit-technical">
+                  <summary data-i18n="fruitTechDetails">See the six technical steps</summary>
+                  <ol class="fruit-workflow" role="list">
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg><div><strong data-i18n="fruitEdaTitle">Exploratory data analysis (EDA)</strong><p data-i18n="fruitEdaText">59 fruits, four measurements, four types. Check data quality, distributions, unusual values and correlations.</p></div></li>
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5l4 4h7m-11-4 4 11h7m-3-10 3 3-3 3m0 1 3 3-3 3"/></svg><div><strong data-i18n="fruitSplitTitle">Data preparation</strong><p data-i18n="fruitSplitText">47 fruits for training and cross-validation. 12 real fruits held out for the final test.</p></div></li>
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 6 6 6-6m-6 6v6"/><circle cx="6" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="12" cy="12" r="1.8" fill="#d68431"/><circle cx="12" cy="18" r="1.8"/></svg><div><strong data-i18n="fruitTrainTitle">Training and comparison</strong><p data-i18n="fruitTrainText">Six models compared on the same splits: KNN, SVM, decision tree, LDA, Naive Bayes and logistic regression.</p></div></li>
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><path d="M16 13v6m-3-3h6"/></svg><div><strong data-i18n="fruitSimTitle">Data simulation</strong><p data-i18n="fruitSimText">10,000 examples per method, generated either one measurement at a time or by simulating all four together for each fruit type.</p></div></li>
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5m5 0h6M4 12h10m5 0h1M4 18h3m5 0h8"/><circle cx="11.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="9.5" cy="18" r="2.5"/></svg><div><strong data-i18n="fruitTuneTitle">Decision tree tuning</strong><p data-i18n="fruitTuneText">Grid search to compare settings on real data and on data augmented with simulated examples.</p></div></li>
+                    <li><svg class="fruit-picto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg><div><strong data-i18n="fruitReviewTitle">Final test and error analysis</strong><p data-i18n="fruitReviewText">Evaluation on the 12 held-out fruits. KNN and SVM identify all 12. Joint simulation preserves the mass–width relationship better. Decision tree predictions show no gain on this test.</p></div></li>
+                  </ol>
+                </details>
               </details>
               <section class="fruit-applications" aria-labelledby="fruit-uses-heading">
                 <h5 class="fruit-use-heading" id="fruit-uses-heading" data-i18n="fruitBusinessTitle">Example applications</h5>
@@ -661,7 +678,7 @@
     "fruitMethods": "Supervised machine learning · Model comparison · Cross-validation",
     "fruitTools": "Python · pandas · scikit-learn · Jupyter",
     "fruitDescription": "Comparison of six models for identifying apples, mandarins, oranges and lemons from their mass, width, height and colour score.",
-    "fruitDetails": "How it works: view the project diagram",
+    "fruitDetails": "How does the model learn to recognise fruit?",
     "fruitCode": "View the project on GitHub",
     "fruitInput": "Fruit to identify",
     "fruitInputExample": "Measure its mass, width, height and colour.",
@@ -694,7 +711,15 @@
     "fruitTuneTitle": "Decision tree tuning",
     "fruitTuneText": "Grid search to compare settings on real data and on data augmented with simulated examples.",
     "fruitReviewText": "Evaluation on the 12 held-out fruits. KNN and SVM identify all 12. Joint simulation preserves the mass–width relationship better. Decision tree predictions show no gain on this test.",
-    "fruitFlowTitle": "The model in action"
+    "fruitFlowTitle": "The model in action",
+    "fruitPlainData": "Start with fruit whose names are known",
+    "fruitPlainDataText": "Each fruit comes with four measurements and its name. For example, “orange” is written next to the measurements of an orange.",
+    "fruitPlainLearn": "Learn from 47 examples",
+    "fruitPlainLearnText": "The model uses these examples to learn which measurements help tell an apple, a mandarin, an orange and a lemon apart.",
+    "fruitPlainTest": "Guess the names of 12 other fruits",
+    "fruitPlainTestText": "The model sees only the measurements of these 12 fruits. Its guesses are then checked against the actual fruit names.",
+    "fruitPlainExample": "For example, the model says “orange”. If the fruit is an orange, that is one correct answer.",
+    "fruitTechDetails": "See the six technical steps"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -770,7 +795,7 @@
     "fruitMethods": "Machine learning supervisé · Comparaison de modèles · Validation croisée",
     "fruitTools": "Python · pandas · scikit-learn · Jupyter",
     "fruitDescription": "Comparaison de six modèles pour reconnaître une pomme, une mandarine, une orange ou un citron à partir de sa masse, de sa largeur, de sa hauteur et de son indice de couleur.",
-    "fruitDetails": "Comment ça marche ? Voir le schéma du projet",
+    "fruitDetails": "Comment le modèle apprend à reconnaître un fruit",
     "fruitCode": "Voir le projet sur GitHub",
     "fruitInput": "Un fruit à identifier",
     "fruitInputExample": "Mesure de sa masse, de sa largeur, de sa hauteur et de sa couleur.",
@@ -803,7 +828,15 @@
     "fruitTuneTitle": "Réglage des arbres de décision",
     "fruitTuneText": "Recherche sur grille pour comparer les réglages sur données réelles et sur données enrichies par les simulations.",
     "fruitReviewText": "Évaluation sur les 12 fruits réservés. KNN et SVM reconnaissent les 12. La simulation conjointe maintient mieux le lien masse–largeur, sans gain de classement pour les arbres sur ce test.",
-    "fruitFlowTitle": "Le modèle en action"
+    "fruitFlowTitle": "Le modèle en action",
+    "fruitPlainData": "Des fruits dont le nom est connu",
+    "fruitPlainDataText": "Chaque fruit a quatre mesures et un nom. Par exemple, le mot « orange » figure à côté des mesures d’une orange.",
+    "fruitPlainLearn": "47 exemples pour apprendre",
+    "fruitPlainLearnText": "Le modèle utilise ces exemples pour repérer les mesures qui aident à distinguer une pomme, une mandarine, une orange et un citron.",
+    "fruitPlainTest": "12 autres fruits pour vérifier",
+    "fruitPlainTestText": "Le modèle reçoit uniquement les mesures de ces 12 fruits. Ses réponses sont ensuite comparées aux vrais noms des fruits.",
+    "fruitPlainExample": "Si le modèle annonce « orange » et que le fruit est bien une orange, la réponse est juste.",
+    "fruitTechDetails": "Voir les six étapes techniques"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -879,7 +912,7 @@
     "fruitMethods": "Aprendizaje supervisado · Comparación de modelos · Validación cruzada",
     "fruitTools": "Python · pandas · scikit-learn · Jupyter",
     "fruitDescription": "Comparación de seis modelos para identificar manzanas, mandarinas, naranjas y limones a partir de su masa, anchura, altura e índice de color.",
-    "fruitDetails": "Cómo funciona: ver el esquema del proyecto",
+    "fruitDetails": "Cómo aprende el modelo a reconocer una fruta",
     "fruitCode": "Ver el proyecto en GitHub",
     "fruitInput": "Una fruta por identificar",
     "fruitInputExample": "Medición de su masa, anchura, altura y color.",
@@ -912,7 +945,15 @@
     "fruitTuneTitle": "Ajuste de los árboles de decisión",
     "fruitTuneText": "Búsqueda en rejilla para comparar configuraciones con datos reales y con datos ampliados mediante simulación.",
     "fruitReviewText": "Evaluación con las 12 frutas reservadas. KNN y SVM reconocen las 12. La simulación conjunta conserva mejor la relación masa–anchura. Los árboles no mejoran los aciertos en esta prueba.",
-    "fruitFlowTitle": "El modelo en acción"
+    "fruitFlowTitle": "El modelo en acción",
+    "fruitPlainData": "Frutas cuyo nombre se conoce",
+    "fruitPlainDataText": "Cada fruta tiene cuatro medidas y un nombre. Por ejemplo, el nombre «naranja» aparece junto a las medidas de una naranja.",
+    "fruitPlainLearn": "47 ejemplos para aprender",
+    "fruitPlainLearnText": "El modelo usa estos ejemplos para saber qué medidas ayudan a distinguir una manzana, una mandarina, una naranja y un limón.",
+    "fruitPlainTest": "12 frutas más para comprobarlo",
+    "fruitPlainTestText": "El modelo solo recibe las medidas de estas 12 frutas. Después se comparan sus respuestas con los nombres reales.",
+    "fruitPlainExample": "Si el modelo indica «naranja» y la fruta es una naranja, la respuesta es correcta.",
+    "fruitTechDetails": "Ver las seis etapas técnicas"
   }
 };
       const root = document.documentElement;
