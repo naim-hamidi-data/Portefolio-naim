@@ -1,0 +1,166 @@
+/* Location markers use local flag colours so they also work on systems without flag emoji. */
+.project-place {display:flex;align-items:center;gap:6px;margin-bottom:8px;color:var(--green);font-size:.77rem;line-height:1.35;font-weight:550}
+.flag {display:inline-block;flex:none;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.flag-fr {background:linear-gradient(90deg,#002654 33.333%,white 33.333% 66.667%,#ce1126 66.667%)}
+.flag-it {background:linear-gradient(90deg,#008c45 33.333%,white 33.333% 66.667%,#cd212a 66.667%)}
+.flag-es {background:linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)}
+.flag-an {background:linear-gradient(#007a33 33.333%,white 33.333% 66.667%,#007a33 66.667%)}
+.project-category .study-links {display:flex;flex-wrap:wrap;gap:0 18px;margin-top:12px}
+.study-links .project-cta {margin-top:0;font-size:.78rem;min-height:38px;text-decoration:underline;text-decoration-color:var(--badge-border);text-underline-offset:4px}
+.study-links a:hover {text-decoration-color:currentColor}
+#wine-classification,#prompt-engineering {container-type:inline-size;scroll-margin-top:24px;min-width:0;height:auto;--berry:#80334f;--rose:#f8eaef;--wine:#87324f}
+[data-theme="dark"] #wine-classification,[data-theme="dark"] #prompt-engineering {--berry:#f3aec5;--rose:#442836;--wine:#f3a5bd}
+#wine-classification:hover,#prompt-engineering:hover {transform:none}
+#wine-classification p,#prompt-engineering p {margin:0}
+#wine-classification p.project-note {margin:12px 0 0}
+#prompt-engineering .project-title {margin-bottom:4px}
+#prompt-engineering section {margin:0}
+#prompt-engineering h5 {margin:0 0 12px}
+#prompt-engineering .switch span {min-width:0}
+#prompt-engineering .layout {line-height:1.48}
+#prompt-engineering .choices button {font-family:inherit}
+#prompt-engineering .example {min-width:0}
+#prompt-engineering .choices button .step {flex:none}
+#prompt-engineering .tag {line-height:1.45}
+#prompt-engineering .sub {display:flex;align-items:center;gap:6px}
+#prompt-engineering .sub>svg {width:18px;height:18px}
+#prompt-engineering .pair {line-height:1.5}
+#rv-edit {--neutral:#607967;--c1:#79264b;--c2:#116f6b;--c3:#dda342;--two-text:white;--three-text:#302006}
+[data-theme="dark"] #rv-edit {--neutral:#a5bca9;--c1:#e08aaa;--c2:#66bdb9;--c3:#ebb258;--two-text:#112925;--three-text:#281700}
+@media (max-width:520px) {
+  #wine-classification,#prompt-engineering {padding:clamp(12px,4vw,20px)}
+  .study-links .project-cta {min-height:44px}
+}
+@media (max-width:360px) {
+  main {width:calc(100% - 24px)}
+  #wine-classification .near b {font-size:11px}
+  #wine-classification .measures {font-size:11px}
+}
+
+/* Held-out wines, nearest neighbours and scaling comparison. */
+#wine-classification figure {margin:17px 0 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:clamp(12px,3cqw,21px)}
+#wine-classification .test {display:flex;gap:16px;align-items:center;margin-bottom:16px}
+#wine-classification .result {color:var(--green);display:flex;align-items:baseline;gap:4px;font:normal 48px/1 Georgia,serif;letter-spacing:-2px;white-space:nowrap}
+#wine-classification .result small {color:var(--muted);font:normal 24px/1 Georgia,serif;letter-spacing:-.5px}
+#wine-classification .test b {display:block;font-weight:600;font-size:16px;line-height:1.3}
+#wine-classification .test .caption {display:block;color:var(--muted);font-size:12px;margin-top:3px}
+#wine-classification .rack {display:grid;align-items:center;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px clamp(10px,2.6cqw,22px);font-size:13px;font-variant-numeric:tabular-nums}
+#wine-classification .rack>strong {text-align:right;font-size:13px;font-weight:600;white-space:nowrap}
+#wine-classification .samples {display:grid;padding-inline-end:4px;grid-template-columns:repeat(18,1fr);justify-items:center;gap:clamp(1.5px,.65cqw,5px);align-items:end}
+#wine-classification .samples i {width:100%;max-width:16px;aspect-ratio:1/1.86;display:grid;align-items:end;justify-items:center;background:var(--green);clip-path:polygon(32% 0,68% 0,68% 10%,64% 10%,64% 27%,72% 33%,93% 39%,100% 48%,100% 96%,93% 100%,7% 100%,0 96%,0 48%,7% 39%,28% 33%,36% 27%,36% 10%,32% 10%)}
+#wine-classification .samples i::after {content:"";width:68%;height:28%;margin-bottom:28%;background:var(--bg);opacity:.87;border-radius:1px}
+#wine-classification .samples .miss {background:var(--berry);transform:rotate(12deg)}
+#wine-classification .samples .miss::after {width:78%;height:42%;opacity:1;clip-path:polygon(16% 0,50% 34%,84% 0,100% 16%,66% 50%,100% 84%,84% 100%,50% 66%,16% 100%,0 84%,34% 50%,0 16%)}
+#wine-classification figcaption {display:flex;gap:5px 16px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:13px}
+#wine-classification figcaption span {display:flex;align-items:center;gap:5px}
+#wine-classification figcaption svg {width:15px;height:15px;stroke-width:2}
+#wine-classification .right {color:var(--green)}
+#wine-classification .wrong {color:var(--berry)}
+#wine-classification details {border-top:1px solid var(--border)}
+#wine-classification summary {cursor:pointer;list-style:none;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:600;color:var(--green);min-height:44px}
+#wine-classification summary::-webkit-details-marker {display:none}
+#wine-classification summary svg {width:17px;height:17px;flex-shrink:0}
+#wine-classification details[open] summary svg {transform:rotate(180deg)}
+#wine-classification .explain {padding:0 0 17px;font-size:13px;text-wrap:pretty}
+#wine-classification .near {list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0;margin:12px 0}
+#wine-classification .near li {padding:7px 2px;background:var(--badge);text-align:center;border-radius:6px;color:var(--green)}
+#wine-classification .near li:nth-child(-n+2),#wine-classification .near li:last-child {color:var(--berry);background:var(--rose)}
+#wine-classification .near span {display:block;font-size:11px;margin-bottom:2px}
+#wine-classification .near b {display:block;font-size:13px;font-weight:600;line-height:1.25}
+#wine-classification .measures {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:8px 10px;align-items:center;margin:14px 0;font-size:12px;font-variant-numeric:tabular-nums}
+#wine-classification .rail {height:10px;border-radius:3px;background:var(--border);overflow:hidden}
+#wine-classification .rail span {display:block;background:var(--green);height:100%}
+#wine-classification .rail .raw {background:var(--muted);opacity:.75}
+#wine-classification .decision {margin-top:6px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;font-size:13px;padding:13px 15px;border-radius:8px;background:var(--badge)}
+#wine-classification .decision svg {width:19px;height:19px;color:var(--green);margin-top:1px}
+#wine-classification .decision b {display:block;color:var(--green);font-weight:600;font-size:14px;margin-bottom:2px}
+@container (max-width:525px) {
+  #wine-classification .rack {grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}
+  #wine-classification .samples {grid-column:1/-1;margin-bottom:6px}
+  #wine-classification .rack>strong {grid-column:2;grid-row:auto}
+  #wine-classification .rack>strong:nth-child(3){grid-row:1}
+  #wine-classification .rack>strong:nth-child(6){grid-row:3}
+  #wine-classification .rack>strong:nth-child(9){grid-row:5}
+  #wine-classification .samples i {max-width:14px}
+  #wine-classification .test {align-items:start;gap:6px;flex-direction:column}
+  #wine-classification .test b {font-size:15px}
+  #wine-classification .near b {font-size:12px}
+  #wine-classification .near li {padding:6px 0}
+  #wine-classification .near {gap:3px}
+  #wine-classification .measures {gap:8px 6px}
+  #wine-classification .decision {padding:12px 11px;gap:7px}
+}
+
+/* Five interactive prompt examples and the two views of the proline distribution. */
+#prompt-engineering .sub {font-size:13px;color:var(--muted);margin-top:7px;display:flex;align-items:center;gap:7px}
+#prompt-engineering .layout {display:grid;grid-template-columns: minmax(170px,31%) minmax(0,1fr);margin-top:18px;gap:clamp(12px,2.4cqw,19px);align-items:start}
+#prompt-engineering .choices {display:grid;gap:6px;min-width:0}
+#prompt-engineering .choices button {
+  display:flex;align-items:center;gap:9px;cursor:pointer;min-height:51px;justify-content:flex-start;background:var(--bg);color:var(--text);
+  text-align:left;border:1px solid var(--border);border-radius:8px;line-height:1.26;
+  font-family:inherit;font-weight:550;font-size:13px;padding:9px 10px;
+}
+#prompt-engineering .choices button .step {font:600 21px/1 Caveat,"Segoe Print",cursive;color:var(--green);min-width:22px;text-align:center}
+#prompt-engineering .choices button:hover {background:var(--badge)}
+#prompt-engineering .choices button[aria-pressed=true] {background:var(--green);color:var(--bg);border-color:var(--green)}
+#prompt-engineering .choices button[aria-pressed=true] .step {color:inherit}
+#prompt-engineering .example {background:var(--bg);border-radius:9px;border:1px solid var(--border);padding:clamp(14px,2.8cqw,20px)}
+#prompt-engineering section[hidden] {display:none}
+#prompt-engineering h5 {font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.015em;text-wrap:pretty;margin-bottom:12px}
+#prompt-engineering .tag {display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--berry);margin-bottom:5px}
+#prompt-engineering .tag.proof {color:var(--green);margin-top:14px}
+#prompt-engineering svg {width:16px;height:16px;flex-shrink:0}
+#prompt-engineering blockquote {margin:9px 0 14px;font:italic 16px/1.4 Georgia,serif;border:0;border-left:2px solid var(--berry);padding:0 0 0 11px;text-wrap:pretty}
+#prompt-engineering section p {font-size:13px;text-wrap:pretty}
+#prompt-engineering .evidence {margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:4px 10px;background:var(--badge);color:var(--green);border-radius:7px;padding:10px;font-size:13px;font-weight:600;text-align:center}
+#prompt-engineering .evidence span {display:flex;align-items:center;gap:6px;justify-content:center}
+#prompt-engineering .evidence b {font-weight:600;font-variant-numeric:tabular-nums}
+#prompt-engineering .pair {display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+#prompt-engineering .pair div {border-radius:6px;background:var(--badge);color:var(--green);padding:8px;text-align:center;font-size:12px}
+#prompt-engineering .pair div:last-child {color:var(--berry);background:var(--rose)}
+#prompt-engineering .pair b {display:block;font-size:15px;line-height:1.3;font-weight:600}
+@container (max-width:545px){
+  #prompt-engineering .layout {grid-template-columns:1fr;gap:10px;margin-top:13px}
+  #prompt-engineering .choices {grid-template-columns:1fr 1fr}
+  #prompt-engineering .choices button {gap:6px;padding:7px 8px;min-height:44px;font-size:12px}
+  #prompt-engineering .choices button .step {min-width:18px;font-size:18px}
+  #prompt-engineering .choices button:last-child {grid-column:1/-1}
+  #prompt-engineering .evidence {gap:6px}
+  #prompt-engineering .kicker {font-size:23px}
+}
+@container (max-width:400px){
+  #prompt-engineering .evidence {flex-direction:column}
+  #prompt-engineering .evidence > svg {transform:rotate(90deg)}
+}
+#rv-edit {
+  container-type:inline-size;
+}
+#rv-edit .review {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:15px 0 7px;padding-top:12px;border-top:1px solid var(--border)}
+#rv-edit .review .tag {margin:0}
+#rv-edit .switch {border:1px solid var(--border);border-radius:8px;display:inline-flex;padding:3px;gap:2px;background:var(--bg)}
+#rv-edit label {position:relative;display:grid;place-items:center;min-height:34px;min-width:60px;padding:4px 10px;border-radius:5px;font-weight:550;line-height:1.2;font-size:13px;color:var(--muted)}
+#rv-edit label input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#rv-edit label:has(input:checked) {background:var(--green);color:var(--bg)}
+#rv-edit label:has(input:focus-visible) {outline:2px solid var(--text);outline-offset:2px}
+#rv-edit .caption {font-size:12px;color:var(--muted);margin-top:7px}
+#rv-edit .plot {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:100%;height:119px;gap:clamp(2px,.85cqw,5px);border-bottom:1px solid var(--border);padding:0 2px;margin-top:22px}
+#rv-edit .bin {display:flex;position:relative;flex-direction:column-reverse;align-items:stretch;min-width:0;min-height:0}
+#rv-edit .bin span {background:var(--neutral);height:calc(var(--n) * 3.125%);display:flex;align-items:center;justify-content:center;transition:background-color .2s ease;font-size:12px;line-height:1;font-weight:600;flex-shrink:0}
+#rv-edit .bin .constant {position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);color:var(--text);font-family:inherit;font-weight:600;font-size:13px;line-height:1.1}
+#rv-edit .bin .total {height:100%}
+#rv-edit .bin .parts {display:none}
+#rv-edit:has(#rv-after:checked) .bin .total {display:none}
+#rv-edit:has(#rv-after:checked) .bin .parts {display:flex}
+#rv-edit:has(#rv-after:checked) .one {background:var(--c1)}
+#rv-edit:has(#rv-after:checked) .two {background:var(--c2);color:var(--two-text)}
+#rv-edit:has(#rv-after:checked) .three {background:var(--c3);color:var(--three-text)}
+#rv-edit .axis {display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:5px}
+#rv-edit .key {display:flex;gap:5px 13px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:23px;font-size:12px;margin:9px 0}
+#rv-edit .key span {display:flex;align-items:center;gap:5px}
+#rv-edit .key i {width:10px;height:10px;border-radius:2px;background:var(--neutral)}
+#rv-edit:has(#rv-before:checked) .split-only,#rv-edit:has(#rv-after:checked) .base-only {display:none}
+#rv-edit .reading {background:var(--badge);border-radius:7px;padding:10px 12px;text-wrap:pretty;font-size:13px}
+#rv-edit .reading b {color:var(--green);font-weight:600}
+@media(pointer:coarse){#rv-edit label {min-height:44px}}
+@media(prefers-reduced-motion:reduce){#rv-edit .bin span {transition:none}}
+@container (max-width:320px) {#rv-edit .key {gap:4px 8px} #rv-edit .axis {font-size:11px} #rv-edit .bin span {font-size:11px} #rv-edit .review {gap:9px}}

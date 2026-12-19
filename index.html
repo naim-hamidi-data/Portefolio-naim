@@ -383,6 +383,7 @@
       .fruit-flow>li:not(:last-child)::after { top:auto; right:auto; left:20px; bottom:-8px; transform:rotate(135deg); }
     }
   </style>
+  <link rel="stylesheet" href="assets/project-studies.css">
 </head>
 <body>
   <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
@@ -421,7 +422,8 @@
           <h3 class="category-heading" id="category-precision"><span data-i18n="categoryPrecision">Precision agriculture</span></h3>
           <article>
             <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
-              <h4 class="project-title" data-i18n="kmeansTitle">Agricultural field zoning with K-means</h4>
+              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span data-i18n="placeCordoba">Córdoba, Spain</span></div>
+              <h4 class="project-title" data-i18n="kmeansTitle">Field zoning with K-means</h4>
               <dl class="project-facts">
               <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</dd>
               <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</dd>
@@ -439,7 +441,8 @@
           <h3 class="category-heading" id="category-environment"><span data-i18n="categoryEnvironment">Environment and biodiversity</span></h3>
           <article>
             <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
-              <h4 class="project-title" data-i18n="gisTitle">Nitrate risks and biodiversity conservation</h4>
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
+              <h4 class="project-title" data-i18n="gisTitle">Mapping nitrate pollution risks and biodiversity in QGIS</h4>
               <dl class="project-facts">
               <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</dd>
               <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="gisTools">QGIS</dd>
@@ -455,26 +458,9 @@
         <section class="project-category" aria-labelledby="category-decision">
           <h3 class="category-heading" id="category-decision"><span data-i18n="categoryDecision">Advice and decision support</span></h3>
           <article>
-            <div class="project-card" id="looker-project">
-              <h4 class="project-title" data-i18n="lookerTitle">Olive irrigation needs: an interactive dashboard</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="lookerMethods">Data cleaning · Descriptive analysis · Water balance · Cost simulation</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="lookerTools">Looker Studio · Python (pandas) · QGIS</dd>
-              </dl>
-              <div class="project-presentation project-with-image">
-                <img class="looker-preview" src="assets/looker-olivar-preview.png" alt="" width="1060" height="597" loading="lazy">
-                <p class="description" data-i18n="lookerDescription">Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.</p>
-              </div>
-              <span class="project-note" data-i18n="lookerNote">Historical analysis · Cost simulation for a fictional case study</span>
-              <div class="looker-actions">
-                <a class="project-cta" id="looker-preview-link" href="assets/Looker_Olivar_Cordoba_Jaen_ES.pdf" target="_blank" rel="noopener noreferrer" data-i18n="lookerPreview" data-i18n-aria="lookerPreviewLabel" aria-label="View the four-page Looker project PDF (in Spanish, opens in a new tab)">View preview · PDF in Spanish</a>
-                <a class="project-cta" id="looker-project-link" href="https://datastudio.google.com/reporting/47932155-087a-4a59-a84e-d5882f1327db" target="_blank" rel="noopener noreferrer" data-i18n="lookerReport" data-i18n-aria="lookerLabel" aria-label="Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)">Explore the dashboard · ES</a>
-              </div>
-            </div>
-          </article>
-          <article>
-            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Environmental Self-Assessment (opens in a new tab)">
-              <h4 class="project-title" data-i18n="envTitle">Environmental Self-Assessment</h4>
+            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)">
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
+              <h4 class="project-title" data-i18n="envTitle">Conditionnalité 31 · Environmental self-assessment</h4>
               <dl class="project-facts">
               <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="envMethods">Guided questionnaire · Decision rules</dd>
               <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="envTools">HTML · CSS · JavaScript</dd>
@@ -534,6 +520,187 @@
               <div class="fruit-links">
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/blob/main/projects/fruit-classification/fruit_classification.ipynb" data-i18n="fruitNotebook">Open the notebook</a>
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/fruit-classification" data-i18n="fruitCode">View the project on GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article aria-labelledby="wine-project-title">
+            <div class="project-card" id="wine-classification">
+              <div class="project-place"><span class="flag flag-it" aria-hidden="true"></span><span data-i18n="placeItaly">Italy · UCI Wine dataset</span></div>
+              <h4 class="project-title" id="wine-project-title" data-i18n="wineTitle">Can a lab analysis identify a wine’s grape variety?</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="wineMethods">Supervised classification · Cross-validation · Error analysis</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="wineTools">Python · pandas · scikit-learn · Jupyter</dd>
+              </dl>
+              <p class="description" data-i18n="wineDescription">Three models were compared using 133 wines from three grape varieties. Each wine had 13 laboratory measurements, including alcohol content, proline and colour intensity.</p>
+              <figure aria-label="Correct predictions out of the total test wines for each actual variety" data-i18n-aria="wineRackLabel">
+                <div class="test">
+                  <div class="result">44 <small>/ 45</small></div>
+                  <div><b data-i18n="wineResult">wines correctly classified by grape variety</b><span class="caption" data-i18n="wineHeldOut">Final test on wines held out during training.</span></div>
+                </div>
+                <div class="rack">
+                  <span data-i18n="cultivar1">Variety 1</span>
+                  <div class="samples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <strong>15 / 15</strong>
+                  <span data-i18n="cultivar2">Variety 2</span>
+                  <div class="samples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></div>
+                  <strong>17 / 18</strong>
+                  <span data-i18n="cultivar3">Variety 3</span>
+                  <div class="samples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <strong>12 / 12</strong>
+                </div>
+                <figcaption>
+                  <span class="right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span data-i18n="wineCorrect">Correct variety</span></span>
+                  <span class="wrong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg><span data-i18n="wineWrong">Variety 2 mistaken for variety 3</span></span>
+                </figcaption>
+              </figure>
+              <details name="cepage-etude" open>
+                <summary><span data-i18n="wineError">Why did the model make this mistake?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="explain">
+                  <p data-i18n="wineKnn">The selected model (KNN) looks for the five wines with the most similar chemical profiles.</p>
+                  <ol class="near" aria-label="The five reference wines from nearest to farthest" data-i18n-aria="wineNearest">
+                    <li><span>1</span><b data-i18n="cultivar3">Variety 3</b></li>
+                    <li><span>2</span><b data-i18n="cultivar3">Variety 3</b></li>
+                    <li><span>3</span><b data-i18n="cultivar2">Variety 2</b></li>
+                    <li><span>4</span><b data-i18n="cultivar2">Variety 2</b></li>
+                    <li><span>5</span><b data-i18n="cultivar3">Variety 3</b></li>
+                  </ol>
+                  <p data-i18n="wineVote">Three of the five wines belong to variety 3, including the two nearest ones. Those two carry more weight in the vote, so the model predicted variety 3 instead of 2.</p>
+                </div>
+              </details>
+              <details name="cepage-etude">
+                <summary><span data-i18n="wineScale">Why put the measurements on the same scale?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="explain">
+                  <p data-i18n="wineScaleIntro">Proline ranges from 278 to 1,680 and hue from 0.48 to 1.71. With raw values, differences in proline can dominate the comparison between two wines.</p>
+                  <div class="measures">
+                    <span data-i18n="wineRaw">Raw measurements</span><div class="rail" aria-hidden="true"><span class="raw" style="width:72.25%"></span></div><b data-i18n="wineRawScore">72.25%</b>
+                    <span data-i18n="wineScaled">Standardised</span><div class="rail" aria-hidden="true"><span style="width:99.26%"></span></div><b data-i18n="wineScaledScore">99.26%</b>
+                  </div>
+                  <p data-i18n="wineScaleNote">With the same KNN settings, standardising the measurements raised mean cross-validation accuracy by 27 percentage points on the 133 training wines.</p>
+                </div>
+              </details>
+              <div class="decision">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 13 3 3 5-6"/></svg>
+                <div><b data-i18n="wineUse">How could a winery use this?</b><span data-i18n="wineAdvice">If the predicted and declared varieties differ, check the batch records and repeat the analysis before making a decision.</span></div>
+              </div>
+              <p class="project-note" data-i18n="wineLimits">All 178 wines come from one Italian region. A winery would need to validate the model on independent batches and other vintages.</p>
+              <div class="study-links">
+                <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/blob/main/projects/wine-classification/wine_classification.ipynb" data-i18n="wineNotebook">Open the notebook</a>
+                <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/wine-classification" data-i18n="wineCode">View the project on GitHub</a>
+                <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/wine-classification/data" data-i18n="wineData">Data source</a>
+                <a class="project-cta" href="#prompt-engineering" data-i18n="winePrompts">Prompt examples</a>
+              </div>
+            </div>
+          </article>
+          <article>
+            <div class="project-card" id="looker-project">
+              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span class="flag flag-an" aria-hidden="true"></span><span data-i18n="placeAndalusia">Andalusia, Spain</span></div>
+              <h4 class="project-title" data-i18n="lookerTitle">Looker Studio · Olive irrigation needs</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="lookerMethods">Data cleaning · Descriptive analysis · Water balance · Cost simulation</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="lookerTools">Looker Studio · Python (pandas) · QGIS</dd>
+              </dl>
+              <div class="project-presentation project-with-image">
+                <img class="looker-preview" src="assets/looker-olivar-preview.png" alt="" width="1060" height="597" loading="lazy">
+                <p class="description" data-i18n="lookerDescription">Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.</p>
+              </div>
+              <span class="project-note" data-i18n="lookerNote">Historical analysis · Cost simulation for a fictional case study</span>
+              <div class="looker-actions">
+                <a class="project-cta" id="looker-preview-link" href="assets/Looker_Olivar_Cordoba_Jaen_ES.pdf" target="_blank" rel="noopener noreferrer" data-i18n="lookerPreview" data-i18n-aria="lookerPreviewLabel" aria-label="View the four-page Looker project PDF (in Spanish, opens in a new tab)">View preview · PDF in Spanish</a>
+                <a class="project-cta" id="looker-project-link" href="https://datastudio.google.com/reporting/47932155-087a-4a59-a84e-d5882f1327db" target="_blank" rel="noopener noreferrer" data-i18n="lookerReport" data-i18n-aria="lookerLabel" aria-label="Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)">Explore the dashboard · ES</a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="project-category" aria-labelledby="category-generative-ai">
+          <h3 class="category-heading" id="category-generative-ai"><span data-i18n="categoryGenerative">Generative AI &amp; Prompt Engineering</span></h3>
+          <article aria-labelledby="prompt-project-title">
+            <div class="project-card" id="prompt-engineering">
+              <h4 class="project-title" id="prompt-project-title" data-i18n="promptTitle">Five practices for working with generative AI</h4>
+              <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c0-5 3-6 5-6M12 7c-5 0-5-3-7-5 3 0 7 0 7 5Z"/><circle cx="7" cy="11" r="2.5"/><circle cx="12" cy="11" r="2.5"/><circle cx="17" cy="11" r="2.5"/><circle cx="9.5" cy="15.4" r="2.5"/><circle cx="14.5" cy="15.4" r="2.5"/><circle cx="12" cy="19.8" r="2.5"/></svg><span data-i18n="promptCase">Case study · Classifying wines with Python</span></p>
+              <div class="layout">
+                <div class="choices" role="group" aria-label="Choose a practice" data-i18n-aria="promptGroup">
+                  <button type="button" aria-pressed="false" aria-controls="rv-goal"><span class="step">01</span><span data-i18n="promptOne">Define the goal</span></button>
+                  <button type="button" aria-pressed="false" aria-controls="rv-data"><span class="step">02</span><span data-i18n="promptTwo">Describe the data</span></button>
+                  <button type="button" aria-pressed="false" aria-controls="rv-rules"><span class="step">03</span><span data-i18n="promptThree">Set constraints</span></button>
+                  <button type="button" aria-pressed="true" aria-controls="rv-edit"><span class="step">04</span><span data-i18n="promptFour">Refine the prompt</span></button>
+                  <button type="button" aria-pressed="false" aria-controls="rv-verify"><span class="step">05</span><span data-i18n="promptFive">Check the numbers</span></button>
+                </div>
+                <div class="example" aria-live="polite" aria-atomic="true">
+                  <section id="rv-goal" hidden>
+                    <h5 data-i18n="pGoalTitle">State the question and the expected output</h5>
+                    <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 8h10M7 12h6"/></svg><span data-i18n="promptLabel">Reworded prompt</span></div>
+                    <blockquote data-i18n="pGoalAsk">“Adapt the bean classification notebook to identify grape varieties in wine. Compare three models in a table and comment the code for agronomists.”</blockquote>
+                    <div class="tag proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4m3-4 2.5 2.5 5-6"/></svg><span data-i18n="pGoalCheck">In the notebook</span></div>
+                    <p data-i18n="pGoalText">A single table compares the accuracy of the decision tree, random forest and k-nearest neighbours (KNN).</p>
+                    <div class="evidence"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg><span data-i18n="pGoalInput">13 chemical measurements</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c0-5 3-6 5-6M12 7c-5 0-5-3-7-5 3 0 7 0 7 5Z"/><circle cx="7" cy="11" r="2.5"/><circle cx="12" cy="11" r="2.5"/><circle cx="17" cy="11" r="2.5"/><circle cx="9.5" cy="15.4" r="2.5"/><circle cx="14.5" cy="15.4" r="2.5"/><circle cx="12" cy="19.8" r="2.5"/></svg><span data-i18n="pGoalOutput">1 of 3 varieties</span></span></div>
+                  </section>
+                  <section id="rv-data" hidden>
+                    <h5 data-i18n="pDataTitle">Identify what the model should predict</h5>
+                    <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 8h10M7 12h6"/></svg><span data-i18n="promptLabel">Reworded prompt</span></div>
+                    <blockquote data-i18n="pDataAsk">“The first column gives the grape variety of each wine. Separate it from the 13 laboratory measurements before training the model.”</blockquote>
+                    <div class="tag proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4m3-4 2.5 2.5 5-6"/></svg><span data-i18n="pDataCheck">Code check</span></div>
+                    <p data-i18n="pDataText">The variety column is excluded from the measurements used to compare wines. Otherwise the model would already have the answer.</p>
+                    <div class="pair"><div><b data-i18n="pDataInput">13 measurements</b><span data-i18n="pDataInputNote">To compare wines</span></div><div><b data-i18n="pDataTarget">1 target</b><span data-i18n="pDataTargetNote">The variety to predict</span></div></div>
+                  </section>
+                  <section id="rv-rules" hidden>
+                    <h5 data-i18n="pRulesTitle">Use the same rules for all three models</h5>
+                    <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 8h10M7 12h6"/></svg><span data-i18n="promptLabel">Reworded prompt</span></div>
+                    <blockquote data-i18n="pRulesAsk">“Set aside 25% of the wines for the final test. Compare the three models on the remaining wines using the same five validation folds.”</blockquote>
+                    <div class="tag proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4m3-4 2.5 2.5 5-6"/></svg><span data-i18n="pRulesCheck">Notebook check</span></div>
+                    <p data-i18n="pRulesText">The 45 test wines stay separate during model selection. Each method uses the same 133 wines for comparison.</p>
+                    <div class="pair"><div><b data-i18n="pTrain">133 wines</b><span data-i18n="pTrainNote">Training and selection</span></div><div><b data-i18n="pTest">45 wines</b><span data-i18n="pTestNote">Final test</span></div></div>
+                  </section>
+                  <section id="rv-edit">
+                    <h5 data-i18n="pEditTitle">Specify what to change and what to keep</h5>
+                    <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 8h10M7 12h6"/></svg><span data-i18n="promptLabel">Reworded prompt</span></div>
+                    <blockquote data-i18n="pEditAsk">“Keep the 12 intervals and the bar heights. Assign a colour to each variety to show the composition of each bar.”</blockquote>
+                    <div class="review">
+                      <div class="tag proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v17h18M8 17v-6m5 6V3m5 14V8"/></svg><span data-i18n="pEditCheck">Chart check</span></div>
+                      <div class="switch" role="radiogroup" aria-label="Compare the two histograms" data-i18n-aria="pCompare">
+                        <label><span data-i18n="pBefore">Before</span><input type="radio" name="rv-version" id="rv-before"></label>
+                        <label><span data-i18n="pAfter">After</span><input type="radio" name="rv-version" id="rv-after" checked></label>
+                      </div>
+                    </div>
+                    <div class="caption" data-i18n="pChart">Wines per interval · 178 wines</div>
+                    <div class="plot" role="img" aria-label="Wine counts across the 12 proline intervals from lowest to highest. 17, 32, 29, 29, 16, 9, 18, 8, 13, 1, 5 and 1." data-i18n-aria="pChartLabel">
+                      <div class="bin"><span class="two" style="--n:17"></span></div>
+                      <div class="bin"><span class="total"></span><b class="constant" aria-hidden="true">32</b><span class="two parts" style="--n:25">25</span><span class="three parts" style="--n:7">7</span></div>
+                      <div class="bin"><span class="two" style="--n:12"></span><span class="three" style="--n:17"></span></div>
+                      <div class="bin"><span class="one" style="--n:2"></span><span class="two" style="--n:11"></span><span class="three" style="--n:16"></span></div>
+                      <div class="bin"><span class="one" style="--n:7"></span><span class="two" style="--n:2"></span><span class="three" style="--n:7"></span></div>
+                      <div class="bin"><span class="one" style="--n:5"></span><span class="two" style="--n:3"></span><span class="three" style="--n:1"></span></div>
+                      <div class="bin"><span class="one" style="--n:17"></span><span class="two" style="--n:1"></span></div>
+                      <div class="bin"><span class="one" style="--n:8"></span></div>
+                      <div class="bin"><span class="one" style="--n:13"></span></div>
+                      <div class="bin"><span class="one" style="--n:1"></span></div>
+                      <div class="bin"><span class="one" style="--n:5"></span></div>
+                      <div class="bin"><span class="one" style="--n:1"></span></div>
+                    </div>
+                    <div class="axis"><span>278</span><span data-i18n="pProline">Proline content</span><span>1 680</span></div>
+                    <div class="key">
+                      <span class="base-only"><i></i><span data-i18n="pAll">All varieties</span></span>
+                      <span class="split-only"><i class="one"></i><span data-i18n="cultivar1">Variety 1</span></span>
+                      <span class="split-only"><i class="two"></i><span data-i18n="cultivar2">Variety 2</span></span>
+                      <span class="split-only"><i class="three"></i><span data-i18n="cultivar3">Variety 3</span></span>
+                    </div>
+                    <div class="reading" aria-live="polite">
+                      <div class="base-only" data-i18n="pBeforeText">The second bar groups 32 wines with similar proline levels. Which varieties does it include?</div>
+                      <div class="split-only" data-i18n="pAfterText">The second bar stays the same height. Of its 32 wines, 25 belong to variety 2 and 7 to variety 3.</div>
+                    </div>
+                  </section>
+                  <section id="rv-verify" hidden>
+                    <h5 data-i18n="pVerifyTitle">Check the sample size before drawing conclusions</h5>
+                    <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 8h10M7 12h6"/></svg><span data-i18n="promptLabel">Reworded prompt</span></div>
+                    <blockquote data-i18n="pVerifyAsk">“After each analysis, distinguish the observation, its interpretation and the conclusion it supports.”</blockquote>
+                    <div class="tag proof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v3H8zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg><span data-i18n="pVerifyCheck">Numerical check</span></div>
+                    <p data-i18n="pVerifyText">The model recognised every wine from variety 3. There were only 12 such wines. One error would have lowered the score by 8.33 percentage points.</p>
+                    <div class="pair"><div><b data-i18n="pPerfect">12 / 12 · 100%</b><span data-i18n="pObserved">Observed result</span></div><div><b data-i18n="pAlmost">11 / 12 · 91.67%</b><span data-i18n="pHypothesis">With one extra error</span></div></div>
+                  </section>
+                </div>
+              </div>
+              <div class="study-links">
+                <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/wine-classification#prompt-engineering" data-i18n="pLink">View the examples on GitHub</a>
+                <a class="project-cta" href="#wine-classification" data-i18n="pWineLink">Back to the wine project</a>
               </div>
             </div>
           </article>
@@ -614,10 +781,10 @@
     "web": "Web tool",
     "explore": "Explore project",
     "assessment": "Self-assessment",
-    "envTitle": "Environmental Self-Assessment",
+    "envTitle": "Conditionnalité 31 · Environmental self-assessment",
     "envDescription": "Help farmers review environmental requirements and identify points to check on their farm.",
     "gis": "QGIS · Spatial analysis",
-    "gisTitle": "Nitrate risks and biodiversity conservation",
+    "gisTitle": "Mapping nitrate pollution risks and biodiversity in QGIS",
     "gisDescription": "Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.",
     "map": "View map · PDF",
     "languageLabel": "Choose a language",
@@ -625,7 +792,7 @@
     "darkMode": "Switch to dark mode",
     "contact": "Contact",
     "social": "Social profiles",
-    "envLabel": "Explore Environmental Self-Assessment (opens in a new tab)",
+    "envLabel": "Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)",
     "gisLabel": "View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)",
     "githubLabel": "GitHub (opens in a new tab)",
     "linkedinLabel": "LinkedIn (opens in a new tab)",
@@ -647,7 +814,7 @@
     "riskTitle": "Agricultural risk management",
     "riskDescription": "Identifying hazards, assessing losses and preparing insurance claim files.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
-    "kmeansTitle": "Agricultural field zoning with K-means",
+    "kmeansTitle": "Field zoning with K-means",
     "kmeansDescription": "Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.",
     "kmeansReport": "View workflow and map · PDF",
     "kmeansLabel": "Open the K-means zoning workflow and map (PDF in English, opens in a new tab)",
@@ -664,7 +831,7 @@
     "envMethods": "Guided questionnaire · Decision rules",
     "envTools": "HTML · CSS · JavaScript",
     "envReport": "Explore the tool",
-    "lookerTitle": "Olive irrigation needs: an interactive dashboard",
+    "lookerTitle": "Looker Studio · Olive irrigation needs",
     "lookerMethods": "Data cleaning · Descriptive analysis · Water balance · Cost simulation",
     "lookerTools": "Looker Studio · Python (pandas) · QGIS",
     "lookerDescription": "Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.",
@@ -719,7 +886,95 @@
     "fruitPlainTest": "Guess the names of 12 other fruits",
     "fruitPlainTestText": "The model sees only the measurements of these 12 fruits. Its guesses are then checked against the actual fruit names.",
     "fruitPlainExample": "For example, the model says “orange”. If the fruit is an orange, that is one correct answer.",
-    "fruitTechDetails": "See the six technical steps"
+    "fruitTechDetails": "See the six technical steps",
+    "categoryGenerative": "Generative AI & Prompt Engineering",
+    "placeCordoba": "Córdoba, Spain",
+    "placeGaronne": "Haute-Garonne, France",
+    "placeAndalusia": "Andalusia, Spain",
+    "placeItaly": "Italy · UCI Wine dataset",
+    "wineTitle": "Can a lab analysis identify a wine’s grape variety?",
+    "wineMethods": "Supervised classification · Cross-validation · Error analysis",
+    "wineTools": "Python · pandas · scikit-learn · Jupyter",
+    "wineDescription": "Three models were compared using 133 wines from three grape varieties. Each wine had 13 laboratory measurements, including alcohol content, proline and colour intensity.",
+    "wineResult": "wines correctly classified by grape variety",
+    "wineHeldOut": "Final test on wines held out during training.",
+    "wineRackLabel": "Correct predictions out of the total test wines for each actual variety",
+    "cultivar1": "Variety 1",
+    "cultivar2": "Variety 2",
+    "cultivar3": "Variety 3",
+    "wineCorrect": "Correct variety",
+    "wineWrong": "Variety 2 mistaken for variety 3",
+    "wineError": "Why did the model make this mistake?",
+    "wineKnn": "The selected model (KNN) looks for the five wines with the most similar chemical profiles.",
+    "wineNearest": "The five reference wines from nearest to farthest",
+    "wineVote": "Three of the five wines belong to variety 3, including the two nearest ones. Those two carry more weight in the vote, so the model predicted variety 3 instead of 2.",
+    "wineScale": "Why put the measurements on the same scale?",
+    "wineScaleIntro": "Proline ranges from 278 to 1,680 and hue from 0.48 to 1.71. With raw values, differences in proline can dominate the comparison between two wines.",
+    "wineRaw": "Raw measurements",
+    "wineScaled": "Standardised",
+    "wineRawScore": "72.25%",
+    "wineScaledScore": "99.26%",
+    "wineScaleNote": "With the same KNN settings, standardising the measurements raised mean cross-validation accuracy by 27 percentage points on the 133 training wines.",
+    "wineUse": "How could a winery use this?",
+    "wineAdvice": "If the predicted and declared varieties differ, check the batch records and repeat the analysis before making a decision.",
+    "wineLimits": "All 178 wines come from one Italian region. A winery would need to validate the model on independent batches and other vintages.",
+    "wineNotebook": "Open the notebook",
+    "wineCode": "View the project on GitHub",
+    "wineData": "Data source",
+    "promptTitle": "Five practices for working with generative AI",
+    "promptCase": "Case study · Classifying wines with Python",
+    "promptGroup": "Choose a practice",
+    "promptLabel": "Reworded prompt",
+    "promptOne": "Define the goal",
+    "promptTwo": "Describe the data",
+    "promptThree": "Set constraints",
+    "promptFour": "Refine the prompt",
+    "promptFive": "Check the numbers",
+    "pGoalTitle": "State the question and the expected output",
+    "pGoalAsk": "“Adapt the bean classification notebook to identify grape varieties in wine. Compare three models in a table and comment the code for agronomists.”",
+    "pGoalCheck": "In the notebook",
+    "pGoalText": "A single table compares the accuracy of the decision tree, random forest and k-nearest neighbours (KNN).",
+    "pGoalInput": "13 chemical measurements",
+    "pGoalOutput": "1 of 3 varieties",
+    "pDataTitle": "Identify what the model should predict",
+    "pDataAsk": "“The first column gives the grape variety of each wine. Separate it from the 13 laboratory measurements before training the model.”",
+    "pDataCheck": "Code check",
+    "pDataText": "The variety column is excluded from the measurements used to compare wines. Otherwise the model would already have the answer.",
+    "pDataInput": "13 measurements",
+    "pDataInputNote": "To compare wines",
+    "pDataTarget": "1 target",
+    "pDataTargetNote": "The variety to predict",
+    "pRulesTitle": "Use the same rules for all three models",
+    "pRulesAsk": "“Set aside 25% of the wines for the final test. Compare the three models on the remaining wines using the same five validation folds.”",
+    "pRulesCheck": "Notebook check",
+    "pRulesText": "The 45 test wines stay separate during model selection. Each method uses the same 133 wines for comparison.",
+    "pTrain": "133 wines",
+    "pTrainNote": "Training and selection",
+    "pTest": "45 wines",
+    "pTestNote": "Final test",
+    "pEditTitle": "Specify what to change and what to keep",
+    "pEditAsk": "“Keep the 12 intervals and the bar heights. Assign a colour to each variety to show the composition of each bar.”",
+    "pEditCheck": "Chart check",
+    "pCompare": "Compare the two histograms",
+    "pBefore": "Before",
+    "pAfter": "After",
+    "pChart": "Wines per interval · 178 wines",
+    "pProline": "Proline content",
+    "pAll": "All varieties",
+    "pBeforeText": "The second bar groups 32 wines with similar proline levels. Which varieties does it include?",
+    "pAfterText": "The second bar stays the same height. Of its 32 wines, 25 belong to variety 2 and 7 to variety 3.",
+    "pChartLabel": "Wine counts across the 12 proline intervals from lowest to highest. 17, 32, 29, 29, 16, 9, 18, 8, 13, 1, 5 and 1.",
+    "pVerifyTitle": "Check the sample size before drawing conclusions",
+    "pVerifyAsk": "“After each analysis, distinguish the observation, its interpretation and the conclusion it supports.”",
+    "pVerifyCheck": "Numerical check",
+    "pVerifyText": "The model recognised every wine from variety 3. There were only 12 such wines. One error would have lowered the score by 8.33 percentage points.",
+    "pObserved": "Observed result",
+    "pHypothesis": "With one extra error",
+    "pPerfect": "12 / 12 · 100%",
+    "pAlmost": "11 / 12 · 91.67%",
+    "pLink": "View the examples on GitHub",
+    "pWineLink": "Back to the wine project",
+    "winePrompts": "Prompt examples"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -731,10 +986,10 @@
     "web": "Outil web",
     "explore": "Découvrir le projet",
     "assessment": "Autodiagnostic",
-    "envTitle": "Autodiagnostic environnemental",
+    "envTitle": "Conditionnalité 31 · Autodiagnostic environnemental",
     "envDescription": "Aider les agriculteurs à faire le point sur les exigences environnementales et à identifier les points à vérifier sur leur exploitation.",
     "gis": "QGIS · Analyse spatiale",
-    "gisTitle": "Risques nitrates et préservation de la biodiversité",
+    "gisTitle": "Cartographie QGIS des risques de pollution par les nitrates et de la biodiversité",
     "gisDescription": "Cartographier les secteurs à risque de pollution par les nitrates et les éléments de biodiversité pour accompagner la protection de l’eau et des habitats.",
     "map": "Voir la carte · PDF",
     "languageLabel": "Choisir une langue",
@@ -742,7 +997,7 @@
     "darkMode": "Activer le mode sombre",
     "contact": "Contact",
     "social": "Réseaux sociaux",
-    "envLabel": "Découvrir l’autodiagnostic environnemental (nouvel onglet)",
+    "envLabel": "Découvrir Conditionnalité 31, l’autodiagnostic environnemental de Haute-Garonne (nouvel onglet)",
     "gisLabel": "Voir la carte QGIS des risques de pollution par les nitrates et de la biodiversité (PDF, nouvel onglet)",
     "githubLabel": "GitHub (nouvel onglet)",
     "linkedinLabel": "LinkedIn (nouvel onglet)",
@@ -764,7 +1019,7 @@
     "riskTitle": "Risques agricoles",
     "riskDescription": "Identification des aléas, estimation des pertes et préparation de dossiers de sinistres.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
-    "kmeansTitle": "Zonage d’une parcelle agricole par K-means",
+    "kmeansTitle": "Zonage parcellaire par K-means",
     "kmeansDescription": "Transformer des données topographiques en deux zones de gestion aux caractéristiques distinctes, pour mieux comprendre la variabilité de la parcelle.",
     "kmeansReport": "Voir le schéma et la carte · PDF",
     "kmeansLabel": "Ouvrir le schéma et la carte du zonage par K-means (PDF en français, nouvel onglet)",
@@ -781,7 +1036,7 @@
     "envMethods": "Questionnaire guidé · Règles de décision",
     "envTools": "HTML · CSS · JavaScript",
     "envReport": "Découvrir l’outil",
-    "lookerTitle": "Besoins d’irrigation de l’olivier : un tableau de bord interactif",
+    "lookerTitle": "Looker Studio · Besoins d’irrigation de l’olivier",
     "lookerMethods": "Nettoyage des données · Analyse descriptive · Bilan hydrique · Simulation de coûts",
     "lookerTools": "Looker Studio · Python (pandas) · QGIS",
     "lookerDescription": "Analyser les données agroclimatiques de Cordoue et Jaén (2002–2025) pour estimer les besoins d’irrigation de l’olivier, comparer les années sèches et humides et simuler le coût de l’eau.",
@@ -836,7 +1091,95 @@
     "fruitPlainTest": "12 autres fruits pour vérifier",
     "fruitPlainTestText": "Le modèle reçoit uniquement les mesures de ces 12 fruits. Ses réponses sont ensuite comparées aux vrais noms des fruits.",
     "fruitPlainExample": "Si le modèle annonce « orange » et que le fruit est bien une orange, la réponse est juste.",
-    "fruitTechDetails": "Voir les six étapes techniques"
+    "fruitTechDetails": "Voir les six étapes techniques",
+    "categoryGenerative": "IA générative & Prompt Engineering",
+    "placeCordoba": "Córdoba, Espagne",
+    "placeGaronne": "Haute-Garonne, France",
+    "placeAndalusia": "Andalousie, Espagne",
+    "placeItaly": "Italie · Données UCI Wine",
+    "wineTitle": "Peut-on reconnaître un cépage à partir d’une analyse de vin ?",
+    "wineMethods": "Classification supervisée · Validation croisée · Analyse des erreurs",
+    "wineTools": "Python · pandas · scikit-learn · Jupyter",
+    "wineDescription": "Trois modèles ont été comparés sur 133 vins issus de trois cépages. Pour chaque vin, le laboratoire a mesuré 13 caractéristiques, dont le taux d’alcool, la teneur en proline et l’intensité de la couleur.",
+    "wineResult": "vins correctement classés par cépage",
+    "wineHeldOut": "Test final sur des vins gardés à part pendant l’entraînement.",
+    "wineRackLabel": "Résultats du test par cépage réel, en nombre de vins correctement classés",
+    "cultivar1": "Cépage 1",
+    "cultivar2": "Cépage 2",
+    "cultivar3": "Cépage 3",
+    "wineCorrect": "Cépage reconnu",
+    "wineWrong": "Cépage 2 confondu avec le 3",
+    "wineError": "Pourquoi cette erreur ?",
+    "wineKnn": "Pour identifier le vin, le modèle retenu (KNN) cherche les cinq vins dont le profil chimique lui ressemble le plus.",
+    "wineNearest": "Les cinq vins de référence du plus proche au plus éloigné",
+    "wineVote": "Trois des cinq vins appartiennent au cépage 3, dont les deux plus proches. Ces deux vins pèsent davantage dans le vote. Le modèle a donc proposé le cépage 3 au lieu du 2.",
+    "wineScale": "Pourquoi mettre les mesures à la même échelle ?",
+    "wineScaleIntro": "La proline varie de 278 à 1 680 et la teinte de 0,48 à 1,71. Avec les valeurs brutes, les écarts de proline peuvent dominer la comparaison entre deux vins.",
+    "wineRaw": "Valeurs brutes",
+    "wineScaled": "Échelle commune",
+    "wineRawScore": "72,25 %",
+    "wineScaledScore": "99,26 %",
+    "wineScaleNote": "À réglages identiques, la standardisation a fait gagner 27 points au KNN en validation croisée sur les 133 vins d’entraînement.",
+    "wineUse": "Quelle utilisation en cave ?",
+    "wineAdvice": "Si le cépage prédit diffère du cépage déclaré, vérifier le registre du lot et refaire l’analyse avant toute décision.",
+    "wineLimits": "Les 178 vins proviennent d’une même région italienne. Un usage en cave demanderait des essais sur d’autres lots et millésimes.",
+    "wineNotebook": "Ouvrir le notebook",
+    "wineCode": "Voir le projet sur GitHub",
+    "wineData": "Source des données",
+    "promptTitle": "Cinq réflexes pour travailler avec une IA générative",
+    "promptCase": "Cas pratique · Classification des vins avec Python",
+    "promptGroup": "Choisir un réflexe",
+    "promptLabel": "Consigne reformulée",
+    "promptOne": "Définir l’objectif",
+    "promptTwo": "Décrire les données",
+    "promptThree": "Fixer les contraintes",
+    "promptFour": "Affiner la consigne",
+    "promptFive": "Vérifier les chiffres",
+    "pGoalTitle": "Préciser la question et le résultat attendu",
+    "pGoalAsk": "« Adapte le notebook sur les haricots pour identifier le cépage d’un vin. Compare trois modèles dans un tableau et commente le code pour un public agronome. »",
+    "pGoalCheck": "Dans le notebook",
+    "pGoalText": "Un même tableau compare la part de bonnes réponses de l’arbre de décision, de la forêt aléatoire et des plus proches voisins (KNN).",
+    "pGoalInput": "13 mesures chimiques",
+    "pGoalOutput": "1 cépage parmi 3",
+    "pDataTitle": "Indiquer ce que le modèle doit deviner",
+    "pDataAsk": "« La première colonne donne le cépage de chaque vin. Sépare-la des 13 mesures de laboratoire avant d’entraîner le modèle. »",
+    "pDataCheck": "Contrôle dans le code",
+    "pDataText": "La colonne du cépage est retirée des mesures qui servent à comparer les vins. Sinon, le modèle aurait déjà la réponse.",
+    "pDataInput": "13 mesures",
+    "pDataInputNote": "Pour comparer les vins",
+    "pDataTarget": "1 réponse",
+    "pDataTargetNote": "Le cépage à prédire",
+    "pRulesTitle": "Fixer les mêmes règles pour les trois modèles",
+    "pRulesAsk": "« Réserve 25 % des vins pour le test final. Sur les autres vins, compare les trois modèles avec les mêmes cinq groupes de validation. »",
+    "pRulesCheck": "Contrôle dans le notebook",
+    "pRulesText": "Les 45 vins du test final restent à part pendant le choix du modèle. La comparaison porte sur les mêmes 133 vins pour chaque méthode.",
+    "pTrain": "133 vins",
+    "pTrainNote": "Entraînement et choix",
+    "pTest": "45 vins",
+    "pTestNote": "Test final",
+    "pEditTitle": "Dire ce qui doit changer et ce qui doit rester identique",
+    "pEditAsk": "« Garde les 12 intervalles et la hauteur des barres. Ajoute une couleur par cépage pour montrer la composition de chaque barre. »",
+    "pEditCheck": "Contrôle sur le graphique",
+    "pCompare": "Comparer les deux versions de l’histogramme",
+    "pBefore": "Avant",
+    "pAfter": "Après",
+    "pChart": "Nombre de vins par intervalle · 178 vins",
+    "pProline": "Teneur en proline",
+    "pAll": "Tous les cépages",
+    "pBeforeText": "La deuxième barre regroupe 32 vins aux teneurs en proline proches. Quels cépages sont représentés ?",
+    "pAfterText": "La deuxième barre garde la même hauteur. Sur les 32 vins, 25 sont du cépage 2 et 7 du cépage 3.",
+    "pChartLabel": "Nombre de vins dans les 12 intervalles de proline, du plus faible au plus élevé. 17, 32, 29, 29, 16, 9, 18, 8, 13, 1, 5 et 1.",
+    "pVerifyTitle": "Revenir aux effectifs avant de conclure",
+    "pVerifyAsk": "« Après chaque analyse, distingue le résultat observé, son interprétation et la conclusion qu’on peut en tirer. »",
+    "pVerifyCheck": "Vérification par le calcul",
+    "pVerifyText": "Le modèle a reconnu tous les vins du cépage 3. Ce résultat porte sur 12 vins seulement. Une seule erreur aurait fait baisser le score de 8,33 points.",
+    "pObserved": "Résultat observé",
+    "pHypothesis": "Avec une erreur de plus",
+    "pPerfect": "12 / 12 · 100 %",
+    "pAlmost": "11 / 12 · 91,67 %",
+    "pLink": "Voir les exemples sur GitHub",
+    "pWineLink": "Revoir le projet vins",
+    "winePrompts": "Exemples de prompts"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -848,10 +1191,10 @@
     "web": "Herramienta web",
     "explore": "Ver el proyecto",
     "assessment": "Autoevaluación",
-    "envTitle": "Autoevaluación ambiental",
+    "envTitle": "Conditionnalité 31 · Autodiagnóstico medioambiental",
     "envDescription": "Ayudar a los agricultores a revisar los requisitos ambientales e identificar los aspectos que deben comprobar en su explotación.",
     "gis": "QGIS · Análisis espacial",
-    "gisTitle": "Riesgos por nitratos y conservación de la biodiversidad",
+    "gisTitle": "Cartografía de los riesgos de contaminación por nitratos y de la biodiversidad con QGIS",
     "gisDescription": "Cartografiar las zonas de riesgo de contaminación por nitratos y los elementos de biodiversidad para apoyar la protección del agua y de los hábitats.",
     "map": "Ver el mapa · PDF",
     "languageLabel": "Elegir idioma",
@@ -859,7 +1202,7 @@
     "darkMode": "Activar el modo oscuro",
     "contact": "Contacto",
     "social": "Redes sociales",
-    "envLabel": "Ver la autoevaluación ambiental (se abre en una pestaña nueva)",
+    "envLabel": "Abrir Conditionnalité 31, una herramienta de autodiagnóstico medioambiental para Haute-Garonne (nueva pestaña)",
     "gisLabel": "Ver el mapa QGIS de riesgo de contaminación por nitratos y biodiversidad (PDF, se abre en una pestaña nueva)",
     "githubLabel": "GitHub (se abre en una pestaña nueva)",
     "linkedinLabel": "LinkedIn (se abre en una pestaña nueva)",
@@ -881,7 +1224,7 @@
     "riskTitle": "Gestión de riesgos agrícolas",
     "riskDescription": "Identificación de riesgos, estimación de pérdidas y preparación de expedientes de siniestros.",
     "kmeansCategory": "QGIS · Python · Spyder · K-means",
-    "kmeansTitle": "Zonificación de una parcela agrícola con K-means",
+    "kmeansTitle": "Zonificación de una parcela con K-means",
     "kmeansDescription": "Transformar datos topográficos en dos zonas de manejo con características distintas para comprender mejor la variabilidad de la parcela.",
     "kmeansReport": "Ver el esquema y el mapa · PDF",
     "kmeansLabel": "Abrir el esquema y el mapa de zonificación con K-means (PDF en español, nueva pestaña)",
@@ -898,7 +1241,7 @@
     "envMethods": "Cuestionario guiado · Reglas de decisión",
     "envTools": "HTML · CSS · JavaScript",
     "envReport": "Descubrir la herramienta",
-    "lookerTitle": "Necesidades de riego del olivar: un cuadro de mando interactivo",
+    "lookerTitle": "Looker Studio · Necesidades de riego del olivar",
     "lookerMethods": "Limpieza de datos · Análisis descriptivo · Balance hídrico · Simulación de costes",
     "lookerTools": "Looker Studio · Python (pandas) · QGIS",
     "lookerDescription": "Analizar los datos agroclimáticos de Córdoba y Jaén (2002–2025) para estimar las necesidades de riego del olivar, comparar años secos y húmedos y simular el coste del agua.",
@@ -953,7 +1296,95 @@
     "fruitPlainTest": "12 frutas más para comprobarlo",
     "fruitPlainTestText": "El modelo solo recibe las medidas de estas 12 frutas. Después se comparan sus respuestas con los nombres reales.",
     "fruitPlainExample": "Si el modelo indica «naranja» y la fruta es una naranja, la respuesta es correcta.",
-    "fruitTechDetails": "Ver las seis etapas técnicas"
+    "fruitTechDetails": "Ver las seis etapas técnicas",
+    "categoryGenerative": "IA generativa y Prompt Engineering",
+    "placeCordoba": "Córdoba, España",
+    "placeGaronne": "Haute-Garonne, Francia",
+    "placeAndalusia": "Andalucía, España",
+    "placeItaly": "Italia · Datos de UCI Wine",
+    "wineTitle": "¿Se puede identificar la variedad de uva a partir del análisis de un vino?",
+    "wineMethods": "Clasificación supervisada · Validación cruzada · Análisis de errores",
+    "wineTools": "Python · pandas · scikit-learn · Jupyter",
+    "wineDescription": "Se compararon tres modelos con 133 vinos de tres variedades de uva. El laboratorio midió 13 características de cada vino, entre ellas el grado alcohólico, la concentración de prolina y la intensidad colorante.",
+    "wineResult": "vinos clasificados correctamente por variedad de uva",
+    "wineHeldOut": "Prueba final con vinos reservados durante el entrenamiento.",
+    "wineRackLabel": "Aciertos respecto al total de vinos de prueba de cada variedad real",
+    "cultivar1": "Variedad 1",
+    "cultivar2": "Variedad 2",
+    "cultivar3": "Variedad 3",
+    "wineCorrect": "Variedad correcta",
+    "wineWrong": "Variedad 2 confundida con la 3",
+    "wineError": "¿Por qué se equivocó el modelo?",
+    "wineKnn": "El modelo elegido (KNN) busca los cinco vinos con el perfil químico más parecido al de la muestra.",
+    "wineNearest": "Los cinco vinos de referencia, del más cercano al más lejano",
+    "wineVote": "Tres de los cinco vinos pertenecen a la variedad 3, incluidos los dos más cercanos. Esos dos tienen más peso en la votación, por lo que el modelo eligió la variedad 3 en lugar de la 2.",
+    "wineScale": "¿Por qué se ponen las medidas en la misma escala?",
+    "wineScaleIntro": "La prolina varía entre 278 y 1 680 y la tonalidad entre 0,48 y 1,71. Con los valores originales, las diferencias de prolina pueden dominar la comparación entre dos vinos.",
+    "wineRaw": "Valores originales",
+    "wineScaled": "Estandarizados",
+    "wineRawScore": "72,25 %",
+    "wineScaledScore": "99,26 %",
+    "wineScaleNote": "Con los mismos ajustes del KNN, la estandarización mejoró el porcentaje medio de aciertos en 27 puntos en la validación cruzada con los 133 vinos de entrenamiento.",
+    "wineUse": "¿Cómo podría usarse en bodega?",
+    "wineAdvice": "Si la variedad predicha difiere de la declarada, conviene revisar el registro del lote y repetir el análisis antes de tomar una decisión.",
+    "wineLimits": "Los 178 vinos proceden de una misma región italiana. Para utilizar el modelo en una bodega habría que validarlo con otros lotes y añadas.",
+    "wineNotebook": "Abrir el notebook",
+    "wineCode": "Ver el proyecto en GitHub",
+    "wineData": "Fuente de los datos",
+    "promptTitle": "Cinco buenas prácticas para trabajar con IA generativa",
+    "promptCase": "Caso práctico · Clasificación de vinos con Python",
+    "promptGroup": "Elegir una práctica",
+    "promptLabel": "Instrucción reformulada",
+    "promptOne": "Definir el objetivo",
+    "promptTwo": "Describir los datos",
+    "promptThree": "Fijar las condiciones",
+    "promptFour": "Afinar la instrucción",
+    "promptFive": "Verificar las cifras",
+    "pGoalTitle": "Precisar la pregunta y el resultado esperado",
+    "pGoalAsk": "«Adapta el notebook de clasificación de alubias para identificar la variedad de uva de un vino. Compara tres modelos en una tabla y comenta el código para un público de agrónomos».",
+    "pGoalCheck": "En el notebook",
+    "pGoalText": "Una misma tabla compara el porcentaje de aciertos del árbol de decisión, el bosque aleatorio y los k vecinos más cercanos (KNN).",
+    "pGoalInput": "13 medidas químicas",
+    "pGoalOutput": "1 variedad entre 3",
+    "pDataTitle": "Indicar qué debe predecir el modelo",
+    "pDataAsk": "«La primera columna indica la variedad de uva de cada vino. Sepárala de las 13 medidas de laboratorio antes de entrenar el modelo».",
+    "pDataCheck": "Comprobación en el código",
+    "pDataText": "Se excluye la columna de la variedad de las medidas utilizadas para comparar los vinos. De lo contrario, el modelo ya tendría la respuesta.",
+    "pDataInput": "13 medidas",
+    "pDataInputNote": "Para comparar los vinos",
+    "pDataTarget": "1 respuesta",
+    "pDataTargetNote": "La variedad que se quiere predecir",
+    "pRulesTitle": "Aplicar las mismas reglas a los tres modelos",
+    "pRulesAsk": "«Reserva el 25 % de los vinos para la prueba final. Compara los tres modelos con los demás vinos utilizando los mismos cinco grupos de validación».",
+    "pRulesCheck": "Comprobación en el notebook",
+    "pRulesText": "Los 45 vinos de prueba se mantienen aparte durante la selección del modelo. Los tres métodos se comparan con los mismos 133 vinos.",
+    "pTrain": "133 vinos",
+    "pTrainNote": "Entrenamiento y selección",
+    "pTest": "45 vinos",
+    "pTestNote": "Prueba final",
+    "pEditTitle": "Precisar qué debe cambiar y qué debe mantenerse",
+    "pEditAsk": "«Mantén los 12 intervalos y la altura de las barras. Asigna un color a cada variedad para mostrar la composición de cada barra».",
+    "pEditCheck": "Comprobación en el gráfico",
+    "pCompare": "Comparar las dos versiones del histograma",
+    "pBefore": "Antes",
+    "pAfter": "Después",
+    "pChart": "Vinos por intervalo · 178 vinos",
+    "pProline": "Contenido de prolina",
+    "pAll": "Todas las variedades",
+    "pBeforeText": "La segunda barra agrupa 32 vinos con valores de prolina parecidos. ¿Qué variedades están representadas?",
+    "pAfterText": "La segunda barra conserva su altura. De sus 32 vinos, 25 pertenecen a la variedad 2 y 7 a la variedad 3.",
+    "pChartLabel": "Número de vinos en los 12 intervalos de prolina, de menor a mayor. 17, 32, 29, 29, 16, 9, 18, 8, 13, 1, 5 y 1.",
+    "pVerifyTitle": "Comprobar el tamaño de la muestra antes de concluir",
+    "pVerifyAsk": "«Después de cada análisis, distingue el resultado observado, su interpretación y la conclusión que permite extraer».",
+    "pVerifyCheck": "Verificación mediante el cálculo",
+    "pVerifyText": "El modelo reconoció todos los vinos de la variedad 3. Solo había 12. Un único error habría reducido el porcentaje de aciertos en 8,33 puntos.",
+    "pObserved": "Resultado observado",
+    "pHypothesis": "Con un error más",
+    "pPerfect": "12 / 12 · 100 %",
+    "pAlmost": "11 / 12 · 91,67 %",
+    "pLink": "Ver los ejemplos en GitHub",
+    "pWineLink": "Volver al proyecto de los vinos",
+    "winePrompts": "Ejemplos de prompts"
   }
 };
       const root = document.documentElement;
@@ -967,6 +1398,15 @@
       const skillTitle = document.querySelector('#skill-note h3');
       const skillDescription = document.querySelector('#skill-note p');
       let selectedSkill = document.querySelector('.skill-parcel[aria-pressed="true"]').dataset.skill;
+
+      const examples = document.querySelectorAll('#prompt-engineering .choices button');
+      examples.forEach(button => button.addEventListener('click', () => {
+        examples.forEach(item => {
+          const selected = item === button;
+          item.setAttribute('aria-pressed', String(selected));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+      }));
 
       function renderSkill() {
         const text = translations[language];
