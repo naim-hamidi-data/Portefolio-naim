@@ -317,6 +317,9 @@
     .project-note { margin-top:12px; color:var(--muted); font-size:.75rem; }
     @media(max-width:520px) { .looker-preview { max-width:220px; } }
     .looker-actions { display:flex; flex-wrap:wrap; gap:0 20px; }
+    .fruit-details { margin-top:14px; }
+    .fruit-details summary { width:fit-content; color:var(--green); font-size:.875rem; font-weight:600; cursor:pointer; }
+    .fruit-details .description { margin-top:10px; }
   </style>
 </head>
 <body>
@@ -417,6 +420,25 @@
               <p class="description" data-i18n="envDescription">Help farmers review environmental requirements and identify points to check on their farm.</p>
               <span class="project-cta" data-i18n="envReport">Explore the tool</span>
             </a>
+          </article>
+        </section>
+        <section class="project-category" aria-labelledby="category-machine-learning">
+          <h3 class="category-heading" id="category-machine-learning"><span data-i18n="categoryMachineLearning">Data and machine learning</span></h3>
+          <article>
+            <div class="project-card" id="fruit-classification">
+              <h4 class="project-title" data-i18n="fruitTitle">Identifying fruit from measurements</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="fruitMethods">Supervised machine learning · Model comparison · Cross-validation</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="fruitTools">Python · pandas · scikit-learn · Jupyter</dd>
+              </dl>
+              <p class="description" data-i18n="fruitDescription">I developed and compared six models to tell apples, mandarins, oranges and lemons apart using their mass, width, height and colour score.</p>
+              <details class="fruit-details">
+                <summary data-i18n="fruitDetails">How it works and where it could be used</summary>
+                <p class="description" data-i18n="fruitWork">I explored the measurements from 59 fruits, compared the models using the same splits and tested whether simulated data improved a decision tree. Two models correctly identified all 12 fruits in the test. More real samples are needed to see how they perform on new batches.</p>
+                <p class="description" data-i18n="fruitBusiness">In a packing house, the same approach could help sort fruit by type or size, flag items for quality checks, or route them to fresh sale or processing. Each use would need measurements and labels from the business, then testing on new batches.</p>
+              </details>
+              <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/fruit-classification" data-i18n="fruitCode">View notebook and code on GitHub</a>
+            </div>
           </article>
         </section>
       </div>
@@ -553,7 +575,16 @@
     "lookerReport": "Explore the dashboard · ES",
     "lookerLabel": "Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)",
     "lookerPreview": "View preview · PDF in Spanish",
-    "lookerPreviewLabel": "View the four-page Looker project PDF (in Spanish, opens in a new tab)"
+    "lookerPreviewLabel": "View the four-page Looker project PDF (in Spanish, opens in a new tab)",
+    "categoryMachineLearning": "Data and machine learning",
+    "fruitTitle": "Identifying fruit from measurements",
+    "fruitMethods": "Supervised machine learning · Model comparison · Cross-validation",
+    "fruitTools": "Python · pandas · scikit-learn · Jupyter",
+    "fruitDescription": "I developed and compared six models to tell apples, mandarins, oranges and lemons apart using their mass, width, height and colour score.",
+    "fruitDetails": "How it works and where it could be used",
+    "fruitWork": "I explored the measurements from 59 fruits, compared the models using the same splits and tested whether simulated data improved a decision tree. Two models correctly identified all 12 fruits in the test. More real samples are needed to see how they perform on new batches.",
+    "fruitBusiness": "In a packing house, the same approach could help sort fruit by type or size, flag items for quality checks, or route them to fresh sale or processing. Each use would need measurements and labels from the business, then testing on new batches.",
+    "fruitCode": "View notebook and code on GitHub"
   },
   "fr": {
     "skip": "Aller aux projets",
@@ -623,7 +654,16 @@
     "lookerReport": "Explorer le tableau de bord · ES",
     "lookerLabel": "Ouvrir le tableau de bord Looker Studio sur l’irrigation de l’olivier (en espagnol, nouvel onglet)",
     "lookerPreview": "Voir l’aperçu · PDF en espagnol",
-    "lookerPreviewLabel": "Consulter les quatre pages du projet Looker en PDF (en espagnol, nouvel onglet)"
+    "lookerPreviewLabel": "Consulter les quatre pages du projet Looker en PDF (en espagnol, nouvel onglet)",
+    "categoryMachineLearning": "Données et machine learning",
+    "fruitTitle": "Reconnaître un fruit à partir de ses mesures",
+    "fruitMethods": "Machine learning supervisé · Comparaison de modèles · Validation croisée",
+    "fruitTools": "Python · pandas · scikit-learn · Jupyter",
+    "fruitDescription": "J’ai développé et comparé six modèles pour reconnaître une pomme, une mandarine, une orange ou un citron à partir de sa masse, de sa largeur, de sa hauteur et de son indice de couleur.",
+    "fruitDetails": "Voir la démarche et les usages possibles",
+    "fruitWork": "J’ai exploré les mesures de 59 fruits, comparé les modèles dans les mêmes conditions et testé si des données simulées amélioraient un arbre de décision. Deux modèles ont reconnu les 12 fruits du test. Il faudrait davantage de mesures réelles pour vérifier leurs résultats sur de nouveaux lots.",
+    "fruitBusiness": "En station de conditionnement, la même démarche pourrait aider à trier les fruits par type ou calibre, à signaler ceux qui nécessitent un contrôle qualité ou à les orienter vers la vente en frais ou la transformation. Chaque usage demanderait des données annotées selon les critères de l’entreprise et une validation sur de nouveaux lots.",
+    "fruitCode": "Voir le notebook et le code sur GitHub"
   },
   "es": {
     "skip": "Ir a los proyectos",
@@ -693,7 +733,16 @@
     "lookerReport": "Explorar el cuadro de mando · ES",
     "lookerLabel": "Abrir el cuadro de mando de Looker Studio sobre el riego del olivar (en español, nueva pestaña)",
     "lookerPreview": "Ver el resumen · PDF en español",
-    "lookerPreviewLabel": "Consultar las cuatro páginas del proyecto Looker en PDF (en español, nueva pestaña)"
+    "lookerPreviewLabel": "Consultar las cuatro páginas del proyecto Looker en PDF (en español, nueva pestaña)",
+    "categoryMachineLearning": "Datos y aprendizaje automático",
+    "fruitTitle": "Identificar una fruta a partir de sus medidas",
+    "fruitMethods": "Aprendizaje supervisado · Comparación de modelos · Validación cruzada",
+    "fruitTools": "Python · pandas · scikit-learn · Jupyter",
+    "fruitDescription": "Desarrollé y comparé seis modelos para distinguir manzanas, mandarinas, naranjas y limones a partir de su masa, anchura, altura e índice de color.",
+    "fruitDetails": "Ver el método y sus posibles aplicaciones",
+    "fruitWork": "Exploré las medidas de 59 frutas, comparé los modelos con las mismas particiones y probé si los datos simulados mejoraban un árbol de decisión. Dos modelos identificaron correctamente las 12 frutas de prueba. Harían falta más medidas reales para comprobar su rendimiento en nuevos lotes.",
+    "fruitBusiness": "En una central hortofrutícola, el mismo método podría ayudar a clasificar por tipo o calibre, señalar las frutas que necesitan un control de calidad u orientarlas a la venta en fresco o a la transformación. Cada aplicación requeriría datos etiquetados con los criterios de la empresa y una validación con nuevos lotes.",
+    "fruitCode": "Ver el notebook y el código en GitHub"
   }
 };
       const root = document.documentElement;
