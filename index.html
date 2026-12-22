@@ -382,6 +382,18 @@
       .fruit-flow>li:last-child>.fruit-picto { width:32px; height:32px; }
       .fruit-flow>li:not(:last-child)::after { top:auto; right:auto; left:20px; bottom:-8px; transform:rotate(135deg); }
     }
+    .study-skills {margin:45px 0 0}
+    .study-intro {max-width:65ch;color:var(--muted);font-size:.92rem;margin:0 0 18px}
+    .study-cards {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .study-cards li {display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+    .study-cards svg {width:32px;height:32px;padding:5px;border-radius:6px;color:var(--green);background:var(--badge);fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+    .study-cards h3 {margin:0;line-height:1.28;font-size:1.05rem;text-wrap:balance}
+    .study-cards p {margin:0;color:var(--muted);font-size:.85rem;line-height:1.55}
+    .study-tools {margin-top:auto;padding-top:5px;font-size:.75rem;color:var(--text);line-height:1.55}
+    .study-tools b {display:block;color:var(--muted);font-weight:500}
+    .study-cards a {display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;font-size:.8rem;min-height:34px;text-decoration:underline;text-underline-offset:3px}
+    .project-category .category-heading {scroll-margin-top:22px}
+    @media(max-width:600px){.study-cards {grid-template-columns:1fr}.study-cards a {min-height:44px}.study-skills {margin-top:24px}}
   </style>
   <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
 </head>
@@ -415,48 +427,53 @@
 
 
     <div class="mobile-drawing" aria-hidden="true"><div class="sketch drone"></div></div>
+    <section class="study-skills" aria-labelledby="skills-title">
+      <div class="section-heading"><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
+      <p class="study-intro"><span data-i18n="skillsIntro">The DigitalAgri master’s programme explores how digital technologies are used in agriculture, food systems and forestry.</span></p>
+      <ul class="study-cards">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+          <h3><span data-i18n="sk_db">Farm databases</span></h3>
+          <p><span data-i18n="desc_db">Combine, structure and check data from multiple farms.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> SQL · BigQuery · Oracle · MongoDB</div>
+          <a href="#category-databases"><span data-i18n="link_db">Explore the farm database</span> <span aria-hidden="true">↓</span></a>
+        </li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 17l5-7 4 3 6-8"/><circle cx="11" cy="10" r="1"/></svg>
+          <h3><span data-i18n="sk_ml">Data analysis and machine learning</span></h3>
+          <p><span data-i18n="desc_ml">Explore data, compare models and assess their errors on new examples.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> Python · pandas · SciPy · scikit-learn</div>
+          <a href="#category-machine-learning"><span data-i18n="link_ml">Explore the fruit and wine projects</span> <span aria-hidden="true">↓</span></a>
+        </li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15"/></svg>
+          <h3><span data-i18n="sk_geo">GIS and remote sensing</span></h3>
+          <p><span data-i18n="desc_geo">Combine terrain, satellite imagery and field boundaries to understand spatial variation.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> QGIS · Google Earth Engine · GeoPandas · Rasterio</div>
+          <a href="#category-precision"><span data-i18n="link_geo">Explore the maps</span> <span aria-hidden="true">↓</span></a>
+        </li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2"/><path d="M12 12v9m-4 0h8M7 5a7 7 0 0 0 0 10m10-10a7 7 0 0 1 0 10M4 2a11 11 0 0 0 0 16m16-16a11 11 0 0 1 0 16"/></svg>
+          <h3><span data-i18n="sk_iot">Agricultural sensors and IoT</span></h3>
+          <p><span data-i18n="desc_iot">Collect, transmit and visualise field measurements over time.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> MQTT · Node-RED · FIWARE · Grafana</div>
+          
+        </li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4M7 13v-3m5 3V7m5 6V9"/></svg>
+          <h3><span data-i18n="sk_oad">Decision support tools</span></h3>
+          <p><span data-i18n="desc_oad">Turn climate data or agronomic rules into dashboards and self-assessment tools.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> Looker Studio · Power BI · SQL</div>
+          <a href="#category-decision"><span data-i18n="link_oad">Explore the decision tools</span> <span aria-hidden="true">↓</span></a>
+        </li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3v5c0 6-4 10-9 12-5-2-9-6-9-12V5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>
+          <h3><span data-i18n="sk_risk">Agricultural risk and damage assessment</span></h3>
+          <p><span data-i18n="desc_risk">Identify hazards, assess crop vulnerability and document observed losses.</span></p>
+          <div class="study-tools"><b data-i18n="toolsLabel">Tools</b> <span data-i18n="riskStack">Field observations · Mapping · Assessment sheets</span></div>
+          
+        </li>
+      </ul>
+    </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-grid">
-        <section class="project-category" aria-labelledby="category-precision">
-          <h3 class="category-heading" id="category-precision"><span data-i18n="categoryPrecision">Precision agriculture</span></h3>
-          <article>
-            <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
-              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span data-i18n="placeCordoba">Córdoba, Spain</span></div>
-              <h4 class="project-title" data-i18n="kmeansTitle">Field zoning with K-means</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</dd>
-            </dl>
-              <div class="project-presentation project-with-image">
-                <div class="kmeans-preview" aria-hidden="true"></div>
-                <p class="description" data-i18n="kmeansDescription">Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.</p>
-              </div>
-              <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
-            </a>
-          </article>
-        </section>
-        <div class="mobile-drawing between" aria-hidden="true"><div class="sketch screen"></div></div>
-        <section class="project-category" aria-labelledby="category-environment">
-          <h3 class="category-heading" id="category-environment"><span data-i18n="categoryEnvironment">Environment and biodiversity</span></h3>
-          <article>
-            <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
-              <h4 class="project-title" data-i18n="gisTitle">Mapping nitrate pollution risks and biodiversity in QGIS</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="gisTools">QGIS</dd>
-            </dl>
-              <div class="project-presentation project-with-icon">
-                <span class="project-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></span>
-                <p class="description" data-i18n="gisDescription">Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.</p>
-              </div>
-              <span class="project-cta" data-i18n="map">View map · PDF</span>
-            </a>
-          </article>
-        </section>
-        <section class="project-category" aria-labelledby="category-decision">
-          <h3 class="category-heading" id="category-decision"><span data-i18n="categoryDecision">Advice and decision support</span></h3>
+        <section class="project-category" aria-labelledby="category-databases">
+          <h3 class="category-heading" id="category-databases"><span data-i18n="sk_db">Farm databases</span></h3>
           <article id="erp-agricole" aria-labelledby="erp-title">
             <div class="project-card">
               <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
@@ -576,21 +593,9 @@
               </div>
             </div>
           </article>
-          <article>
-            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
-              <h4 class="project-title" data-i18n="envTitle">Conditionnalité 31 · Environmental self-assessment</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="envMethods">Guided questionnaire · Decision rules</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="envTools">HTML · CSS · JavaScript</dd>
-            </dl>
-              <p class="description" data-i18n="envDescription">Help farmers review environmental requirements and identify points to check on their farm.</p>
-              <span class="project-cta" data-i18n="envReport">Explore the tool</span>
-            </a>
-          </article>
         </section>
         <section class="project-category" aria-labelledby="category-machine-learning">
-          <h3 class="category-heading" id="category-machine-learning"><span data-i18n="categoryMachineLearning">Data and machine learning</span></h3>
+          <h3 class="category-heading" id="category-machine-learning"><span data-i18n="sk_ml">Data analysis and machine learning</span></h3>
           <article>
             <div class="project-card" id="fruit-classification">
               <h4 class="project-title" data-i18n="fruitTitle">Identifying fruit from measurements</h4>
@@ -710,6 +715,54 @@
               </div>
             </div>
           </article>
+        </section>
+        <section class="project-category" aria-labelledby="category-precision">
+          <span id="category-environment"></span><h3 class="category-heading" id="category-precision"><span data-i18n="sk_geo">GIS and remote sensing</span></h3>
+          <article>
+            <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
+              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span data-i18n="placeCordoba">Córdoba, Spain</span></div>
+              <h4 class="project-title" data-i18n="kmeansTitle">Field zoning with K-means</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</dd>
+            </dl>
+              <div class="project-presentation project-with-image">
+                <div class="kmeans-preview" aria-hidden="true"></div>
+                <p class="description" data-i18n="kmeansDescription">Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.</p>
+              </div>
+              <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
+            </a>
+          </article>
+          <article>
+            <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
+              <h4 class="project-title" data-i18n="gisTitle">Mapping nitrate pollution risks and biodiversity in QGIS</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="gisTools">QGIS</dd>
+            </dl>
+              <div class="project-presentation project-with-icon">
+                <span class="project-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></span>
+                <p class="description" data-i18n="gisDescription">Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.</p>
+              </div>
+              <span class="project-cta" data-i18n="map">View map · PDF</span>
+            </a>
+          </article>
+        </section>
+        <section class="project-category" aria-labelledby="category-decision">
+          <h3 class="category-heading" id="category-decision"><span data-i18n="sk_oad">Decision support tools</span></h3>
+          <article>
+            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)">
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
+              <h4 class="project-title" data-i18n="envTitle">Conditionnalité 31 · Environmental self-assessment</h4>
+              <dl class="project-facts">
+              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="envMethods">Guided questionnaire · Decision rules</dd>
+              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="envTools">HTML · CSS · JavaScript</dd>
+            </dl>
+              <p class="description" data-i18n="envDescription">Help farmers review environmental requirements and identify points to check on their farm.</p>
+              <span class="project-cta" data-i18n="envReport">Explore the tool</span>
+            </a>
+          </article>
           <article>
             <div class="project-card" id="looker-project">
               <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span class="flag flag-an" aria-hidden="true"></span><span data-i18n="placeAndalusia">Andalusia, Spain</span></div>
@@ -773,7 +826,7 @@
           </article>
         </section>
         <section class="project-category" aria-labelledby="category-generative-ai">
-          <h3 class="category-heading" id="category-generative-ai"><span data-i18n="categoryGenerative">Generative AI &amp; Prompt Engineering</span></h3>
+          <h3 class="category-heading" id="category-generative-ai"><span data-i18n="crossAI">Cross-project practice · Generative AI</span></h3>
           <article aria-labelledby="prompt-project-title">
             <div class="project-card" id="prompt-engineering">
               <h4 class="project-title" id="prompt-project-title" data-i18n="promptTitle">Five practices for working with generative AI</h4>
@@ -882,32 +935,6 @@
       </section>
     </section>
 
-    <section class="skills-map" aria-labelledby="skills-title">
-      <div class="section-heading"><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
-      <p class="skills-instruction" data-i18n="skillsInstruction">Choose a field to explore a skill.</p>
-      <div class="parcel-grid" role="group" aria-labelledby="skills-title">
-        <button class="skill-parcel" type="button" data-skill="agronomy" aria-controls="skill-note" aria-pressed="false">
-          <img src="assets/avatar_printemps.png" alt="" width="42" height="42" loading="lazy">
-          <span class="skill-name" data-i18n="agronomyTitle">Agronomy</span>
-        </button>
-        <button class="skill-parcel" type="button" data-skill="terrain" aria-controls="skill-note" aria-pressed="true">
-          <img src="assets/avatar_ete.png" alt="" width="42" height="42" loading="lazy">
-          <span class="skill-name" data-i18n="terrainTitle">Working with farmers</span>
-        </button>
-        <button class="skill-parcel" type="button" data-skill="agtech" aria-controls="skill-note" aria-pressed="false">
-          <img src="assets/avatar_automne.png" alt="" width="42" height="42" loading="lazy">
-          <span class="skill-name" data-i18n="agtechTitle">AgTech and data</span>
-        </button>
-        <button class="skill-parcel" type="button" data-skill="risk" aria-controls="skill-note" aria-pressed="false">
-          <img src="assets/avatar_hiver.png" alt="" width="42" height="42" loading="lazy">
-          <span class="skill-name" data-i18n="riskTitle">Agricultural risk management</span>
-        </button>
-      </div>
-      <div class="skill-note" id="skill-note" aria-live="polite" aria-atomic="true">
-        <h3>Working with farmers</h3>
-        <p>Listening to farmers, learning from their firsthand experience and explaining technical topics clearly.</p>
-      </div>
-    </section>
 
     <footer data-i18n-aria="contact" aria-label="Contact">
       <div class="contact-links">
@@ -933,6 +960,25 @@
     (() => {
       const translations = {
   "en": {
+    "skillsIntro": "The DigitalAgri master’s programme explores how digital technologies are used in agriculture, food systems and forestry.",
+    "riskStack": "Field observations · Mapping · Assessment sheets",
+    "crossAI": "Cross-project practice · Generative AI",
+    "sk_db": "Farm databases",
+    "desc_db": "Combine, structure and check data from multiple farms.",
+    "link_db": "Explore the farm database",
+    "sk_ml": "Data analysis and machine learning",
+    "desc_ml": "Explore data, compare models and assess their errors on new examples.",
+    "link_ml": "Explore the fruit and wine projects",
+    "sk_geo": "GIS and remote sensing",
+    "desc_geo": "Combine terrain, satellite imagery and field boundaries to understand spatial variation.",
+    "link_geo": "Explore the maps",
+    "sk_iot": "Agricultural sensors and IoT",
+    "desc_iot": "Collect, transmit and visualise field measurements over time.",
+    "sk_oad": "Decision support tools",
+    "desc_oad": "Turn climate data or agronomic rules into dashboards and self-assessment tools.",
+    "link_oad": "Explore the decision tools",
+    "sk_risk": "Agricultural risk and damage assessment",
+    "desc_risk": "Identify hazards, assess crop vulnerability and document observed losses.",
     "erpTitle": "Developing and managing a farm database for corporate social responsibility",
     "erpMethods": "Data quality checks · Data entry standards · Progress tracking",
     "erpTargets": "EU climate targets",
@@ -1212,6 +1258,25 @@
     "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
+    "skillsIntro": "Le master DigitalAgri approfondit les usages des technologies numériques en agriculture, dans l’agroalimentaire et en foresterie.",
+    "riskStack": "Observations de terrain · Cartographie · Grilles d’évaluation",
+    "crossAI": "Pratique transversale · IA générative",
+    "sk_db": "Bases de données agricoles",
+    "desc_db": "Rassembler, structurer et fiabiliser les données de plusieurs exploitations.",
+    "link_db": "Voir la base de données RSE",
+    "sk_ml": "Analyse de données et machine learning",
+    "desc_ml": "Explorer les données, comparer des modèles et évaluer leurs erreurs sur de nouveaux exemples.",
+    "link_ml": "Voir les projets fruits et vins",
+    "sk_geo": "Cartographie et télédétection",
+    "desc_geo": "Croiser relief, images satellites et données parcellaires pour comprendre les différences sur le terrain.",
+    "link_geo": "Explorer les cartes",
+    "sk_iot": "Capteurs agricoles et IoT",
+    "desc_iot": "Collecter, transmettre et visualiser les mesures de terrain au fil du temps.",
+    "sk_oad": "Outils d’aide à la décision",
+    "desc_oad": "Transformer des données climatiques ou des règles agronomiques en tableaux de bord et en autodiagnostics.",
+    "link_oad": "Découvrir les outils de conseil",
+    "sk_risk": "Risques et dommages agricoles",
+    "desc_risk": "Identifier les aléas, évaluer la vulnérabilité des cultures et documenter les pertes observées.",
     "erpTitle": "Développement et gestion d’une base de données d’exploitations agricoles pour la RSE",
     "erpMethods": "Contrôle des données · Harmonisation de la saisie · Suivi des dossiers",
     "erpTargets": "Objectifs climatiques de l’Union européenne",
@@ -1491,6 +1556,25 @@
     "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
+    "skillsIntro": "El máster DigitalAgri profundiza en las aplicaciones de la tecnología digital en la agricultura, el sector agroalimentario y el ámbito forestal.",
+    "riskStack": "Observaciones de campo · Cartografía · Fichas de evaluación",
+    "crossAI": "Práctica transversal · IA generativa",
+    "sk_db": "Bases de datos agrícolas",
+    "desc_db": "Reunir, estructurar y verificar datos de varias explotaciones.",
+    "link_db": "Ver la base de datos de RSE",
+    "sk_ml": "Análisis de datos y aprendizaje automático",
+    "desc_ml": "Explorar los datos, comparar modelos y evaluar sus errores con ejemplos nuevos.",
+    "link_ml": "Ver los proyectos de frutas y vinos",
+    "sk_geo": "Cartografía y teledetección",
+    "desc_geo": "Combinar el relieve, las imágenes de satélite y los límites de parcelas para estudiar la variabilidad espacial.",
+    "link_geo": "Explorar los mapas",
+    "sk_iot": "Sensores agrícolas e IoT",
+    "desc_iot": "Recopilar, transmitir y visualizar la evolución de las mediciones de campo.",
+    "sk_oad": "Herramientas de apoyo a la decisión",
+    "desc_oad": "Transformar datos climáticos o criterios agronómicos en paneles de control y herramientas de autodiagnóstico.",
+    "link_oad": "Explorar las herramientas de asesoramiento",
+    "sk_risk": "Riesgos y daños agrícolas",
+    "desc_risk": "Identificar amenazas, evaluar la vulnerabilidad de los cultivos y documentar las pérdidas observadas.",
     "erpTitle": "Desarrollo y gestión de una base de datos de explotaciones agrícolas para la RSE",
     "erpMethods": "Control de calidad de los datos · Normalización de la entrada de datos · Seguimiento de expedientes",
     "erpTargets": "Objetivos climáticos de la Unión Europea",
@@ -1777,10 +1861,6 @@
       const media = matchMedia('(prefers-color-scheme: dark)');
       let language = 'en';
       let manualTheme = false;
-      const parcels = document.querySelectorAll('.skill-parcel');
-      const skillTitle = document.querySelector('#skill-note h3');
-      const skillDescription = document.querySelector('#skill-note p');
-      let selectedSkill = document.querySelector('.skill-parcel[aria-pressed="true"]').dataset.skill;
 
       document.querySelectorAll('#prompt-engineering .choices, #erp-agricole .rse-switch').forEach(group => {
         const buttons = group.querySelectorAll('button[aria-controls]');
@@ -1796,18 +1876,6 @@
         group.hidden = false;
       });
 
-      function renderSkill() {
-        const text = translations[language];
-        skillTitle.textContent = text[selectedSkill + 'Title'];
-        skillDescription.textContent = text[selectedSkill + 'Description'];
-        parcels.forEach(parcel => parcel.setAttribute('aria-pressed', String(parcel.dataset.skill === selectedSkill)));
-      }
-
-      parcels.forEach(parcel => parcel.addEventListener('click', () => {
-        if (selectedSkill === parcel.dataset.skill) return;
-        selectedSkill = parcel.dataset.skill;
-        renderSkill();
-      }));
       try {
         const saved = localStorage.getItem('naim-portfolio-language');
         if (Object.prototype.hasOwnProperty.call(translations, saved)) language = saved;
@@ -1837,7 +1905,6 @@
         document.querySelector('meta[name="description"]').content = 'Naïm Hamidi — ' + text.role + '. ' + text.slogan1 + ' ' + text.slogan2 + ' ' + text.availability + '.';
         document.getElementById('rse-targets-heading').href = 'https://www.consilium.europa.eu/' + language + '/policies/climate-change/';
         document.querySelector('#kmeans-project-link').href = 'assets/Kmeans_Rabanales_' + language.toUpperCase() + '.pdf';
-        renderSkill();
         updateThemeLabel();
       }
       function applyTheme(theme) {
