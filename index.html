@@ -383,7 +383,7 @@
       .fruit-flow>li:not(:last-child)::after { top:auto; right:auto; left:20px; bottom:-8px; transform:rotate(135deg); }
     }
   </style>
-  <link rel="stylesheet" href="assets/project-studies.css">
+  <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
 </head>
 <body>
   <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
@@ -457,7 +457,125 @@
         </section>
         <section class="project-category" aria-labelledby="category-decision">
           <h3 class="category-heading" id="category-decision"><span data-i18n="categoryDecision">Advice and decision support</span></h3>
-          <article id="erp-agricole" aria-labelledby="erp-title"><div class="project-card"><div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div><h4 class="project-title" id="erp-title"><span data-i18n="erpTitle">Keeping farm records up to date</span></h4><p class="description"><span data-i18n="erpMission">In summer 2023 at Crédit Agricole Toulouse 31, I updated farm production records in the ERP and an existing Excel workbook. I prepared a data-entry guide for advisers and sent weekly updates on progress and recurring questions.</span></p><p class="description"><span data-i18n="erpRebuild">For this portfolio, I rebuilt the workbook around six linked tables and generated 400 fictional farm records for the 2023 season: 300 arable farms, 20 vineyards and 80 cattle farms. The ERP screens and weekly figures are illustrative.</span></p><details><summary><span data-i18n="erpSchema">Farm records and table relationships</span></summary><img src="assets/erp-agricole/schema.png" alt="EXPLOITATION → CAMPAGNE → CULTURE ; EXPLOITATION → CHEPTEL, MATERIEL, BILAN_CARBONE" loading="lazy" style="width:100%;height:auto"></details><p><span data-i18n="erpLang">Resources in French</span></p><ul><li><a href="assets/erp-agricole/Portefeuille_agricole_31_2023.xlsx"><span data-i18n="erpBook">Workbook · XLSX</span></a></li><li><span data-i18n="erpGuide">Adviser guide</span> · <a href="assets/erp-agricole/Guide_conseillers_ERP_agricole.pdf">PDF</a> · <a href="assets/erp-agricole/Guide_conseillers_ERP_agricole.docx">Word</a></li><li><span data-i18n="erpWeek">Weekly update</span> · <a href="assets/erp-agricole/Fiche_hebdomadaire_agricole_S29.pdf">PDF</a> · <a href="assets/erp-agricole/Fiche_hebdomadaire_agricole_S29.docx">Word</a></li></ul></div></article>
+          <article id="erp-agricole" aria-labelledby="erp-title">
+            <div class="project-card">
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
+              <h4 class="project-title" id="erp-title" data-i18n="erpTitle">Developing and managing a farm database for corporate social responsibility</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="erpMethods">Data quality checks · Data entry standards · Progress tracking</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd>ERP · Excel</dd>
+              </dl>
+              <aside class="rse-targets" aria-labelledby="rse-targets-heading">
+                <a id="rse-targets-heading" href="https://www.consilium.europa.eu/en/policies/climate-change/" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="erpTargets">EU climate targets</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <dl>
+                  <dt>2030</dt><dd data-i18n="erpTarget2030">Cut net greenhouse gas emissions by at least 55% from 1990 levels.</dd>
+                  <dt>2050</dt><dd data-i18n="erpTarget2050">Achieve climate neutrality.</dd>
+                </dl>
+              </aside>
+              <p class="description" data-i18n="erpContext">Identifying the largest sources of emissions on each farm helps prioritise reduction measures. The project support role involved collecting, checking and updating records on crops, livestock and machinery ahead of that analysis.</p>
+              <h5 data-i18n="erpPath">Project stages</h5>
+              <ol class="rse-path">
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-9h16l-3 9a1.5 1.5 0 0 1-1.5 1h-13A1.5 1.5 0 0 1 3 19Z"/></svg>
+                  <strong data-i18n="erpSources">Identify sources</strong><span data-i18n="erpSourceDetail">Review the ERP, paper files, farm accounts and CAP declarations. The national team and project lead decide which data to include.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><rect x="2" y="15" width="7" height="6" rx="1"/><rect x="15" y="15" width="7" height="6" rx="1"/><path d="M12 9v3M5.5 15v-3h13v3"/></svg>
+                  <strong data-i18n="erpDesign">Design the database</strong><span data-i18n="erpDesignDetail">Support the project team in defining the tables and the links between farms, growing seasons and crops.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+                  <strong data-i18n="erpStandards">Set entry standards</strong><span data-i18n="erpStandardDetail">Specify the type, unit and allowed values for each field. Livestock counts are whole numbers, while areas in hectares can include decimals.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="11" cy="5.5" rx="8" ry="3"/><path d="M3 5.5v13c0 1.7 3.6 3 8 3M19 5.5v5M3 12c0 1.7 3.6 3 8 3l2-.1M13 18l3 3 6-7"/></svg>
+                  <strong data-i18n="erpEntry">Enter and check data</strong><span data-i18n="erpEntryDetail">Work with local advisers to update ERP records, resolve discrepancies with farmers and enter verified data in Excel.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14M5 8l4 .5M5 12l4 .5m6-4 4-.5m-4 4.5 4-.5"/></svg>
+                  <strong data-i18n="erpSupport">Document and track</strong><span data-i18n="erpSupportDetail">Write a data entry guide and send advisers a weekly progress report with answers to questions raised in the field.</span>
+                </li>
+              </ol>
+              <div class="rse-heading"><h5 id="rse-practice" data-i18n="erpPractice">The work in practice</h5><span data-i18n="erpRebuilt">Recreated examples</span></div>
+              <div class="rse-switch" role="group" aria-labelledby="rse-practice" hidden>
+                <button type="button" aria-pressed="true" aria-controls="rse-base" data-i18n="erpBaseTab">Database</button>
+                <button type="button" aria-pressed="false" aria-controls="rse-guide" data-i18n="erpGuideTab">Data entry guide</button>
+                <button type="button" aria-pressed="false" aria-controls="rse-week" data-i18n="erpWeekTab">Weekly update</button>
+              </div>
+              <div class="rse-examples" aria-live="polite">
+                <section id="rse-base" aria-labelledby="rse-base-title">
+                  <h6 id="rse-base-title" data-i18n="erpBaseTitle">Six linked tables in Excel</h6>
+                  <p data-i18n="erpBaseIntro">The workbook was recreated for this portfolio using 400 fictional farms.</p>
+                  <figure class="rse-model">
+                    <div class="rse-entity rse-root"><b data-i18n="erpFarm">Farm</b><span data-i18n="erpFarmFields">Unique ID</span></div>
+                    <ul>
+                      <li>
+                        <div class="rse-entity"><b data-i18n="erpSeason">Season</b><span data-i18n="erpSeasonFields">Year, area</span></div>
+                        <div class="rse-entity rse-crop"><b data-i18n="erpCrop">Crop</b><span data-i18n="erpCropFields">Area, yield</span></div>
+                      </li>
+                      <li><div class="rse-entity"><b data-i18n="erpHerd">Livestock</b><span data-i18n="erpHerdFields">Species, headcount</span></div></li>
+                      <li><div class="rse-entity"><b data-i18n="erpEquipment">Machinery</b><span data-i18n="erpEquipmentFields">Type, condition</span></div></li>
+                      <li><div class="rse-entity"><b data-i18n="erpCarbon">Carbon assessment</b><span data-i18n="erpCarbonFields">Status, document</span></div></li>
+                    </ul>
+                    <figcaption data-i18n="erpModelNote">The season ID links each crop to its harvest year. The carbon assessment table records whether an assessment exists and where to find it.</figcaption>
+                  </figure>
+                  <details>
+                    <summary data-i18n="erpPortfolio">Breakdown of the 400 fictional farms</summary>
+                    <dl class="rse-farms">
+                      <div><dt data-i18n="erpArable">Arable farming</dt><dd>300</dd></div>
+                      <div><dt data-i18n="erpCattle">Cattle farming</dt><dd>80</dd></div>
+                      <div><dt data-i18n="erpWine">Viticulture</dt><dd>20</dd></div>
+                    </dl>
+                  </details>
+                  <a class="rse-workbook" href="assets/erp-agricole/Portefeuille_agricole_31_2023.xlsx" download hreflang="fr">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                    <span data-i18n="erpBook">Sample workbook in French</span> · XLSX
+                  </a>
+                </section>
+                <section id="rse-guide" aria-labelledby="rse-guide-title">
+                  <h6 id="rse-guide-title" data-i18n="erpCase">A farmer grows 32 ha of wheat and irrigates 8 of them.</h6>
+                  <p data-i18n="erpQuestion">Which areas should the adviser enter in the farm record?</p>
+                  <div class="rse-field">
+                    <figure>
+                      <div class="rse-plots" aria-hidden="true"></div>
+                      <figcaption data-i18n="erpGrid">Each square represents 1 ha of wheat</figcaption>
+                    </figure>
+                    <div>
+                      <strong data-i18n="erpWheat">ERP record · Common wheat</strong>
+                      <dl>
+                        <div><dt data-i18n="erpArea">Cultivated area</dt><dd>32 ha</dd></div>
+                        <div><dt data-i18n="erpIrrigated">Of which irrigated</dt><dd>8 ha</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                  <p class="rse-note" data-i18n="erpCheck">The 8 irrigated hectares are included in the 32 hectares under wheat. Adding them again would incorrectly raise the total to 40 ha.</p>
+                  <details><summary data-i18n="erpUnit">Another example · Checking yield units</summary><p data-i18n="erpUnitDetail">If the farmer reports a wheat yield of 5.8 t/ha, the adviser enters 58 in the field for metric quintals per hectare (q/ha). If only the delivered tonnage is known, check the total harvest and harvested area first.</p></details>
+                </section>
+                <section id="rse-week" aria-labelledby="rse-week-title">
+                  <h6 id="rse-week-title" data-i18n="erpWeekTitle">168 of 400 records up to date</h6>
+                  <p data-i18n="erpWeekIntro">Week 29 · Update on 17 July 2023 · Simulated figures</p>
+                  <dl class="rse-progress">
+                    <div><dt data-i18n="erpFirst">7 July</dt><dd><span aria-hidden="true"><i style="width:35%"></i></span>140 / 400 <b>35 %</b></dd></div>
+                    <div><dt data-i18n="erpLast">14 July</dt><dd><span aria-hidden="true"><i style="width:42%"></i></span>168 / 400 <b>42 %</b></dd></div>
+                  </dl>
+                  <p class="rse-note" data-i18n="erpProgress">Another 28 records were updated in one week, leaving 232 to process. Each record counts once, after it has been checked in the ERP and entered in Excel.</p>
+                  <details><summary data-i18n="erpPriority">Which appointments take priority during harvest?</summary><p data-i18n="erpPriorityDetail">Start with records for which the documents are available. If a grower is harvesting grain, agree on a time to call back and leave the yield pending confirmation.</p></details>
+                </section>
+              </div>
+              <div class="rse-documents">
+                <a href="assets/erp-agricole/Guide_conseillers_ERP_agricole.pdf" target="_blank" rel="noopener noreferrer" hreflang="fr" type="application/pdf">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>
+                  <span data-i18n="erpGuide">Adviser guide in French</span><small>PDF</small>
+                </a>
+                <a href="assets/erp-agricole/Fiche_hebdomadaire_agricole_S29.pdf" target="_blank" rel="noopener noreferrer" hreflang="fr" type="application/pdf">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>
+                  <span data-i18n="erpWeek">Weekly report in French</span><small>PDF</small>
+                </a>
+              </div>
+            </div>
+          </article>
           <article>
             <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)">
               <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
@@ -815,14 +933,66 @@
     (() => {
       const translations = {
   "en": {
-    "erpTitle": "Keeping farm records up to date",
-    "erpMission": "In summer 2023 at Crédit Agricole Toulouse 31, I updated farm production records in the ERP and an existing Excel workbook. I prepared a data-entry guide for advisers and sent weekly updates on progress and recurring questions.",
-    "erpRebuild": "For this portfolio, I rebuilt the workbook around six linked tables and generated 400 fictional farm records for the 2023 season: 300 arable farms, 20 vineyards and 80 cattle farms. The ERP screens and weekly figures are illustrative.",
-    "erpSchema": "Farm records and table relationships",
-    "erpBook": "Workbook · XLSX",
-    "erpGuide": "Adviser guide",
-    "erpWeek": "Weekly update",
-    "erpLang": "Resources in French",
+    "erpTitle": "Developing and managing a farm database for corporate social responsibility",
+    "erpMethods": "Data quality checks · Data entry standards · Progress tracking",
+    "erpTargets": "EU climate targets",
+    "erpTarget2030": "Cut net greenhouse gas emissions by at least 55% from 1990 levels.",
+    "erpTarget2050": "Achieve climate neutrality.",
+    "erpContext": "Identifying the largest sources of emissions on each farm helps prioritise reduction measures. The project support role involved collecting, checking and updating records on crops, livestock and machinery ahead of that analysis.",
+    "erpPath": "Project stages",
+    "erpSources": "Identify sources",
+    "erpSourceDetail": "Review the ERP, paper files, farm accounts and CAP declarations. The national team and project lead decide which data to include.",
+    "erpDesign": "Design the database",
+    "erpDesignDetail": "Support the project team in defining the tables and the links between farms, growing seasons and crops.",
+    "erpStandards": "Set entry standards",
+    "erpStandardDetail": "Specify the type, unit and allowed values for each field. Livestock counts are whole numbers, while areas in hectares can include decimals.",
+    "erpEntry": "Enter and check data",
+    "erpEntryDetail": "Work with local advisers to update ERP records, resolve discrepancies with farmers and enter verified data in Excel.",
+    "erpSupport": "Document and track",
+    "erpSupportDetail": "Write a data entry guide and send advisers a weekly progress report with answers to questions raised in the field.",
+    "erpPractice": "The work in practice",
+    "erpRebuilt": "Recreated examples",
+    "erpBaseTab": "Database",
+    "erpGuideTab": "Data entry guide",
+    "erpWeekTab": "Weekly update",
+    "erpBaseTitle": "Six linked tables in Excel",
+    "erpBaseIntro": "The workbook was recreated for this portfolio using 400 fictional farms.",
+    "erpFarm": "Farm",
+    "erpFarmFields": "Unique ID",
+    "erpSeason": "Season",
+    "erpSeasonFields": "Year, area",
+    "erpCrop": "Crop",
+    "erpCropFields": "Area, yield",
+    "erpHerd": "Livestock",
+    "erpHerdFields": "Species, headcount",
+    "erpEquipment": "Machinery",
+    "erpEquipmentFields": "Type, condition",
+    "erpCarbon": "Carbon assessment",
+    "erpCarbonFields": "Status, document",
+    "erpModelNote": "The season ID links each crop to its harvest year. The carbon assessment table records whether an assessment exists and where to find it.",
+    "erpPortfolio": "Breakdown of the 400 fictional farms",
+    "erpArable": "Arable farming",
+    "erpCattle": "Cattle farming",
+    "erpWine": "Viticulture",
+    "erpBook": "Sample workbook in French",
+    "erpCase": "A farmer grows 32 ha of wheat and irrigates 8 of them.",
+    "erpQuestion": "Which areas should the adviser enter in the farm record?",
+    "erpGrid": "Each square represents 1 ha of wheat",
+    "erpWheat": "ERP record · Common wheat",
+    "erpArea": "Cultivated area",
+    "erpIrrigated": "Of which irrigated",
+    "erpCheck": "The 8 irrigated hectares are included in the 32 hectares under wheat. Adding them again would incorrectly raise the total to 40 ha.",
+    "erpUnit": "Another example · Checking yield units",
+    "erpUnitDetail": "If the farmer reports a wheat yield of 5.8 t/ha, the adviser enters 58 in the field for metric quintals per hectare (q/ha). If only the delivered tonnage is known, check the total harvest and harvested area first.",
+    "erpWeekTitle": "168 of 400 records up to date",
+    "erpWeekIntro": "Week 29 · Update on 17 July 2023 · Simulated figures",
+    "erpFirst": "7 July",
+    "erpLast": "14 July",
+    "erpProgress": "Another 28 records were updated in one week, leaving 232 to process. Each record counts once, after it has been checked in the ERP and entered in Excel.",
+    "erpPriority": "Which appointments take priority during harvest?",
+    "erpPriorityDetail": "Start with records for which the documents are available. If a grower is harvesting grain, agree on a time to call back and leave the yield pending confirmation.",
+    "erpGuide": "Adviser guide in French",
+    "erpWeek": "Weekly report in French",
     "skip": "Skip to projects",
     "role": "Agricultural Engineer · AgTech",
     "availability": "Seeking a fixed-term role or a V.I.E. assignment from June 2027",
@@ -1042,14 +1212,66 @@
     "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
-    "erpTitle": "Fiabiliser les données de 400 exploitations agricoles",
-    "erpMission": "À l’été 2023, au Crédit Agricole Toulouse 31, j’actualisais les données de production dans l’ERP et dans un classeur Excel existant. J’ai rédigé un guide de saisie pour les conseillers et leur adressais chaque semaine un point d’avancement avec les réponses aux questions de terrain.",
-    "erpRebuild": "Pour ce portfolio, j’ai reconstruit le classeur autour de six tables reliées et généré 400 exploitations fictives pour la campagne 2023 : 300 en grandes cultures, 20 en viticulture et 80 en élevage bovin. Les écrans ERP et les chiffres du suivi hebdomadaire sont des exemples reconstitués.",
-    "erpSchema": "Schéma des tables et des relations",
-    "erpBook": "Classeur · XLSX",
+    "erpTitle": "Développement et gestion d’une base de données d’exploitations agricoles pour la RSE",
+    "erpMethods": "Contrôle des données · Harmonisation de la saisie · Suivi des dossiers",
+    "erpTargets": "Objectifs climatiques de l’Union européenne",
+    "erpTarget2030": "Réduire les émissions nettes de gaz à effet de serre d’au moins 55 % par rapport à 1990.",
+    "erpTarget2050": "Atteindre la neutralité climatique.",
+    "erpContext": "Pour cibler les actions de réduction, il faut identifier les principaux postes d’émissions de chaque exploitation. La mission d’appui consiste à collecter, vérifier et actualiser les données sur les cultures, le cheptel et le matériel avant cette analyse.",
+    "erpPath": "Les étapes du projet",
+    "erpSources": "Recenser les sources",
+    "erpSourceDetail": "L’équipe nationale et le chef de projet sélectionnent les données utiles dans l’ERP, les dossiers papier, la comptabilité agricole et les déclarations PAC.",
+    "erpDesign": "Structurer la base",
+    "erpDesignDetail": "Participer à la définition des tables et des liens entre exploitations, campagnes et cultures.",
+    "erpStandards": "Harmoniser la saisie",
+    "erpStandardDetail": "Définir les types et unités de saisie. Un effectif est un nombre entier. Une surface en hectares peut comporter des décimales.",
+    "erpEntry": "Intégrer et contrôler",
+    "erpEntryDetail": "Avec les conseillers en agence, vérifier les écarts, actualiser les dossiers dans l’ERP et intégrer les données validées dans Excel.",
+    "erpSupport": "Documenter et suivre",
+    "erpSupportDetail": "Rédiger un guide de saisie et envoyer chaque semaine aux conseillers un bilan d’avancement avec les réponses aux questions de terrain.",
+    "erpPractice": "La mission en pratique",
+    "erpRebuilt": "Exemples reconstitués",
+    "erpBaseTab": "Base de données",
+    "erpGuideTab": "Guide de saisie",
+    "erpWeekTab": "Suivi hebdomadaire",
+    "erpBaseTitle": "Six tables reliées dans Excel",
+    "erpBaseIntro": "Classeur reconstitué pour le portfolio à partir de 400 exploitations fictives.",
+    "erpFarm": "Exploitation",
+    "erpFarmFields": "Identifiant unique",
+    "erpSeason": "Campagne",
+    "erpSeasonFields": "Année, surface",
+    "erpCrop": "Culture",
+    "erpCropFields": "Surface, rendement",
+    "erpHerd": "Cheptel",
+    "erpHerdFields": "Espèce, effectif",
+    "erpEquipment": "Matériel",
+    "erpEquipmentFields": "Type, état",
+    "erpCarbon": "Bilan carbone",
+    "erpCarbonFields": "Statut, justificatif",
+    "erpModelNote": "L’identifiant de campagne relie chaque culture à son année de récolte. La table « Bilan carbone » indique si un diagnostic existe et où le retrouver.",
+    "erpPortfolio": "Répartition des 400 exploitations fictives",
+    "erpArable": "Grandes cultures",
+    "erpCattle": "Élevage bovin",
+    "erpWine": "Viticulture",
+    "erpBook": "Classeur de démonstration",
+    "erpCase": "Un agriculteur cultive 32 ha de blé et en irrigue 8.",
+    "erpQuestion": "Quelles surfaces le conseiller doit-il saisir dans la fiche d’exploitation ?",
+    "erpGrid": "1 case représente 1 ha de blé",
+    "erpWheat": "Fiche ERP · Blé tendre",
+    "erpArea": "Surface cultivée",
+    "erpIrrigated": "Dont surface irriguée",
+    "erpCheck": "Les 8 ha irrigués font partie des 32 ha cultivés. En les ajoutant au total, le conseiller déclarerait 40 ha par erreur.",
+    "erpUnit": "Autre exemple · Vérifier l’unité du rendement",
+    "erpUnitDetail": "Si l’agriculteur annonce 5,8 t/ha de blé, le conseiller saisit 58 dans le champ en quintaux par hectare (q/ha). Si seul le tonnage livré est connu, il reste à vérifier la récolte totale et la surface récoltée.",
+    "erpWeekTitle": "168 dossiers à jour sur 400",
+    "erpWeekIntro": "Semaine 29 · Bilan du 17 juillet 2023 · Chiffres simulés",
+    "erpFirst": "7 juillet",
+    "erpLast": "14 juillet",
+    "erpProgress": "28 dossiers supplémentaires ont été mis à jour en une semaine. Il en reste 232 à traiter. Un dossier compte une seule fois après vérification dans l’ERP et report dans Excel.",
+    "erpPriority": "Quels rendez-vous privilégier pendant la moisson ?",
+    "erpPriorityDetail": "Traiter d’abord les dossiers dont les pièces sont disponibles. Si un céréalier est en pleine récolte, convenir avec lui d’une date de rappel et laisser le rendement à confirmer.",
     "erpGuide": "Guide des conseillers",
     "erpWeek": "Fiche hebdomadaire",
-    "erpLang": "Ressources en français",
     "skip": "Aller aux projets",
     "role": "Ingénieur agronome · AgTech",
     "availability": "À la recherche d’un CDD ou d’une mission V.I.E. à partir de juin 2027",
@@ -1269,14 +1491,66 @@
     "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
-    "erpTitle": "Actualizar los datos de 400 explotaciones agrícolas",
-    "erpMission": "En el verano de 2023, en Crédit Agricole Toulouse 31, actualizaba los datos productivos en el ERP y en un libro de Excel existente. Preparé una guía de registro para los asesores y les comunicaba cada semana los avances y las respuestas a sus consultas.",
-    "erpRebuild": "Para este portfolio diseñé seis tablas relacionadas y generé 400 explotaciones ficticias para la campaña 2023: 300 de cultivos extensivos, 20 de viticultura y 80 de ganado bovino. Las pantallas del ERP y las cifras semanales son ejemplos recreados.",
-    "erpSchema": "Esquema de las tablas y sus relaciones",
-    "erpBook": "Libro de datos · XLSX",
-    "erpGuide": "Guía de los asesores",
-    "erpWeek": "Ficha semanal",
-    "erpLang": "Recursos en francés",
+    "erpTitle": "Desarrollo y gestión de una base de datos de explotaciones agrícolas para la RSE",
+    "erpMethods": "Control de calidad de los datos · Normalización de la entrada de datos · Seguimiento de expedientes",
+    "erpTargets": "Objetivos climáticos de la Unión Europea",
+    "erpTarget2030": "Reducir las emisiones netas de gases de efecto invernadero al menos un 55 % respecto a 1990.",
+    "erpTarget2050": "Alcanzar la neutralidad climática.",
+    "erpContext": "Para decidir cómo reducir las emisiones de cada explotación, primero hay que identificar sus principales fuentes. La labor de apoyo consiste en recopilar, verificar y actualizar los datos de cultivos, ganado y maquinaria necesarios para ese análisis.",
+    "erpPath": "Etapas del proyecto",
+    "erpSources": "Identificar las fuentes",
+    "erpSourceDetail": "Revisar el ERP, los expedientes en papel, la contabilidad agraria y las declaraciones de la PAC. El equipo nacional y el responsable del proyecto seleccionan los datos que se incorporan.",
+    "erpDesign": "Estructurar la base",
+    "erpDesignDetail": "Apoyar al equipo del proyecto en la definición de las tablas y las relaciones entre explotaciones, campañas y cultivos.",
+    "erpStandards": "Normalizar los datos",
+    "erpStandardDetail": "Definir el tipo, la unidad y los valores válidos de cada campo. El número de animales es un entero y la superficie en hectáreas admite decimales.",
+    "erpEntry": "Integrar y verificar",
+    "erpEntryDetail": "Actualizar los expedientes en el ERP con los asesores de las oficinas, aclarar las discrepancias con los agricultores y trasladar los datos validados a Excel.",
+    "erpSupport": "Documentar y hacer seguimiento",
+    "erpSupportDetail": "Redactar una guía de registro y enviar a los asesores un informe semanal de avance con respuestas a las dudas surgidas en campo.",
+    "erpPractice": "El proyecto en la práctica",
+    "erpRebuilt": "Ejemplos recreados",
+    "erpBaseTab": "Base de datos",
+    "erpGuideTab": "Guía de registro",
+    "erpWeekTab": "Seguimiento semanal",
+    "erpBaseTitle": "Seis tablas relacionadas en Excel",
+    "erpBaseIntro": "Libro de Excel recreado para este portafolio con 400 explotaciones ficticias.",
+    "erpFarm": "Explotación",
+    "erpFarmFields": "Identificador único",
+    "erpSeason": "Campaña",
+    "erpSeasonFields": "Año, superficie",
+    "erpCrop": "Cultivo",
+    "erpCropFields": "Superficie, rendimiento",
+    "erpHerd": "Ganado",
+    "erpHerdFields": "Especie, censo",
+    "erpEquipment": "Maquinaria",
+    "erpEquipmentFields": "Tipo, estado",
+    "erpCarbon": "Huella de carbono",
+    "erpCarbonFields": "Estado, documento",
+    "erpModelNote": "El identificador de campaña vincula cada cultivo con su año de cosecha. La tabla de huella de carbono indica si existe un diagnóstico y dónde consultarlo.",
+    "erpPortfolio": "Distribución de las 400 explotaciones ficticias",
+    "erpArable": "Cultivos extensivos",
+    "erpCattle": "Ganadería bovina",
+    "erpWine": "Viticultura",
+    "erpBook": "Libro de ejemplo en francés",
+    "erpCase": "Un agricultor cultiva 32 ha de trigo y riega 8 de ellas.",
+    "erpQuestion": "¿Qué superficies debe introducir el asesor en la ficha de la explotación?",
+    "erpGrid": "Cada cuadro representa 1 ha de trigo",
+    "erpWheat": "Ficha del ERP · Trigo blando",
+    "erpArea": "Superficie cultivada",
+    "erpIrrigated": "De la cual se riega",
+    "erpCheck": "Las 8 ha regadas ya están incluidas en las 32 ha cultivadas. Sumarlas de nuevo daría un total erróneo de 40 ha.",
+    "erpUnit": "Otro ejemplo · Comprobar la unidad del rendimiento",
+    "erpUnitDetail": "Si el agricultor indica un rendimiento de trigo de 5,8 t/ha, el asesor introduce 58 en el campo de quintales métricos por hectárea (q/ha). Si solo se conoce el tonelaje entregado, hay que confirmar la cosecha total y la superficie cosechada.",
+    "erpWeekTitle": "168 de 400 expedientes actualizados",
+    "erpWeekIntro": "Semana 29 · Informe del 17 de julio de 2023 · Cifras simuladas",
+    "erpFirst": "7 de julio",
+    "erpLast": "14 de julio",
+    "erpProgress": "En una semana se actualizaron 28 expedientes más y quedan 232 pendientes. Cada expediente se contabiliza una sola vez, tras comprobarlo en el ERP y registrarlo en Excel.",
+    "erpPriority": "¿Qué citas conviene priorizar durante la cosecha?",
+    "erpPriorityDetail": "Empezar por los expedientes con la documentación disponible. Si un cerealista está cosechando, acordar una fecha para volver a llamarle y dejar el rendimiento pendiente de confirmación.",
+    "erpGuide": "Guía para asesores en francés",
+    "erpWeek": "Informe semanal en francés",
     "skip": "Ir a los proyectos",
     "role": "Ingeniero agrónomo · AgTech",
     "availability": "Busco un contrato de duración determinada o una misión V.I.E. a partir de junio de 2027",
@@ -1508,14 +1782,19 @@
       const skillDescription = document.querySelector('#skill-note p');
       let selectedSkill = document.querySelector('.skill-parcel[aria-pressed="true"]').dataset.skill;
 
-      const examples = document.querySelectorAll('#prompt-engineering .choices button');
-      examples.forEach(button => button.addEventListener('click', () => {
-        examples.forEach(item => {
-          const selected = item === button;
-          item.setAttribute('aria-pressed', String(selected));
-          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-        });
-      }));
+      document.querySelectorAll('#prompt-engineering .choices, #erp-agricole .rse-switch').forEach(group => {
+        const buttons = group.querySelectorAll('button[aria-controls]');
+        function showExample(button) {
+          buttons.forEach(item => {
+            const selected = item === button;
+            item.setAttribute('aria-pressed', String(selected));
+            document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+          });
+        }
+        buttons.forEach(button => button.addEventListener('click', () => showExample(button)));
+        showExample(group.querySelector('[aria-pressed="true"]'));
+        group.hidden = false;
+      });
 
       function renderSkill() {
         const text = translations[language];
@@ -1556,6 +1835,7 @@
         languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
         document.title = 'Naïm HAMIDI — ' + text.role;
         document.querySelector('meta[name="description"]').content = 'Naïm Hamidi — ' + text.role + '. ' + text.slogan1 + ' ' + text.slogan2 + ' ' + text.availability + '.';
+        document.getElementById('rse-targets-heading').href = 'https://www.consilium.europa.eu/' + language + '/policies/climate-change/';
         document.querySelector('#kmeans-project-link').href = 'assets/Kmeans_Rabanales_' + language.toUpperCase() + '.pdf';
         renderSkill();
         updateThemeLabel();
