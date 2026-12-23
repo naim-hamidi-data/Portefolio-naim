@@ -394,6 +394,51 @@
     .study-cards a {display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;font-size:.8rem;min-height:34px;text-decoration:underline;text-underline-offset:3px}
     .project-category .category-heading {scroll-margin-top:22px}
     @media(max-width:600px){.study-cards {grid-template-columns:1fr}.study-cards a {min-height:44px}.study-skills {margin-top:24px}}
+
+    /* Melon trial case study: responsive charts and illustrative sensory scores. */
+    #melon-varietal-analysis { --melon-bar:#688d70; --melon-h1:#42634e; --melon-h2:#7b9d76; --melon-h3:#d4dfc3; }
+    #melon-varietal-analysis .melon-section { margin-top:24px; }
+    #melon-varietal-analysis .melon-heading { margin:0 0 12px; font-size:.95rem; line-height:1.4; font-weight:650; }
+    .melon-workflow { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .melon-workflow li { border:1px solid var(--border); background:var(--bg); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:5px; font-size:.75rem; min-width:0; }
+    .melon-workflow strong { color:var(--green); line-height:1.4; }
+    .melon-workflow li>span { color:var(--muted); line-height:1.55; }
+    .melon-disclosure { border-left:3px solid var(--badge-border); margin:0 0 12px; padding:8px 11px; background:var(--badge); color:var(--text); font-size:.75rem; line-height:1.6; }
+    .melon-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start; }
+    .melon-charts figure { min-width:0; margin:0; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+    .melon-charts figcaption { margin:0 0 9px; font-size:.8rem; font-weight:650; line-height:1.4; }
+    .melon-bar-head { display:flex; justify-content:space-between; color:var(--muted); font-size:.65rem; }
+    .melon-bar-row { display:grid; grid-template-columns:2.1rem minmax(0,1fr) 2.5rem; gap:5px; align-items:center; font-size:.72rem; font-variant-numeric:tabular-nums; margin:6px 0; }
+    .melon-bar-row.with-group { grid-template-columns:2.1rem minmax(0,1fr) 1.8rem 1.8rem; }
+    .melon-bar-row b { text-align:right; font-size:.72rem; }
+    .melon-track { height:13px; background:var(--badge); border-radius:3px; overflow:hidden; }
+    .melon-fill { height:100%; background:var(--melon-bar); border-radius:3px; }
+    .melon-fill.waste { background:#bc8a55; }
+    .melon-fill.brix { background:#859b5b; }
+    .melon-group { text-align:center; font-weight:600; color:var(--green); }
+    .melon-legend { display:flex; flex-wrap:wrap; gap:5px 9px; font-size:.65rem; color:var(--muted); margin:0 0 10px; }
+    .melon-legend>span { display:inline-flex; align-items:center; gap:4px; }
+    .melon-legend i { width:9px; height:9px; border-radius:2px; display:inline-block; }
+    .melon-harvest-row { display:grid; grid-template-columns:2.1rem minmax(0,1fr); gap:5px; align-items:center; font-size:.72rem; margin:7px 0; }
+    .melon-stacked { display:flex; overflow:hidden; border-radius:4px; font-size:.625rem; line-height:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .melon-stacked span { text-align:center; white-space:nowrap; }
+    .melon-legend .h1,.melon-stacked .h1 { background:var(--melon-h1); color:#fff; }
+    .melon-legend .h2,.melon-stacked .h2 { background:var(--melon-h2); color:#122319; }
+    .melon-legend .h3,.melon-stacked .h3 { background:var(--melon-h3); color:#26352a; }
+    .melon-caption { color:var(--muted); margin:10px 0 0; font-size:.74rem; line-height:1.6; }
+    .melon-details { margin-top:20px; padding:11px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+    .melon-details summary { font-size:.84rem; font-weight:650; color:var(--green); cursor:pointer; }
+    .melon-sensory { width:100%; border-collapse:collapse; margin-top:12px; table-layout:fixed; font-size:.72rem; font-variant-numeric:tabular-nums; }
+    .melon-sensory th,.melon-sensory td { border-bottom:1px solid var(--border); padding:7px 4px; text-align:center; font-weight:500; overflow-wrap:anywhere; }
+    .melon-sensory thead th { font-weight:650; color:var(--green); }
+    .melon-sensory tr>th:first-child { width:55%; text-align:left; }
+    .melon-sensory tbody tr:last-child { background:var(--badge); }
+    .melon-outcome { margin-top:18px; border-left:3px solid var(--green); padding:10px 12px; background:var(--badge); font-size:.8rem; line-height:1.6; }
+    .melon-outcome strong { color:var(--green); }
+    .melon-outcome p { margin:5px 0 0; }
+    @media(max-width:620px) { .melon-charts,.melon-workflow { grid-template-columns:minmax(0,1fr); } .melon-charts figure { padding:12px; } }
+    @media(max-width:360px) { .melon-bar-row.with-group { grid-template-columns:1.7rem minmax(0,1fr) 1.6rem 1.6rem; } .melon-harvest-row { grid-template-columns:1.7rem minmax(0,1fr); } .melon-stacked { font-size:.53rem; } }
+
   </style>
   <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
 </head>
@@ -441,7 +486,7 @@
           <h3><span data-i18n="sk_ml">Data analysis and machine learning</span></h3>
           <p><span data-i18n="desc_ml">Explore data, compare models and assess their errors on new examples.</span></p>
           <div class="study-tools"><b data-i18n="stackLabel">Tech stack</b> Python · NumPy · pandas · SciPy · scikit-learn · statsmodels</div>
-          <a href="#category-machine-learning"><span data-i18n="link_ml">Explore the fruit and wine projects</span> <span aria-hidden="true">↓</span></a>
+          <a href="#category-machine-learning"><span data-i18n="link_ml">Explore the data analysis projects</span> <span aria-hidden="true">↓</span></a>
         </li>
         <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15M16 6v15"/></svg>
           <h3><span data-i18n="sk_geo">GIS and remote sensing</span></h3>
@@ -646,6 +691,78 @@
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/blob/main/projects/fruit-classification/fruit_classification.ipynb" data-i18n="fruitNotebook">Open the notebook</a>
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/fruit-classification" data-i18n="fruitCode">View the project on GitHub</a>
               </div>
+            </div>
+          </article>
+
+          <article aria-labelledby="melon-project-title">
+            <div class="project-card" id="melon-varietal-analysis">
+              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="melonPlace">France · Seed R&amp;D internship · 2022</span></div>
+              <h4 class="project-title" id="melon-project-title" data-i18n="melonTitle">Assessing melon varieties for selection</h4>
+              <dl class="project-facts">
+                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="melonMethods">Univariate statistics · ANOVA · Newman–Keuls test at 5%</dd>
+                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="melonTools">Microsoft Excel · Experimental data · Data visualisation</dd>
+              </dl>
+              <p class="description" data-i18n="melonDescription">Comparing pre-commercial melon varieties in field trials to identify a candidate with a good balance of productivity, earliness, commercial quality and taste.</p>
+              <section class="melon-section" aria-labelledby="melon-workflow">
+                <h5 class="melon-heading" id="melon-workflow" data-i18n="melonWorkflow">From field measurements to a selection recommendation</h5>
+                <ol class="melon-workflow">
+                  <li><strong data-i18n="melonStep1">Collect and structure data</strong><span data-i18n="melonStep1Text">Record plot, harvest, fruit count, weight, defects and °Brix in Excel.</span></li>
+                  <li><strong data-i18n="melonStep2">Compare performance</strong><span data-i18n="melonStep2Text">Use descriptive statistics, ANOVA and the Newman–Keuls test at 5% to compare varieties.</span></li>
+                  <li><strong data-i18n="melonStep3">Select candidates</strong><span data-i18n="melonStep3Text">Assess fruit quality and harvest profile, then compare shortlisted candidates with commercial reference varieties.</span></li>
+                </ol>
+              </section>
+              <section class="melon-section" aria-labelledby="melon-charts">
+                <h5 class="melon-heading" id="melon-charts" data-i18n="melonCharts">Illustrating the quantitative and qualitative assessment</h5>
+                <p class="melon-disclosure" data-i18n="melonDisclosure">Illustrative, fictional figures and generic variety IDs. These charts demonstrate the original analysis approach; they do not disclose the company's actual trial data or reproduce statistical test results.</p>
+                <div class="melon-charts">
+                  <figure>
+                    <figcaption data-i18n="melonYield">Mean fruit count per plot</figcaption>
+                    <div class="melon-bar-head"><span></span><span data-i18n="melonGroup">Group*</span></div>
+                    <div class="melon-bar-row with-group"><span>V01</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:98.00000000000001%"></div></div><b>4.9</b><span class="melon-group">a</span></div>
+                    <div class="melon-bar-row with-group"><span>V02</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:90%"></div></div><b>4.5</b><span class="melon-group">a</span></div>
+                    <div class="melon-bar-row with-group"><span>V03</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:82%"></div></div><b>4.1</b><span class="melon-group">ab</span></div>
+                    <div class="melon-bar-row with-group"><span>V04</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:72%"></div></div><b>3.6</b><span class="melon-group">b</span></div>
+                    <div class="melon-bar-row with-group"><span>V05</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:62%"></div></div><b>3.1</b><span class="melon-group">bc</span></div>
+                    <div class="melon-bar-row with-group"><span>V06</span><div class="melon-track" aria-hidden="true"><div class="melon-fill " style="width:44.00000000000001%"></div></div><b>2.2</b><span class="melon-group">c</span></div>
+                    <p class="melon-caption" data-i18n="melonYieldNote">*Illustrative homogeneous groups: varieties sharing a letter are not distinguished by the post-hoc comparison.</p>
+                  </figure>
+                  <figure>
+                    <figcaption data-i18n="melonHarvest">Distribution across the first three harvests (%)</figcaption>
+                    <div class="melon-legend"><span><i class="h1"></i><span data-i18n="melonH1">Harvest 1</span></span><span><i class="h2"></i><span data-i18n="melonH2">Harvest 2</span></span><span><i class="h3"></i><span data-i18n="melonH3">Harvest 3</span></span></div>
+                    <div class="melon-harvest-row"><span>V01</span><div class="melon-stacked"><span class="h1" style="width:32%">32%</span><span class="h2" style="width:38%">38%</span><span class="h3" style="width:30%">30%</span></div></div>
+                    <div class="melon-harvest-row"><span>V02</span><div class="melon-stacked"><span class="h1" style="width:55%">55%</span><span class="h2" style="width:25%">25%</span><span class="h3" style="width:20%">20%</span></div></div>
+                    <div class="melon-harvest-row"><span>V03</span><div class="melon-stacked"><span class="h1" style="width:20%">20%</span><span class="h2" style="width:45%">45%</span><span class="h3" style="width:35%">35%</span></div></div>
+                    <div class="melon-harvest-row"><span>V04</span><div class="melon-stacked"><span class="h1" style="width:15%">15%</span><span class="h2" style="width:30%">30%</span><span class="h3" style="width:55%">55%</span></div></div>
+                    <p class="melon-caption" data-i18n="melonHarvestNote">Compare the share collected at each harvest to assess earliness and consistency.</p>
+                  </figure>
+                  <figure>
+                    <figcaption data-i18n="melonWaste">Non-marketable fruit (%)</figcaption>
+                    <div class="melon-bar-row"><span>V01</span><div class="melon-track" aria-hidden="true"><div class="melon-fill waste" style="width:19%"></div></div><b>19%</b></div>
+                    <div class="melon-bar-row"><span>V02</span><div class="melon-track" aria-hidden="true"><div class="melon-fill waste" style="width:26%"></div></div><b>26%</b></div>
+                    <div class="melon-bar-row"><span>V03</span><div class="melon-track" aria-hidden="true"><div class="melon-fill waste" style="width:22%"></div></div><b>22%</b></div>
+                    <div class="melon-bar-row"><span>V04</span><div class="melon-track" aria-hidden="true"><div class="melon-fill waste" style="width:30%"></div></div><b>30%</b></div>
+                  </figure>
+                  <figure>
+                    <figcaption data-i18n="melonBrix">Mean sugar content (°Brix)</figcaption>
+                    <div class="melon-bar-row"><span>V01</span><div class="melon-track" aria-hidden="true"><div class="melon-fill brix" style="width:80%"></div></div><b>12.8</b></div>
+                    <div class="melon-bar-row"><span>V02</span><div class="melon-track" aria-hidden="true"><div class="melon-fill brix" style="width:74.375%"></div></div><b>11.9</b></div>
+                    <div class="melon-bar-row"><span>V03</span><div class="melon-track" aria-hidden="true"><div class="melon-fill brix" style="width:77.5%"></div></div><b>12.4</b></div>
+                    <div class="melon-bar-row"><span>V04</span><div class="melon-track" aria-hidden="true"><div class="melon-fill brix" style="width:71.875%"></div></div><b>11.5</b></div>
+                  </figure>
+                </div>
+                <p class="melon-caption" data-i18n="melonQualityNote">Productivity alone is not sufficient: weight (mean and standard deviation), cracking, rot, fruit defects and sugar content also inform selection.</p>
+              </section>
+              <details class="melon-details" open>
+                <summary data-i18n="melonSensory">Complementary sensory assessment</summary>
+                <p class="melon-caption" data-i18n="melonSensoryText">Organised a tasting session with 30 participants, comparing three other varieties after storage. The assessment covered appearance, flavour, texture, overall liking and purchase intention.</p>
+                <table class="melon-sensory">
+                  <thead><tr><th scope="col" data-i18n="melonCriterion">Attribute (scale)</th><th scope="col">S01</th><th scope="col">S02</th><th scope="col">S03</th></tr></thead>
+                  <tbody><tr><th scope="row" data-i18n="melonColor">Flesh colour liking (1–5)</th><td>4.1</td><td>4.2</td><td>3.4</td></tr><tr><th scope="row" data-i18n="melonAroma">Aroma liking (1–5)</th><td>4.4</td><td>3.1</td><td>3.6</td></tr><tr><th scope="row" data-i18n="melonSweet">Sweetness liking (1–5)</th><td>4.2</td><td>3.4</td><td>3.9</td></tr><tr><th scope="row" data-i18n="melonFirm">Firmness intensity (1–4)</th><td>2.8</td><td>3.2</td><td>2.7</td></tr><tr><th scope="row" data-i18n="melonJuicy">Juiciness (1–4)</th><td>3.5</td><td>2.8</td><td>3.6</td></tr><tr><th scope="row" data-i18n="melonOverall">Overall liking (1–5)</th><td>4.3</td><td>3.7</td><td>3.9</td></tr></tbody>
+                </table>
+                <p class="melon-caption" data-i18n="melonSensoryNote">Illustrative tasting scores; intensity and liking are different measures.</p>
+              </details>
+              <div class="melon-outcome"><strong data-i18n="melonOutcomeTitle">Decision support for breeding</strong><p data-i18n="melonOutcome">The original study narrowed the candidates by productivity and quality and recommended one variety for further consideration. A separate sensory study provided complementary input for marketing.</p></div>
+              <p class="project-note" data-i18n="melonLimits">Confidentiality: original variety names, detailed trial data and confidential report are not published. Individual plots and growing conditions would need to be considered when interpreting the results.</p>
             </div>
           </article>
           <article aria-labelledby="wine-project-title">
@@ -961,6 +1078,44 @@
     (() => {
       const translations = {
   "en": {
+    "melonPlace": "France · Seed R&D internship · 2022",
+    "melonTitle": "Assessing melon varieties for selection",
+    "melonMethods": "Univariate statistics · ANOVA · Newman–Keuls test at 5%",
+    "melonTools": "Microsoft Excel · Experimental data · Data visualisation",
+    "melonDescription": "Comparing pre-commercial melon varieties in field trials to identify a candidate with a good balance of productivity, earliness, commercial quality and taste.",
+    "melonWorkflow": "From field measurements to a selection recommendation",
+    "melonStep1": "Collect and structure data",
+    "melonStep1Text": "Record plot, harvest, fruit count, weight, defects and °Brix in Excel.",
+    "melonStep2": "Compare performance",
+    "melonStep2Text": "Use descriptive statistics, ANOVA and the Newman–Keuls test at 5% to compare varieties.",
+    "melonStep3": "Select candidates",
+    "melonStep3Text": "Assess fruit quality and harvest profile, then compare shortlisted candidates with commercial reference varieties.",
+    "melonCharts": "Illustrating the quantitative and qualitative assessment",
+    "melonDisclosure": "Illustrative, fictional figures and generic variety IDs. These charts demonstrate the original analysis approach; they do not disclose the company's actual trial data or reproduce statistical test results.",
+    "melonYield": "Mean fruit count per plot",
+    "melonGroup": "Group*",
+    "melonYieldNote": "*Illustrative homogeneous groups: varieties sharing a letter are not distinguished by the post-hoc comparison.",
+    "melonHarvest": "Distribution across the first three harvests (%)",
+    "melonH1": "Harvest 1",
+    "melonH2": "Harvest 2",
+    "melonH3": "Harvest 3",
+    "melonHarvestNote": "Compare the share collected at each harvest to assess earliness and consistency.",
+    "melonWaste": "Non-marketable fruit (%)",
+    "melonBrix": "Mean sugar content (°Brix)",
+    "melonQualityNote": "Productivity alone is not sufficient: weight (mean and standard deviation), cracking, rot, fruit defects and sugar content also inform selection.",
+    "melonSensory": "Complementary sensory assessment",
+    "melonSensoryText": "Organised a tasting session with 30 participants, comparing three other varieties after storage. The assessment covered appearance, flavour, texture, overall liking and purchase intention.",
+    "melonCriterion": "Attribute (scale)",
+    "melonColor": "Flesh colour liking (1–5)",
+    "melonAroma": "Aroma liking (1–5)",
+    "melonSweet": "Sweetness liking (1–5)",
+    "melonFirm": "Firmness intensity (1–4)",
+    "melonJuicy": "Juiciness (1–4)",
+    "melonOverall": "Overall liking (1–5)",
+    "melonSensoryNote": "Illustrative tasting scores; intensity and liking are different measures.",
+    "melonOutcomeTitle": "Decision support for breeding",
+    "melonOutcome": "The original study narrowed the candidates by productivity and quality and recommended one variety for further consideration. A separate sensory study provided complementary input for marketing.",
+    "melonLimits": "Confidentiality: original variety names, detailed trial data and confidential report are not published. Individual plots and growing conditions would need to be considered when interpreting the results.",
     "devEnvironment": "Development environments and tools",
     "stackLabel": "Tech stack",
     "skillsIntro": "Data and digital skills for agriculture, food businesses and retail.",
@@ -971,7 +1126,7 @@
     "link_db": "Explore the farm database",
     "sk_ml": "Data analysis and machine learning",
     "desc_ml": "Explore data, compare models and assess their errors on new examples.",
-    "link_ml": "Explore the fruit and wine projects",
+    "link_ml": "Explore the data analysis projects",
     "sk_geo": "GIS and remote sensing",
     "desc_geo": "Combine maps and satellite imagery to analyse an area and compare locations.",
     "link_geo": "Explore the maps",
@@ -1261,6 +1416,44 @@
     "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
+    "melonPlace": "France · Stage R&D semencière · 2022",
+    "melonTitle": "Analyse des performances variétales du melon",
+    "melonMethods": "Statistiques univariées · ANOVA · Test de Newman-Keuls à 5 %",
+    "melonTools": "Microsoft Excel · Données expérimentales · Visualisation",
+    "melonDescription": "Comparaison de variétés précommerciales de melon en essais au champ pour identifier un candidat offrant un bon compromis entre productivité, précocité, qualité commerciale et potentiel gustatif.",
+    "melonWorkflow": "Des mesures au champ à la recommandation variétale",
+    "melonStep1": "Collecter et structurer les données",
+    "melonStep1Text": "Relever le plot, la récolte, le nombre de fruits, le poids, les défauts et le °Brix sous Excel.",
+    "melonStep2": "Comparer les performances",
+    "melonStep2Text": "Utiliser les statistiques descriptives, l’ANOVA et le test de Newman-Keuls à 5 % pour comparer les variétés.",
+    "melonStep3": "Sélectionner les candidats",
+    "melonStep3Text": "Évaluer la qualité des fruits et le profil de récolte, puis comparer les candidats retenus aux variétés témoins commerciales.",
+    "melonCharts": "Restitution des analyses quantitatives et qualitatives",
+    "melonDisclosure": "Valeurs fictives illustratives et identifiants génériques. Ces graphiques présentent la démarche d’origine sans divulguer les données réelles de l’entreprise ni reproduire les résultats des tests statistiques.",
+    "melonYield": "Nombre moyen de fruits par plot",
+    "melonGroup": "Groupe*",
+    "melonYieldNote": "*Groupes homogènes illustratifs : deux variétés partageant une lettre ne sont pas distinguées par la comparaison post-hoc.",
+    "melonHarvest": "Répartition sur les trois premières récoltes (%)",
+    "melonH1": "Récolte 1",
+    "melonH2": "Récolte 2",
+    "melonH3": "Récolte 3",
+    "melonHarvestNote": "Comparer la part récoltée à chaque passage pour apprécier la précocité et la régularité.",
+    "melonWaste": "Fruits non commercialisables (%)",
+    "melonBrix": "Taux de sucre moyen (°Brix)",
+    "melonQualityNote": "La productivité ne suffit pas : le poids (moyenne et écart-type), les fissures, les pourritures, les défauts et le taux de sucre orientent également la sélection.",
+    "melonSensory": "Analyse sensorielle complémentaire",
+    "melonSensoryText": "Organisation d’un test de dégustation auprès de 30 participants, comparant trois autres variétés après conservation. Évaluation de l’aspect, de la flaveur, de la texture, de l’appréciation globale et de l’intention d’achat.",
+    "melonCriterion": "Descripteur (échelle)",
+    "melonColor": "Appréciation de la couleur (1–5)",
+    "melonAroma": "Appréciation de l’arôme (1–5)",
+    "melonSweet": "Appréciation de la sucrosité (1–5)",
+    "melonFirm": "Intensité de la fermeté (1–4)",
+    "melonJuicy": "Jutosité (1–4)",
+    "melonOverall": "Appréciation globale (1–5)",
+    "melonSensoryNote": "Notes de dégustation illustratives ; l’intensité et l’appréciation sont des mesures distinctes.",
+    "melonOutcomeTitle": "Aide à la décision en sélection variétale",
+    "melonOutcome": "L’étude d’origine a permis de présélectionner des candidats sur leur productivité et leur qualité, puis de recommander une variété pour la suite de la sélection. Une étude sensorielle distincte a apporté des éléments complémentaires au marketing.",
+    "melonLimits": "Confidentialité : les noms d’origine, les données détaillées et le rapport de stage confidentiel ne sont pas publiés. Les plots et les conditions de culture doivent être pris en compte dans l’interprétation.",
     "devEnvironment": "Environnements et outils de développement",
     "stackLabel": "Stack technique",
     "skillsIntro": "Des compétences en données et en outils numériques pour l’agriculture, l’agroalimentaire et la grande distribution.",
@@ -1271,7 +1464,7 @@
     "link_db": "Voir la base de données RSE",
     "sk_ml": "Analyse de données et machine learning",
     "desc_ml": "Explorer les données, comparer des modèles et évaluer leurs erreurs sur de nouveaux exemples.",
-    "link_ml": "Voir les projets fruits et vins",
+    "link_ml": "Voir les projets d’analyse de données",
     "sk_geo": "Cartographie et télédétection",
     "desc_geo": "Croiser des cartes et des images satellites pour analyser un territoire et comparer des sites.",
     "link_geo": "Explorer les cartes",
@@ -1561,6 +1754,44 @@
     "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
+    "melonPlace": "Francia · Prácticas en I+D de semillas · 2022",
+    "melonTitle": "Análisis del rendimiento varietal del melón",
+    "melonMethods": "Estadística univariante · ANOVA · Prueba de Newman-Keuls al 5 %",
+    "melonTools": "Microsoft Excel · Datos experimentales · Visualización de datos",
+    "melonDescription": "Comparación de variedades precomerciales de melón en ensayos de campo para identificar un candidato que combine productividad, precocidad, calidad comercial y potencial organoléptico.",
+    "melonWorkflow": "De las mediciones de campo a la recomendación varietal",
+    "melonStep1": "Recoger y estructurar los datos",
+    "melonStep1Text": "Registrar la parcela elemental, la cosecha, el número de frutos, el peso, los defectos y los °Brix en Excel.",
+    "melonStep2": "Comparar el rendimiento",
+    "melonStep2Text": "Aplicar estadística descriptiva, ANOVA y la prueba de Newman-Keuls al 5 % para comparar variedades.",
+    "melonStep3": "Seleccionar candidatos",
+    "melonStep3Text": "Evaluar la calidad de los frutos y el perfil de cosecha, y comparar los candidatos con las variedades comerciales de referencia.",
+    "melonCharts": "Presentación de los análisis cuantitativos y cualitativos",
+    "melonDisclosure": "Valores ficticios ilustrativos e identificadores genéricos. Los gráficos muestran la metodología original sin divulgar los datos reales de la empresa ni reproducir los resultados de las pruebas estadísticas.",
+    "melonYield": "Número medio de frutos por parcela elemental",
+    "melonGroup": "Grupo*",
+    "melonYieldNote": "*Grupos homogéneos ilustrativos: la comparación post hoc no distingue las variedades que comparten una letra.",
+    "melonHarvest": "Distribución de las tres primeras cosechas (%)",
+    "melonH1": "Cosecha 1",
+    "melonH2": "Cosecha 2",
+    "melonH3": "Cosecha 3",
+    "melonHarvestNote": "Comparar la proporción de frutos de cada cosecha para evaluar la precocidad y regularidad.",
+    "melonWaste": "Frutos no comercializables (%)",
+    "melonBrix": "Contenido medio de azúcar (°Brix)",
+    "melonQualityNote": "La productividad no es suficiente: el peso (media y desviación típica), las grietas, la podredumbre, los defectos y el contenido de azúcar también orientan la selección.",
+    "melonSensory": "Análisis sensorial complementario",
+    "melonSensoryText": "Organización de una cata con 30 participantes, comparando otras tres variedades tras su conservación. Evaluación del aspecto, sabor, textura, aceptación global e intención de compra.",
+    "melonCriterion": "Descriptor (escala)",
+    "melonColor": "Aceptación del color de la pulpa (1–5)",
+    "melonAroma": "Aceptación del aroma (1–5)",
+    "melonSweet": "Aceptación del dulzor (1–5)",
+    "melonFirm": "Intensidad de la firmeza (1–4)",
+    "melonJuicy": "Jugosidad (1–4)",
+    "melonOverall": "Aceptación global (1–5)",
+    "melonSensoryNote": "Puntuaciones ilustrativas; la intensidad y la aceptación son medidas distintas.",
+    "melonOutcomeTitle": "Apoyo a la toma de decisiones en selección varietal",
+    "melonOutcome": "El estudio original permitió preseleccionar candidatos por productividad y calidad y recomendar una variedad para continuar la selección. Un estudio sensorial independiente aportó información complementaria para marketing.",
+    "melonLimits": "Confidencialidad: no se publican los nombres originales, los datos detallados ni la memoria de prácticas confidencial. La interpretación debe tener en cuenta las parcelas y las condiciones de cultivo.",
     "devEnvironment": "Entornos y herramientas de desarrollo",
     "stackLabel": "Tecnologías",
     "skillsIntro": "Competencias en datos y tecnologías digitales para la agricultura, la industria alimentaria y la gran distribución.",
@@ -1571,7 +1802,7 @@
     "link_db": "Ver la base de datos de RSE",
     "sk_ml": "Análisis de datos y aprendizaje automático",
     "desc_ml": "Explorar los datos, comparar modelos y evaluar sus errores con ejemplos nuevos.",
-    "link_ml": "Ver los proyectos de frutas y vinos",
+    "link_ml": "Ver los proyectos de análisis de datos",
     "sk_geo": "Cartografía y teledetección",
     "desc_geo": "Combinar mapas e imágenes de satélite para analizar un territorio y comparar ubicaciones.",
     "link_geo": "Explorar los mapas",
