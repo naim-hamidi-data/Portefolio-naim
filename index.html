@@ -441,6 +441,38 @@
 
   </style>
   <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
+  <style>
+    /* All selected projects start closed; each complete project remains independently expandable. */
+    .project-card.project-disclosure { display:block; height:auto; min-width:0; scroll-margin-top:24px; }
+    .project-card.project-disclosure:hover { transform:none; }
+    .project-disclosure > .project-summary,
+    #wine-classification > .project-summary {
+      display:block; position:relative; cursor:pointer; list-style:none; padding:0 30px 0 0;
+      color:var(--text); font-weight:normal; outline-offset:6px; min-width:0;
+    }
+    .project-disclosure > .project-summary::-webkit-details-marker { display:none; }
+    .project-disclosure > .project-summary::marker { content:""; }
+    .project-disclosure > .project-summary::after {
+      content:""; position:absolute; right:6px; top:11px; width:9px; height:9px;
+      border-right:2px solid var(--green); border-bottom:2px solid var(--green);
+      transform:rotate(45deg); transition:transform .18s ease;
+    }
+    .project-disclosure[open] > .project-summary::after { transform:rotate(225deg); top:15px; }
+    .project-disclosure > .project-summary .project-title { display:block; margin-bottom:12px; }
+    .project-disclosure > .project-summary .project-facts { margin:0; }
+    .project-disclosure .project-fact-label { color:var(--muted); font-size:.75rem; }
+    .project-disclosure .project-fact-value { margin:0; color:var(--text); font-size:.75rem; overflow-wrap:anywhere; }
+    .project-disclosure[open] > .project-expanded { margin-top:17px; padding-top:18px; border-top:1px solid var(--border); min-width:0; }
+    .project-disclosure:not([open]) > .project-expanded { display:none; }
+    .project-expanded > a.project-cta { width:fit-content; }
+    @media(max-width:520px) {
+      .project-disclosure > .project-summary,
+      #wine-classification > .project-summary { padding-right:22px; }
+      .project-disclosure > .project-summary::after { right:2px; }
+      .project-disclosure .project-fact-value + .project-fact-label { margin-top:5px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .project-disclosure > .project-summary::after { transition:none; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
@@ -521,13 +553,16 @@
         <section class="project-category" aria-labelledby="category-databases">
           <h3 class="category-heading" id="category-databases"><span data-i18n="sk_db">Data architecture and management</span></h3>
           <article id="erp-agricole" aria-labelledby="erp-title">
-            <div class="project-card">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
-              <h4 class="project-title" id="erp-title" data-i18n="erpTitle">Developing and managing a farm database for corporate social responsibility</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="erpMethods">Data quality checks · Data entry standards · Progress tracking</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd>ERP · Excel</dd>
-              </dl>
+            <details class="project-card project-disclosure">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></span>
+              <span class="project-title" role="heading" aria-level="4" id="erp-title" data-i18n="erpTitle">Developing and managing a farm database for corporate social responsibility</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="erpMethods">Data quality checks · Data entry standards · Progress tracking</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value">ERP · Excel</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <aside class="rse-targets" aria-labelledby="rse-targets-heading">
                 <a id="rse-targets-heading" href="https://www.consilium.europa.eu/en/policies/climate-change/" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="erpTargets">EU climate targets</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
@@ -637,18 +672,23 @@
                   <span data-i18n="erpWeek">Weekly report in French</span><small>PDF</small>
                 </a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
         </section>
         <section class="project-category" aria-labelledby="category-machine-learning">
           <h3 class="category-heading" id="category-machine-learning"><span data-i18n="sk_ml">Data analysis and machine learning</span></h3>
           <article>
-            <div class="project-card" id="fruit-classification">
-              <h4 class="project-title" data-i18n="fruitTitle">Identifying fruit from measurements</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="fruitMethods">Supervised machine learning · Model comparison · Cross-validation</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="fruitTools">Python · pandas · scikit-learn · Jupyter</dd>
-              </dl>
+            <details class="project-card project-disclosure" id="fruit-classification">
+              <summary class="project-summary">
+              <span class="project-title" role="heading" aria-level="4" data-i18n="fruitTitle">Identifying fruit from measurements</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="fruitMethods">Supervised machine learning · Model comparison · Cross-validation</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="fruitTools">Python · pandas · scikit-learn · Jupyter</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <p class="description" data-i18n="fruitDescription">Comparison of six models for identifying apples, mandarins, oranges and lemons from their mass, width, height and colour score.</p>
               <section class="fruit-hero" aria-labelledby="fruit-flow-heading">
                 <h5 class="fruit-flow-title" id="fruit-flow-heading" data-i18n="fruitFlowTitle">The model in action</h5>
@@ -691,17 +731,22 @@
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/blob/main/projects/fruit-classification/fruit_classification.ipynb" data-i18n="fruitNotebook">Open the notebook</a>
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/fruit-classification" data-i18n="fruitCode">View the project on GitHub</a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
 
           <article aria-labelledby="melon-project-title">
-            <div class="project-card" id="melon-varietal-analysis">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="melonPlace">Vaucluse, France</span></div>
-              <h4 class="project-title" id="melon-project-title" data-i18n="melonTitle">Assessing melon varieties for selection</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="melonMethods">Univariate statistics · ANOVA · Newman–Keuls test at 5%</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="melonTools">Microsoft Excel · Experimental data · Data visualisation</dd>
-              </dl>
+            <details class="project-card project-disclosure" id="melon-varietal-analysis">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="melonPlace">Vaucluse, France</span></span>
+              <span class="project-title" role="heading" aria-level="4" id="melon-project-title" data-i18n="melonTitle">Assessing melon varieties for selection</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="melonMethods">Univariate statistics · ANOVA · Newman–Keuls test at 5%</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="melonTools">Microsoft Excel · Experimental data · Data visualisation</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <p class="description" data-i18n="melonDescription">Comparing pre-commercial melon varieties in field trials to identify a candidate with a good balance of productivity, earliness, commercial quality and taste.</p>
               <section class="melon-section" aria-labelledby="melon-workflow">
                 <h5 class="melon-heading" id="melon-workflow" data-i18n="melonWorkflow">From field measurements to a selection recommendation</h5>
@@ -763,16 +808,21 @@
               </details>
               <div class="melon-outcome"><strong data-i18n="melonOutcomeTitle">Decision support for breeding</strong><p data-i18n="melonOutcome">The original study narrowed the candidates by productivity and quality and recommended one variety for further consideration. A separate sensory study provided complementary input for marketing.</p></div>
               <p class="project-note" data-i18n="melonLimits">Confidentiality: original variety names, detailed trial data and confidential report are not published. Individual plots and growing conditions would need to be considered when interpreting the results.</p>
-            </div>
+            
+              </div>
+            </details>
           </article>
           <article aria-labelledby="wine-project-title">
-            <div class="project-card" id="wine-classification">
-              <div class="project-place"><span class="flag flag-it" aria-hidden="true"></span><span data-i18n="placeItaly">Italy · UCI Wine dataset</span></div>
-              <h4 class="project-title" id="wine-project-title" data-i18n="wineTitle">Can a lab analysis identify a wine’s grape variety?</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="wineMethods">Supervised classification · Cross-validation · Error analysis</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="wineTools">Python · pandas · scikit-learn · Jupyter</dd>
-              </dl>
+            <details class="project-card project-disclosure" id="wine-classification">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-it" aria-hidden="true"></span><span data-i18n="placeItaly">Italy · UCI Wine dataset</span></span>
+              <span class="project-title" role="heading" aria-level="4" id="wine-project-title" data-i18n="wineTitle">Can a lab analysis identify a wine’s grape variety?</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="wineMethods">Supervised classification · Cross-validation · Error analysis</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="wineTools">Python · pandas · scikit-learn · Jupyter</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <p class="description" data-i18n="wineDescription">Three models were compared using 133 wines from three grape varieties. Each wine had 13 laboratory measurements, including alcohol content, proline and colour intensity.</p>
               <figure aria-label="Correct predictions out of the total test wines for each actual variety" data-i18n-aria="wineRackLabel">
                 <div class="test">
@@ -831,64 +881,84 @@
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/wine-classification/data" data-i18n="wineData">Data source</a>
                 <a class="project-cta" href="#prompt-engineering" data-i18n="winePrompts">Prompt examples</a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
         </section>
         <section class="project-category" aria-labelledby="category-precision">
           <span id="category-environment"></span><h3 class="category-heading" id="category-precision"><span data-i18n="sk_geo">GIS and remote sensing</span></h3>
           <article>
-            <a class="project-card" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)">
-              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span data-i18n="placeCordoba">Córdoba, Spain</span></div>
-              <h4 class="project-title" data-i18n="kmeansTitle">Field zoning with K-means</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</dd>
-            </dl>
+            <details class="project-card project-disclosure" id="kmeans-zoning">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span data-i18n="placeCordoba">Córdoba, Spain</span></span>
+              <span class="project-title" role="heading" aria-level="4" data-i18n="kmeansTitle">Field zoning with K-means</span>
+              <span class="project-facts">
+              <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="kmeansMethods">Descriptive statistics · Unsupervised clustering</span>
+              <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="kmeansTools">QGIS · Python · Spyder · scikit-learn</span>
+            </span>
+              </summary>
+              <div class="project-expanded">
               <div class="project-presentation project-with-image">
                 <div class="kmeans-preview" aria-hidden="true"></div>
                 <p class="description" data-i18n="kmeansDescription">Transform topographic data into two management zones with distinct characteristics to better understand variability within the field.</p>
               </div>
-              <span class="project-cta" data-i18n="kmeansReport">View workflow and map · PDF</span>
-            </a>
+              <a class="project-cta" id="kmeans-project-link" href="assets/Kmeans_Rabanales_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="kmeansLabel" aria-label="Open the K-means zoning workflow and map (PDF in English, opens in a new tab)" data-i18n="kmeansReport">View workflow and map · PDF</a>
+            
+              </div>
+            </details>
           </article>
           <article>
-            <a class="project-card" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
-              <h4 class="project-title" data-i18n="gisTitle">Mapping nitrate pollution risks and biodiversity in QGIS</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="gisTools">QGIS</dd>
-            </dl>
+            <details class="project-card project-disclosure" id="nitrate-biodiversity">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></span>
+              <span class="project-title" role="heading" aria-level="4" data-i18n="gisTitle">Mapping nitrate pollution risks and biodiversity in QGIS</span>
+              <span class="project-facts">
+              <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="gisMethods">Spatial analysis · Layer overlay · Buffer zones</span>
+              <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="gisTools">QGIS</span>
+            </span>
+              </summary>
+              <div class="project-expanded">
               <div class="project-presentation project-with-icon">
                 <span class="project-map-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16"/></svg></span>
                 <p class="description" data-i18n="gisDescription">Map areas at risk of nitrate pollution and biodiversity features to support the protection of water and habitats.</p>
               </div>
-              <span class="project-cta" data-i18n="map">View map · PDF</span>
-            </a>
+              <a class="project-cta" href="assets/carto-risk.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="gisLabel" aria-label="View QGIS nitrate pollution risk and biodiversity map (PDF, opens in a new tab)" data-i18n="map">View map · PDF</a>
+            
+              </div>
+            </details>
           </article>
         </section>
         <section class="project-category" aria-labelledby="category-decision">
           <h3 class="category-heading" id="category-decision"><span data-i18n="sk_oad">Dashboards and decision support</span></h3>
           <article>
-            <a class="project-card" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)">
-              <div class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></div>
-              <h4 class="project-title" data-i18n="envTitle">Conditionnalité 31 · Environmental self-assessment</h4>
-              <dl class="project-facts">
-              <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="envMethods">Guided questionnaire · Decision rules</dd>
-              <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="envTools">HTML · CSS · JavaScript</dd>
-            </dl>
+            <details class="project-card project-disclosure" id="conditionnalite-31">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-fr" aria-hidden="true"></span><span data-i18n="placeGaronne">Haute-Garonne, France</span></span>
+              <span class="project-title" role="heading" aria-level="4" data-i18n="envTitle">Conditionnalité 31 · Environmental self-assessment</span>
+              <span class="project-facts">
+              <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="envMethods">Guided questionnaire · Decision rules</span>
+              <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="envTools">HTML · CSS · JavaScript</span>
+            </span>
+              </summary>
+              <div class="project-expanded">
               <p class="description" data-i18n="envDescription">Help farmers review environmental requirements and identify points to check on their farm.</p>
-              <span class="project-cta" data-i18n="envReport">Explore the tool</span>
-            </a>
+              <a class="project-cta" href="https://naim-hamidi-data.github.io/condi-environnement/" target="_blank" rel="noopener noreferrer" data-i18n-aria="envLabel" aria-label="Explore Conditionnalité 31, an environmental self-assessment tool for Haute-Garonne (opens in a new tab)" data-i18n="envReport">Explore the tool</a>
+            
+              </div>
+            </details>
           </article>
           <article>
-            <div class="project-card" id="looker-project">
-              <div class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span class="flag flag-an" aria-hidden="true"></span><span data-i18n="placeAndalusia">Andalusia, Spain</span></div>
-              <h4 class="project-title" data-i18n="lookerTitle">Looker Studio · Olive irrigation needs</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="lookerMethods">Data cleaning · Descriptive analysis · Water balance · Cost simulation</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd data-i18n="lookerTools">Looker Studio · Python (pandas) · QGIS</dd>
-              </dl>
+            <details class="project-card project-disclosure" id="looker-project">
+              <summary class="project-summary">
+              <span class="project-place"><span class="flag flag-es" aria-hidden="true"></span><span class="flag flag-an" aria-hidden="true"></span><span data-i18n="placeAndalusia">Andalusia, Spain</span></span>
+              <span class="project-title" role="heading" aria-level="4" data-i18n="lookerTitle">Looker Studio · Olive irrigation needs</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="lookerMethods">Data cleaning · Descriptive analysis · Water balance · Cost simulation</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="lookerTools">Looker Studio · Python (pandas) · QGIS</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <div class="project-presentation project-with-image">
                 <img class="looker-preview" src="assets/looker-olivar-preview.png" alt="" width="1060" height="597" loading="lazy">
                 <p class="description" data-i18n="lookerDescription">Analyse agroclimatic data from Córdoba and Jaén (2002–2025) to estimate olive irrigation needs, compare dry and wet years and simulate water costs.</p>
@@ -898,21 +968,26 @@
                 <a class="project-cta" id="looker-preview-link" href="assets/Looker_Olivar_Cordoba_Jaen_ES.pdf" target="_blank" rel="noopener noreferrer" data-i18n="lookerPreview" data-i18n-aria="lookerPreviewLabel" aria-label="View the four-page Looker project PDF (in Spanish, opens in a new tab)">View preview · PDF in Spanish</a>
                 <a class="project-cta" id="looker-project-link" href="https://datastudio.google.com/reporting/47932155-087a-4a59-a84e-d5882f1327db" target="_blank" rel="noopener noreferrer" data-i18n="lookerReport" data-i18n-aria="lookerLabel" aria-label="Open the Looker Studio dashboard on olive irrigation (in Spanish, opens in a new tab)">Explore the dashboard · ES</a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
           <article aria-labelledby="almeria-title">
-            <div class="project-card" id="agroclima-almeria">
-              <div class="project-place">
+            <details class="project-card project-disclosure" id="agroclima-almeria">
+              <summary class="project-summary">
+              <span class="project-place">
                 <span class="flag flag-es" aria-hidden="true"></span>
                 <!-- Flag of Province of Almería, EuropeanV, CC0. https://commons.wikimedia.org/wiki/File:Flag_of_Province_of_Almer%C3%ADa.svg -->
                 <img class="flag flag-al" src="assets/flag-almeria.png" width="22" height="14" alt="">
                 <span data-i18n="almeriaPlace">La Mojonera · Almería, Spain</span>
-              </div>
-              <h4 class="project-title" id="almeria-title" data-i18n="almeriaTitle">How do Almería’s greenhouses adapt to the local climate?</h4>
-              <dl class="project-facts">
-                <dt data-i18n="methodsLabel">Methods</dt><dd data-i18n="almeriaMethods">Climate data analysis · Water balance · Comparison of two decades</dd>
-                <dt data-i18n="toolsLabel">Tools</dt><dd>SQL · BigQuery · Looker Studio</dd>
-              </dl>
+              </span>
+              <span class="project-title" role="heading" aria-level="4" id="almeria-title" data-i18n="almeriaTitle">How do Almería’s greenhouses adapt to the local climate?</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="almeriaMethods">Climate data analysis · Water balance · Comparison of two decades</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value">SQL · BigQuery · Looker Studio</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <p class="description" data-i18n="almeriaDescription">Analysis of 25 years of climate data from La Mojonera to identify the benefits and challenges of Almería’s climate and document the strategies greenhouse growers use to cope with extreme heat and water deficits.</p>
               <div class="climate-study">
                 <div>
@@ -940,14 +1015,23 @@
                   </span>
                 </a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
         </section>
         <section class="project-category" aria-labelledby="category-generative-ai">
           <h3 class="category-heading" id="category-generative-ai"><span data-i18n="crossAI">Cross-project practice · Generative AI</span></h3>
           <article aria-labelledby="prompt-project-title">
-            <div class="project-card" id="prompt-engineering">
-              <h4 class="project-title" id="prompt-project-title" data-i18n="promptTitle">Five practices for working with generative AI</h4>
+            <details class="project-card project-disclosure" id="prompt-engineering">
+              <summary class="project-summary">
+              <span class="project-title" role="heading" aria-level="4" id="prompt-project-title" data-i18n="promptTitle">Five practices for working with generative AI</span>
+              <span class="project-facts">
+                <span class="project-fact-label" data-i18n="methodsLabel">Methods</span><span class="project-fact-value" data-i18n="promptMethods">Prompt engineering · Requirements definition · Result verification</span>
+                <span class="project-fact-label" data-i18n="toolsLabel">Tools</span><span class="project-fact-value" data-i18n="promptTools">Generative AI · Python · Jupyter Notebook</span>
+              </span>
+              </summary>
+              <div class="project-expanded">
               <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8c0-5 3-6 5-6M12 7c-5 0-5-3-7-5 3 0 7 0 7 5Z"/><circle cx="7" cy="11" r="2.5"/><circle cx="12" cy="11" r="2.5"/><circle cx="17" cy="11" r="2.5"/><circle cx="9.5" cy="15.4" r="2.5"/><circle cx="14.5" cy="15.4" r="2.5"/><circle cx="12" cy="19.8" r="2.5"/></svg><span data-i18n="promptCase">Case study · Classifying wines with Python</span></p>
               <div class="layout">
                 <div class="choices" role="group" aria-label="Choose a practice" data-i18n-aria="promptGroup">
@@ -1034,7 +1118,9 @@
                 <a class="project-cta" href="https://github.com/naim-hamidi-data/Portefolio-naim/tree/main/projects/wine-classification#prompt-engineering" data-i18n="pLink">View the examples on GitHub</a>
                 <a class="project-cta" href="#wine-classification" data-i18n="pWineLink">Back to the wine project</a>
               </div>
-            </div>
+            
+              </div>
+            </details>
           </article>
         </section>
       </div>
@@ -1078,6 +1164,8 @@
     (() => {
       const translations = {
   "en": {
+    "promptMethods": "Prompt engineering · Requirements definition · Result verification",
+    "promptTools": "Generative AI · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, France",
     "melonTitle": "Assessing melon varieties for selection",
     "melonMethods": "Univariate statistics · ANOVA · Newman–Keuls test at 5%",
@@ -1417,6 +1505,8 @@
     "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
+    "promptMethods": "Prompt engineering · Définition des consignes · Vérification des résultats",
+    "promptTools": "IA générative · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, France",
     "melonTitle": "Analyse des performances variétales du melon",
     "melonMethods": "Statistiques univariées · ANOVA · Test de Newman-Keuls à 5 %",
@@ -1756,6 +1846,8 @@
     "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
+    "promptMethods": "Prompt engineering · Definición de instrucciones · Verificación de resultados",
+    "promptTools": "IA generativa · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, Francia",
     "melonTitle": "Análisis del rendimiento varietal del melón",
     "melonMethods": "Estadística univariante · ANOVA · Prueba de Newman-Keuls al 5 %",
@@ -2095,6 +2187,26 @@
     "almeriaPdfLabel": "Abrir el panel de Looker Studio de La Mojonera en PDF en español en una pestaña nueva"
   }
 };
+
+      // Deep links open only the requested project; category links leave all cards closed.
+      function revealLinkedProject(hash, scroll) {
+        if (!hash || hash === '#') return;
+        let id;
+        try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
+        const target = document.getElementById(id);
+        if (!target) return;
+        const panel = target.closest('details.project-disclosure') ||
+          (target.matches('.project-category > article') ? target.querySelector(':scope > details.project-disclosure') : null);
+        if (!panel) return;
+        panel.open = true;
+        if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+      }
+      window.addEventListener('hashchange', () => revealLinkedProject(location.hash, true));
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash === location.hash) revealLinkedProject(link.hash, true);
+      });
+      revealLinkedProject(location.hash, true);
       const root = document.documentElement;
       const themeButton = document.querySelector('.theme-toggle');
       const languageSwitch = document.querySelector('.language-switch');
