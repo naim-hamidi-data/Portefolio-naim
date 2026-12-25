@@ -473,6 +473,7 @@
     }
     @media(prefers-reduced-motion:reduce) { .project-disclosure > .project-summary::after { transition:none; } }
   </style>
+  <script defer data-goatcounter="https://naimdata.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
@@ -2187,6 +2188,22 @@
     "almeriaPdfLabel": "Abrir el panel de Looker Studio de La Mojonera en PDF en español en una pestaña nueva"
   }
 };
+
+      // Preserve project opens that happen while the deferred analytics script is loading.
+      const counterReady = new Promise(resolve => {
+        document.addEventListener('DOMContentLoaded', resolve, {once: true});
+      });
+      document.getElementById('projects').addEventListener('toggle', async ({target: panel}) => {
+        if (!panel.matches('details.project-disclosure[open]')) return;
+        const projectId = panel.id || panel.closest('article[id]')?.id;
+        if (!projectId) return;
+        await counterReady;
+        window.goatcounter?.count?.({
+          path: `project-open-${projectId}`,
+          title: panel.querySelector('.project-title')?.textContent.trim() || projectId,
+          event: true
+        });
+      }, true);
 
       // Deep links open only the requested project; category links leave all cards closed.
       function revealLinkedProject(hash, scroll) {
