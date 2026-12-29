@@ -475,15 +475,14 @@
     /* LinkedIn-inspired notebook illustration: a single lightweight asset in both themes. */
     .portfolio-banner {
       display:block; position:relative; left:50%; transform:translateX(-50%);
-      width:min(920px,calc(100vw - 48px)); margin:24px 0 0; pointer-events:none; mix-blend-mode:multiply;
+      width:min(920px,calc(100vw - 48px)); margin:24px 0 0; pointer-events:none;
     }
     .portfolio-banner img {
-      display:block; width:100%; height:auto; filter:grayscale(1); opacity:.88;
+      display:block; width:100%; height:auto; filter:url("#banner-ink"); opacity:.88;
       mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 94%,transparent);
       mask-composite:intersect;
     }
-    [data-theme="dark"] .portfolio-banner { mix-blend-mode:screen; }
-    [data-theme="dark"] .portfolio-banner img { filter:grayscale(1) invert(1); opacity:.88; }
+    [data-theme="dark"] .portfolio-banner img { filter:url("#banner-ink") invert(1); opacity:.88; }
     @media(min-width:1101px) and (max-width:1260px) { .portfolio-banner { width:min(760px,calc(100vw - 48px)); } }
     @media(max-width:1100px) {
       .portfolio-banner { width:100%; left:auto; transform:none; margin-top:20px; }
@@ -522,6 +521,13 @@
       <p class="role" data-i18n="role">Agricultural Engineer · AgTech</p>
       <p class="availability" data-i18n="availability">Seeking a fixed-term role or a V.I.E. assignment from June 2027</p>
       <p class="slogan"><span data-i18n="slogan1">Building resilient agriculture.</span><br><span data-i18n="slogan2">Empowering farmers’ choices.</span></p>
+      <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none">
+        <defs>
+          <filter id="banner-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1"/>
+          </filter>
+        </defs>
+      </svg>
       <figure class="portfolio-banner" aria-hidden="true">
         <img src="assets/agtech-banner.webp" width="1800" height="600" alt="" decoding="async" fetchpriority="high">
       </figure>
