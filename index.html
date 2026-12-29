@@ -472,6 +472,26 @@
       .project-disclosure .project-fact-value + .project-fact-label { margin-top:5px; }
     }
     @media(prefers-reduced-motion:reduce) { .project-disclosure > .project-summary::after { transition:none; } }
+    /* LinkedIn-inspired notebook illustration: a single lightweight asset in both themes. */
+    .portfolio-banner {
+      display:block; position:relative; left:50%; transform:translateX(-50%);
+      width:min(920px,calc(100vw - 48px)); margin:24px 0 0; pointer-events:none;
+    }
+    .portfolio-banner img {
+      display:block; width:100%; height:auto; filter:grayscale(1); mix-blend-mode:multiply; opacity:.88;
+      mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 94%,transparent);
+      mask-composite:intersect;
+    }
+    [data-theme="dark"] .portfolio-banner img { filter:grayscale(1) invert(1); mix-blend-mode:screen; opacity:.88; }
+    @media(min-width:1101px) and (max-width:1260px) { .portfolio-banner { width:min(760px,calc(100vw - 48px)); } }
+    @media(max-width:1100px) {
+      .portfolio-banner { width:100%; left:auto; transform:none; margin-top:20px; }
+      .mobile-drawing.first, .intro + .mobile-drawing { display:none; }
+    }
+    @media(max-width:520px) {
+      .portfolio-banner img { aspect-ratio:2.45; height:auto; object-fit:cover; object-position:right center; }
+    }
+    @media print { .portfolio-banner { display:none; } }
   </style>
   <script defer data-goatcounter="https://naimdata.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -501,6 +521,9 @@
       <p class="role" data-i18n="role">Agricultural Engineer · AgTech</p>
       <p class="availability" data-i18n="availability">Seeking a fixed-term role or a V.I.E. assignment from June 2027</p>
       <p class="slogan"><span data-i18n="slogan1">Building resilient agriculture.</span><br><span data-i18n="slogan2">Empowering farmers’ choices.</span></p>
+      <figure class="portfolio-banner" aria-hidden="true">
+        <img src="assets/agtech-banner.webp" width="1800" height="600" alt="" decoding="async" fetchpriority="high">
+      </figure>
     </header>
 
 
