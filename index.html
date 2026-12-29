@@ -439,30 +439,28 @@
     @media(max-width:620px) { .melon-charts,.melon-workflow { grid-template-columns:minmax(0,1fr); } .melon-charts figure { padding:12px; } }
     @media(max-width:360px) { .melon-bar-row.with-group { grid-template-columns:1.7rem minmax(0,1fr) 1.6rem 1.6rem; } .melon-harvest-row { grid-template-columns:1.7rem minmax(0,1fr); } .melon-stacked { font-size:.53rem; } }
 
-    /* Illustrated section banners share their layout and leave the notebook background visible. */
+    /* Section illustrations fade into the notebook grid. */
     @media screen {
       #projects {margin-top:42px}
       :is(#skills,#projects) > .section-heading {
         position:relative; isolation:isolate; display:grid; place-items:center;
-        min-height:clamp(82px,10vw,110px); margin:0 0 20px; overflow:hidden;
-        background:linear-gradient(180deg,transparent,var(--badge) 22%,var(--badge) 80%,transparent);
+        min-height:clamp(62px,8vw,82px); margin:0 0 16px;
       }
       :is(#skills-title,#projects-title) {
-        font-size:clamp(16px,2vw,22px); padding:12px 0;
+        font-size:clamp(15px,2vw,18px); font-weight:400; letter-spacing:2px; padding:10px 0;
       }
-      .gis-texture {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;
-        mask-image:linear-gradient(transparent,black 16%,black 86%,transparent)}
-      .gis-texture i {position:absolute;display:block;background-repeat:no-repeat;filter:grayscale(.8);opacity:.48}
-      .gis-parcel {inset:0 auto 0 0;width:36%;background-image:url("assets/kmeans-rabanales.webp");background-size:190% auto;background-position:36% 50%;mask-image:linear-gradient(90deg,black,transparent)}
-      .gis-dashboard {right:0;top:3%;width:23%;height:90%;background:url("assets/looker-almeria-preview.png") 65% 40%/cover;mask-image:linear-gradient(90deg,transparent,black)}
-      .gis-chart {right:22%;bottom:0;width:15%;height:66%;background:url("assets/looker-olivar-preview.png") 89% 40%/220% auto;mask-image:radial-gradient(ellipse,black,transparent 76%)}
-      .gis-code {position:absolute;left:5%;bottom:5px;max-width:28%;overflow:hidden;white-space:pre;color:var(--muted);opacity:.74;font:10px/1.35 monospace}
-      .skill-graph {left:0;inset-block:0;width:35%;background:url("assets/looker-olivar-preview.png") 4% 37%/220% auto;mask-image:linear-gradient(90deg,black,transparent)}
-      .skill-map {right:0;inset-block:0;width:30%;background:url("assets/kmeans-rabanales.webp") 13% 64%/260% auto;mask-image:linear-gradient(90deg,transparent,black)}
-      #skills .gis-code {left:auto;right:3%;top:10%;bottom:auto}
-      [data-theme="dark"] .gis-texture i {opacity:.33}
+      .gis-texture {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+      .gis-texture i {position:absolute;inset-block:0;width:29%;background-repeat:no-repeat;
+        filter:grayscale(.85);opacity:.34;mask-image:radial-gradient(ellipse at center,black 16%,transparent 72%)}
+      .gis-parcel {left:0;background:url("assets/kmeans-rabanales.webp") 36% 50%/185% auto}
+      .gis-dashboard {right:0;background:url("assets/looker-almeria-preview.png") 65% 40%/cover}
+      .skill-graph {left:0;background:url("assets/looker-olivar-preview.png") 4% 37%/220% auto}
+      .gis-code {position:absolute;right:2%;top:50%;transform:translateY(-50%);width:26%;overflow:hidden;
+        white-space:pre;color:var(--muted);opacity:.46;font:10px/1.5 monospace;
+        mask-image:linear-gradient(90deg,transparent,black 8%,black 82%,transparent)}
+      [data-theme="dark"] .gis-texture i {opacity:.25}
     }
-    @media(max-width:600px){.gis-code{font-size:8px}.gis-chart{right:12%}}
+    @media(max-width:600px){.gis-code{font-size:8px}}
     @media print {.gis-texture{display:none}}
   </style>
   <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
@@ -745,7 +743,7 @@
 
     <div class="mobile-drawing" aria-hidden="true"><div class="sketch drone"></div></div>
     <section class="study-skills" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="skill-graph"></i><i class="skill-map"></i><code class="gis-code">import pandas as pd
+      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="skill-graph"></i><code class="gis-code">import pandas as pd
 from sklearn.cluster import KMeans</code></div><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
       <div class="skills-tabs" role="tablist" aria-label="Skill areas" data-i18n-aria="skillsTabsLabel" hidden></div>
       <ul class="study-cards">
@@ -789,9 +787,7 @@ from sklearn.cluster import KMeans</code></div><h2 id="skills-title" data-i18n="
       <div class="study-tools" style="margin-top:16px;padding:12px 16px;border-left:3px solid var(--badge-border)"><b data-i18n="devEnvironment">Development environments and tools</b> Anaconda · Jupyter Notebook · Spyder · VS Code · GitHub</div>
     </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="gis-parcel"></i><i class="gis-dashboard"></i><i class="gis-chart"></i><code class="gis-code">SELECT station, AVG(temperature)
-FROM observations
-GROUP BY station</code></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
+      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="gis-parcel"></i><i class="gis-dashboard"></i></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-library">
         <nav class="project-folders" id="project-folders" aria-label="Project folders" data-i18n-aria="folderMenu" hidden>
           <p class="folder-menu-label" data-i18n="folderMenu">Project folders</p>
