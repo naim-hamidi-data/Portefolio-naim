@@ -472,24 +472,18 @@
       .project-disclosure .project-fact-value + .project-fact-label { margin-top:5px; }
     }
     @media(prefers-reduced-motion:reduce) { .project-disclosure > .project-summary::after { transition:none; } }
-    /* LinkedIn-inspired notebook illustration: a single lightweight asset in both themes. */
+    /* Centre the original illustration within the portfolio column, cropping the blank LinkedIn area. */
     .portfolio-banner {
-      display:block; position:relative; left:50%; transform:translateX(-50%);
-      width:min(920px,calc(100vw - 48px)); margin:24px 0 0; pointer-events:none;
-    }
-    .portfolio-banner img {
-      display:block; width:100%; height:auto; filter:url("#banner-ink"); opacity:.88;
-      mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 94%,transparent);
+      display:block; position:relative; width:100%; margin:24px 0 0; overflow:hidden; pointer-events:none;
+      mask-image:linear-gradient(to right,transparent,#000 5%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 94%,transparent);
       mask-composite:intersect;
     }
+    .portfolio-banner img {
+      display:block; width:142%; max-width:none; height:auto; margin:0 0 0 -42%;
+      filter:url("#banner-ink"); opacity:.88;
+    }
     [data-theme="dark"] .portfolio-banner img { filter:url("#banner-ink") invert(1); opacity:.88; }
-    @media(min-width:1101px) and (max-width:1260px) { .portfolio-banner { width:min(760px,calc(100vw - 48px)); } }
-    @media(max-width:1100px) {
-      .portfolio-banner { width:100%; left:auto; transform:none; margin-top:20px; }
-    }
-    @media(max-width:520px) {
-      .portfolio-banner img { aspect-ratio:2.45; height:auto; object-fit:cover; object-position:right center; }
-    }
+    @media(max-width:1100px) { .portfolio-banner { margin-top:20px; } }
     @media screen { main { padding-bottom:28px; } }
     @media print { .portfolio-banner { display:none; } }
   </style>
