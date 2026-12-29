@@ -472,6 +472,96 @@
       .project-disclosure .project-fact-value + .project-fact-label { margin-top:5px; }
     }
     @media(prefers-reduced-motion:reduce) { .project-disclosure > .project-summary::after { transition:none; } }
+    /* Project explorer: an independent, wider workspace within the notebook page. */
+    #projects.folder-browser-ready {
+      width:min(1120px,calc(100vw - 56px)); position:relative; left:50%; transform:translateX(-50%);
+    }
+    #projects.folder-browser-ready .project-library {
+      display:grid; grid-template-columns:minmax(210px,250px) minmax(0,1fr);
+      gap:22px; align-items:start;
+    }
+    .project-folders {
+      position:sticky; top:24px; padding:14px; min-width:0; z-index:1;
+      border:1px solid var(--border); border-radius:12px; background:var(--card);
+    }
+    .folder-menu-label {
+      margin:2px 6px 12px; color:var(--muted); font-size:11px; font-weight:650;
+      letter-spacing:1.1px; text-transform:uppercase;
+    }
+    .folder-tabs { display:grid; gap:7px; }
+    .folder-button {
+      display:grid; grid-template-columns:27px minmax(0,1fr) 22px; align-items:center; gap:10px;
+      min-height:61px; width:100%; padding:11px 9px; text-align:left;
+      border:1px solid transparent; border-radius:8px; background:transparent;
+      color:var(--muted); font-size:.78rem; line-height:1.4; font-weight:600; cursor:pointer;
+    }
+    .folder-button:hover { background:var(--hover); border-color:var(--border); color:var(--text); }
+    .folder-button[aria-selected="true"] { background:var(--badge); border-color:var(--badge-border); color:var(--text); }
+    .folder-button .folder-icon {
+      position:relative; display:block; align-self:center; width:27px; height:19px;
+      border:1.5px solid var(--green); border-radius:3px; margin-top:5px; background:var(--bg);
+    }
+    .folder-button .folder-icon::before {
+      content:""; position:absolute; width:12px; height:5px; left:0; top:-6px;
+      border:1.5px solid var(--green); border-bottom:0; background:var(--bg); border-radius:3px 3px 0 0;
+    }
+    .folder-button[aria-selected="true"] .folder-icon,
+    .folder-button[aria-selected="true"] .folder-icon::before { background:var(--green); }
+    .folder-name { min-width:0; overflow-wrap:anywhere; }
+    .folder-count { justify-self:end; color:var(--muted); font-size:.75rem; font-variant-numeric:tabular-nums; }
+    #projects.folder-browser-ready .project-grid { display:block; min-width:0; }
+    #projects.folder-browser-ready .project-category:not([hidden]) {
+      position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:stretch; min-width:0;
+    }
+    #projects.folder-browser-ready .project-category > #category-environment { position:absolute; top:0; left:0; }
+    .folder-heading-row {
+      grid-column:1/-1; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; min-width:0;
+    }
+    #projects.folder-browser-ready .folder-heading-row .category-heading { margin:0; min-width:0; }
+    .folder-back {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px;
+      padding:7px 12px; border:1px solid var(--border); border-radius:22px; background:var(--card);
+      color:var(--green); font-size:.75rem; font-weight:600; cursor:pointer; flex-shrink:0;
+    }
+    .folder-back:hover { background:var(--badge); border-color:var(--green); }
+    .folder-back-end { grid-column:1/-1; justify-self:start; margin-top:2px; }
+    #projects.folder-browser-ready .project-category > article { min-width:0; margin:0; }
+    #projects.folder-browser-ready .project-category:not(.is-reading) > article > .project-disclosure {
+      height:100%; padding:20px;
+    }
+    #projects.folder-browser-ready .project-category:not(.is-reading) > article:only-of-type { grid-column:1/-1; }
+    #projects.folder-browser-ready .project-category.is-reading > article:not(.active-project) { display:none; }
+    #projects.folder-browser-ready .project-category.is-reading > article.active-project { grid-column:1/-1; }
+    #projects.folder-browser-ready .growing-projects { width:min(100%,640px); margin:28px auto 0; }
+    @media(max-width:980px) {
+      #projects.folder-browser-ready .project-library { grid-template-columns:minmax(0,1fr); gap:20px; }
+      .project-folders { position:static; padding:11px; }
+      .folder-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .folder-button { min-height:65px; padding:9px; }
+    }
+    @media(max-width:620px) {
+      #projects.folder-browser-ready { width:100%; left:auto; transform:none; }
+      #projects.folder-browser-ready .project-category:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+      .folder-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .folder-button { grid-template-columns:22px minmax(0,1fr) 14px; gap:6px; min-height:72px; padding:8px 6px; font-size:.73rem; }
+      .folder-button .folder-icon { width:22px; height:16px; }
+      .folder-heading-row { flex-wrap:wrap; gap:4px; }
+      .folder-heading-row .category-heading { flex-basis:100%; }
+      #projects.folder-browser-ready .project-category:not(.is-reading) > article > .project-disclosure { padding:18px; }
+    }
+    @media(max-width:360px) {
+      .folder-tabs { grid-template-columns:minmax(0,1fr); }
+      .folder-button { min-height:55px; }
+    }
+    @media print {
+      #projects.folder-browser-ready { width:100%; left:auto; transform:none; }
+      #projects.folder-browser-ready .project-library { display:block; }
+      #projects .project-folders,#projects .folder-back { display:none!important; }
+      #projects.folder-browser-ready .project-category[hidden] { display:block!important; }
+      #projects.folder-browser-ready .project-category:not([hidden]) { display:block; }
+      #projects.folder-browser-ready .project-category.is-reading > article:not(.active-project) { display:block; }
+      #projects.folder-browser-ready .project-category > article { margin:0 0 12px; }
+    }
     /* Centre the original illustration within the portfolio column, cropping the blank LinkedIn area. */
     .portfolio-banner {
       display:block; position:relative; width:100%; margin:24px 0 0; overflow:hidden; pointer-events:none;
@@ -564,6 +654,11 @@
     </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
+      <div class="project-library">
+        <nav class="project-folders" id="project-folders" aria-label="Project folders" data-i18n-aria="folderMenu" hidden>
+          <p class="folder-menu-label" data-i18n="folderMenu">Project folders</p>
+          <div class="folder-tabs" role="tablist" aria-label="Project folders" data-i18n-aria="folderMenu" aria-orientation="vertical"></div>
+        </nav>
       <div class="project-grid">
         <section class="project-category" aria-labelledby="category-databases">
           <h3 class="category-heading" id="category-databases"><span data-i18n="sk_db">Data architecture and management</span></h3>
@@ -1139,6 +1234,7 @@
           </article>
         </section>
       </div>
+      </div>
       <section class="growing-projects" aria-labelledby="growing-title">
         <div class="field-sign" aria-hidden="true">
           <span class="field-furrows"></span><span class="field-sprout"></span><span class="field-sprout"></span>
@@ -1189,6 +1285,8 @@
     (() => {
       const translations = {
   "en": {
+    "folderMenu": "Project folders",
+    "folderBack": "Back to folder",
     "promptMethods": "Prompt engineering · Requirements definition · Result verification",
     "promptTools": "Generative AI · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, France",
@@ -1530,6 +1628,8 @@
     "almeriaPdfLabel": "Open the La Mojonera Looker Studio dashboard as a Spanish PDF in a new tab"
   },
   "fr": {
+    "folderMenu": "Dossiers de projets",
+    "folderBack": "Retour au dossier",
     "promptMethods": "Prompt engineering · Définition des consignes · Vérification des résultats",
     "promptTools": "IA générative · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, France",
@@ -1871,6 +1971,8 @@
     "almeriaPdfLabel": "Ouvrir le tableau de bord Looker Studio de La Mojonera, PDF en espagnol dans un nouvel onglet"
   },
   "es": {
+    "folderMenu": "Carpetas de proyectos",
+    "folderBack": "Volver a la carpeta",
     "promptMethods": "Prompt engineering · Definición de instrucciones · Verificación de resultados",
     "promptTools": "IA generativa · Python · Jupyter Notebook",
     "melonPlace": "Vaucluse, Francia",
@@ -2213,6 +2315,159 @@
   }
 };
 
+      // Folder explorer: progressive enhancement. The original project markup remains the source of truth.
+      const projectsRoot = document.getElementById('projects');
+      const projectLibrary = projectsRoot.querySelector('.project-library');
+      const folderNav = document.getElementById('project-folders');
+      const folderTabs = folderNav.querySelector('.folder-tabs');
+      const folderEntries = Array.from(projectLibrary.querySelectorAll('.project-grid > .project-category')).map(category => {
+        const heading = category.querySelector(':scope > .category-heading');
+        const label = heading.querySelector('[data-i18n]');
+        const items = Array.from(category.querySelectorAll(':scope > article')).map(article => ({
+          article, details: article.querySelector(':scope > details.project-disclosure')
+        })).filter(item => item.details);
+        return { category, heading, label, items };
+      });
+      const projectToFolder = new Map();
+      let activeFolder = null;
+      function makeBackButton(extraClass, folder) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'folder-back' + (extraClass ? ' ' + extraClass : '');
+        button.hidden = true;
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '←';
+        const label = document.createElement('span');
+        label.dataset.i18n = 'folderBack';
+        label.textContent = 'Back to folder';
+        button.append(arrow, label);
+        button.addEventListener('click', () => {
+          const previouslyOpen = folder.items.find(item => item.details.open);
+          closeFolderProjects(folder);
+          updateExplorerHash(folder.heading.id);
+          folder.heading.scrollIntoView({block: 'start'});
+          previouslyOpen?.details.querySelector(':scope > summary')?.focus({preventScroll:true});
+        });
+        return button;
+      }
+      function updateExplorerHash(id) {
+        try {
+          const hash = '#' + encodeURIComponent(id);
+          if (location.hash !== hash) history.replaceState(history.state, '', hash);
+        } catch (_) {}
+      }
+      function refreshReading(folder, openedPanel) {
+        const opened = openedPanel && openedPanel.open
+          ? folder.items.find(item => item.details === openedPanel)
+          : folder.items.find(item => item.details.open);
+        folder.items.forEach(item => {
+          if (opened && item !== opened && item.details.open) item.details.open = false;
+          item.article.classList.toggle('active-project', !!opened && item === opened);
+        });
+        const reading = !!opened;
+        folder.category.classList.toggle('is-reading', reading);
+        folder.back.hidden = !reading;
+        folder.backEnd.hidden = !reading;
+      }
+      function closeFolderProjects(folder) {
+        folder.items.forEach(item => { item.details.open = false; });
+        refreshReading(folder);
+      }
+      function selectFolder(folder, { reset = false, focus = false, scroll = false } = {}) {
+        if (activeFolder !== folder) {
+          if (activeFolder) closeFolderProjects(activeFolder);
+          activeFolder = folder;
+          folderEntries.forEach(entry => {
+            const selected = entry === folder;
+            entry.category.hidden = !selected;
+            entry.button.setAttribute('aria-selected', String(selected));
+            entry.button.tabIndex = selected ? 0 : -1;
+          });
+        }
+        if (reset) closeFolderProjects(folder);
+        if (focus) folder.button.focus({preventScroll:true});
+        if (scroll) {
+          const bounds = projectLibrary.getBoundingClientRect();
+          if (bounds.top < -40 || bounds.top > innerHeight - 80) projectLibrary.scrollIntoView({block:'start'});
+          else if (matchMedia('(max-width:980px)').matches && folder.heading.getBoundingClientRect().top > innerHeight - 80) {
+            folder.heading.scrollIntoView({block:'start'});
+          }
+        }
+      }
+      folderEntries.forEach((folder, index) => {
+        const { category, heading, label, items } = folder;
+        category.id = 'folder-panel-' + heading.id;
+        category.setAttribute('role','tabpanel');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = 'folder-tab-' + heading.id;
+        button.className = 'folder-button';
+        button.setAttribute('role','tab');
+        button.setAttribute('aria-controls',category.id);
+        button.setAttribute('aria-selected','false');
+        button.tabIndex = -1;
+        category.setAttribute('aria-labelledby',button.id);
+        const icon = document.createElement('span');
+        icon.className = 'folder-icon';
+        icon.setAttribute('aria-hidden','true');
+        const name = document.createElement('span');
+        name.className = 'folder-name';
+        name.dataset.i18n = label.dataset.i18n;
+        name.textContent = label.textContent;
+        const count = document.createElement('span');
+        count.className = 'folder-count';
+        count.textContent = String(items.length);
+        button.append(icon,name,count);
+        folder.button = button;
+        folderTabs.append(button);
+        const headingRow = document.createElement('div');
+        headingRow.className = 'folder-heading-row';
+        category.insertBefore(headingRow,heading);
+        folder.back = makeBackButton('',folder);
+        headingRow.append(heading,folder.back);
+        folder.backEnd = makeBackButton('folder-back-end',folder);
+        category.append(folder.backEnd);
+        button.addEventListener('click', () => {
+          selectFolder(folder,{reset:true,scroll:true});
+          updateExplorerHash(heading.id);
+        });
+        button.addEventListener('keydown', event => {
+          let next;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % folderEntries.length;
+          else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + folderEntries.length) % folderEntries.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = folderEntries.length - 1;
+          else return;
+          event.preventDefault();
+          const target = folderEntries[next];
+          selectFolder(target,{reset:true,focus:true,scroll:true});
+          updateExplorerHash(target.heading.id);
+        });
+        items.forEach(item => {
+          projectToFolder.set(item.details,folder);
+          const summary = item.details.querySelector(':scope > summary');
+          summary.addEventListener('click', () => {
+            requestAnimationFrame(() => {
+              const projectId = item.details.id || item.article.id;
+              updateExplorerHash(item.details.open && projectId ? projectId : heading.id);
+            });
+          });
+        });
+      });
+      if (folderEntries.length) {
+        folderNav.hidden = false;
+        projectsRoot.classList.add('folder-browser-ready');
+        selectFolder(folderEntries[0],{reset:true});
+      }
+      projectsRoot.addEventListener('toggle', event => {
+        const panel = event.target;
+        const folder = projectToFolder.get(panel);
+        if (!folder) return;
+        if (panel.open && activeFolder !== folder) selectFolder(folder);
+        refreshReading(folder,panel.open ? panel : undefined);
+      },true);
+
       // Preserve project opens that happen while the deferred analytics script is loading.
       const counterReady = new Promise(resolve => {
         document.addEventListener('DOMContentLoaded', resolve, {once: true});
@@ -2229,17 +2484,22 @@
         });
       }, true);
 
-      // Deep links open only the requested project; category links leave all cards closed.
+      // Deep links activate the right folder, then open a project only when one is requested.
       function revealLinkedProject(hash, scroll) {
         if (!hash || hash === '#') return;
         let id;
         try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return; }
         const target = document.getElementById(id);
         if (!target) return;
+        const folder = folderEntries.find(entry => entry.category.contains(target));
+        if (!folder) return;
         const panel = target.closest('details.project-disclosure') ||
           (target.matches('.project-category > article') ? target.querySelector(':scope > details.project-disclosure') : null);
-        if (!panel) return;
-        panel.open = true;
+        selectFolder(folder,{reset:!panel});
+        if (panel) {
+          panel.open = true;
+          refreshReading(folder,panel);
+        }
         if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
       }
       window.addEventListener('hashchange', () => revealLinkedProject(location.hash, true));
