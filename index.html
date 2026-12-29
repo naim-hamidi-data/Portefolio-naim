@@ -439,6 +439,24 @@
     @media(max-width:620px) { .melon-charts,.melon-workflow { grid-template-columns:minmax(0,1fr); } .melon-charts figure { padding:12px; } }
     @media(max-width:360px) { .melon-bar-row.with-group { grid-template-columns:1.7rem minmax(0,1fr) 1.6rem 1.6rem; } .melon-harvest-row { grid-template-columns:1.7rem minmax(0,1fr); } .melon-stacked { font-size:.53rem; } }
 
+    /* Transition from field notes to mapped data. Decoration stays clear of navigation. */
+    @media screen {
+      #skills > .section-heading {position:relative;display:grid;place-items:center;min-height:76px}
+      #skills > .section-heading::after {content:"";position:absolute;right:4%;bottom:3px;width:62px;height:65px;background:url("assets/field-notebook.webp") left bottom/227px 151px no-repeat;mix-blend-mode:multiply;opacity:.72;pointer-events:none}
+      #projects {position:relative;isolation:isolate;margin-top:0;padding:72px clamp(8px,2vw,24px) 25px;--gis-tint:color-mix(in srgb,var(--badge) 80%,var(--bg))}
+      #projects::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background:linear-gradient(to bottom,transparent,var(--gis-tint) 150px,var(--gis-tint) 92%,transparent)}
+      #projects > .section-heading {position:relative;min-height:85px;display:grid;place-items:center;margin-bottom:12px}
+      .gis-texture {position:absolute;inset:-40px 0 -12px;pointer-events:none;z-index:-1;overflow:hidden;mask-image:linear-gradient(transparent,black 28%,black 86%,transparent)}
+      .gis-texture i {position:absolute;display:block;background-repeat:no-repeat;filter:grayscale(.85);opacity:.43}
+      .gis-parcel {inset:0 auto 0 0;width:38%;background-image:url("assets/kmeans-rabanales.webp");background-size:190% auto;background-position:36% 50%;mask-image:linear-gradient(90deg,black,transparent)}
+      .gis-dashboard {right:0;top:3%;width:23%;height:90%;background:url("assets/looker-almeria-preview.png") 65% 40%/cover;mask-image:linear-gradient(90deg,transparent,black)}
+      .gis-chart {right:22%;bottom:0;width:18%;height:66%;background:url("assets/looker-olivar-preview.png") 89% 40%/220% auto;mask-image:radial-gradient(ellipse,black,transparent 76%)}
+      .gis-code {position:absolute;left:8%;bottom:7px;white-space:pre;color:var(--muted);opacity:.5;font:10px/1.35 monospace}
+      [data-theme="dark"] #skills > .section-heading::after {filter:invert(1);mix-blend-mode:screen}
+      [data-theme="dark"] .gis-texture i {opacity:.28}
+    }
+    @media(max-width:600px){#projects{padding:48px 0 16px}.gis-texture{inset:-26px 0 -8px}.gis-code{left:2%;font-size:8px}.gis-chart{right:13%;width:25%}}
+    @media print {.gis-texture{display:none}}
   </style>
   <link rel="stylesheet" href="assets/project-studies.css?v=58b2e46f">
   <style>
@@ -721,7 +739,6 @@
     <div class="mobile-drawing" aria-hidden="true"><div class="sketch drone"></div></div>
     <section class="study-skills" id="skills" aria-labelledby="skills-title">
       <div class="section-heading"><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
-      <p class="study-intro"><span data-i18n="skillsIntro">Data and digital skills for agriculture, food businesses and retail.</span></p>
       <div class="skills-tabs" role="tablist" aria-label="Skill areas" data-i18n-aria="skillsTabsLabel" hidden></div>
       <ul class="study-cards">
         <li><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
@@ -764,7 +781,9 @@
       <div class="study-tools" style="margin-top:16px;padding:12px 16px;border-left:3px solid var(--badge-border)"><b data-i18n="devEnvironment">Development environments and tools</b> Anaconda · Jupyter Notebook · Spyder · VS Code · GitHub</div>
     </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
+      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="gis-parcel"></i><i class="gis-dashboard"></i><i class="gis-chart"></i><code class="gis-code">SELECT station, AVG(temperature)
+FROM observations
+GROUP BY station</code></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-library">
         <nav class="project-folders" id="project-folders" aria-label="Project folders" data-i18n-aria="folderMenu" hidden>
           <p class="folder-menu-label" data-i18n="folderMenu">Project folders</p>
