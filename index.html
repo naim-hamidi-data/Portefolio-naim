@@ -541,6 +541,10 @@
       grid-column:1/-1; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; min-width:0;
     }
     #projects.folder-browser-ready .folder-heading-row .category-heading { margin:0; min-width:0; }
+    /* Keep category headings accessible and usable as navigation anchors, without repeating folder labels. */
+    #projects.folder-browser-ready .folder-heading-row .category-heading { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    #projects.folder-browser-ready .project-category:not(.is-reading) > .folder-heading-row { position:absolute; top:0; left:0; width:1px; height:1px; }
+    #projects.folder-browser-ready .project-category.is-reading > .folder-heading-row { justify-content:flex-end; }
     .folder-back {
       display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px;
       padding:7px 12px; border:1px solid var(--border); border-radius:22px; background:var(--card);
