@@ -453,8 +453,8 @@
       .gis-texture i {position:absolute;inset-block:0;width:29%;background-repeat:no-repeat;
         filter:grayscale(.85);opacity:.34;mask-image:radial-gradient(ellipse at center,black 16%,transparent 72%)}
       .gis-texture .gis-sql {left:2%;right:auto;width:29%;text-align:left;opacity:.46}
-      .gis-dashboard {right:0;background:url("assets/looker-almeria-preview.png") 65% 40%/cover}
-      .skill-graph {left:0;background:url("assets/looker-olivar-preview.png") 4% 37%/220% auto}
+      
+      .gis-texture .gis-python {left:2%;right:auto;width:29%;text-align:left}
       .gis-code {position:absolute;right:2%;top:50%;transform:translateY(-50%);width:26%;overflow:hidden;
         white-space:pre;color:var(--muted);opacity:.46;font:10px/1.5 monospace;
         mask-image:linear-gradient(90deg,transparent,black 8%,black 82%,transparent)}
@@ -743,7 +743,9 @@
 
     <div class="mobile-drawing" aria-hidden="true"><div class="sketch drone"></div></div>
     <section class="study-skills" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="skill-graph"></i><code class="gis-code">import pandas as pd
+      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><code class="gis-code gis-python">import geopandas as gpd
+fields = gpd.read_file(path)
+fields.to_crs(25830)</code><code class="gis-code">import pandas as pd
 from sklearn.cluster import KMeans</code></div><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
       <div class="skills-tabs" role="tablist" aria-label="Skill areas" data-i18n-aria="skillsTabsLabel" hidden></div>
       <ul class="study-cards">
@@ -789,7 +791,9 @@ from sklearn.cluster import KMeans</code></div><h2 id="skills-title" data-i18n="
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading"><div class="gis-texture" aria-hidden="true"><code class="gis-code gis-sql">SELECT station, AVG(eto)
 FROM agroclimate
-GROUP BY station;</code><i class="gis-dashboard"></i></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
+GROUP BY station;</code><code class="gis-code">SELECT year, SUM(rainfall)
+FROM agroclimate
+GROUP BY year;</code></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-library">
         <nav class="project-folders" id="project-folders" aria-label="Project folders" data-i18n-aria="folderMenu" hidden>
           <p class="folder-menu-label" data-i18n="folderMenu">Project folders</p>
