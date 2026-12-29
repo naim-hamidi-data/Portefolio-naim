@@ -452,7 +452,7 @@
       .gis-texture {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
       .gis-texture i {position:absolute;inset-block:0;width:29%;background-repeat:no-repeat;
         filter:grayscale(.85);opacity:.34;mask-image:radial-gradient(ellipse at center,black 16%,transparent 72%)}
-      .gis-parcel {left:0;background:url("assets/kmeans-rabanales.webp") 36% 50%/185% auto}
+      .gis-texture .gis-sql {left:2%;right:auto;width:29%;text-align:left;opacity:.46}
       .gis-dashboard {right:0;background:url("assets/looker-almeria-preview.png") 65% 40%/cover}
       .skill-graph {left:0;background:url("assets/looker-olivar-preview.png") 4% 37%/220% auto}
       .gis-code {position:absolute;right:2%;top:50%;transform:translateY(-50%);width:26%;overflow:hidden;
@@ -787,7 +787,9 @@ from sklearn.cluster import KMeans</code></div><h2 id="skills-title" data-i18n="
       <div class="study-tools" style="margin-top:16px;padding:12px 16px;border-left:3px solid var(--badge-border)"><b data-i18n="devEnvironment">Development environments and tools</b> Anaconda · Jupyter Notebook · Spyder · VS Code · GitHub</div>
     </section>
     <section class="projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><i class="gis-parcel"></i><i class="gis-dashboard"></i></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
+      <div class="section-heading"><div class="gis-texture" aria-hidden="true"><code class="gis-code gis-sql">SELECT station, AVG(eto)
+FROM agroclimate
+GROUP BY station;</code><i class="gis-dashboard"></i></div><h2 id="projects-title" data-i18n="projects">Selected projects</h2></div>
       <div class="project-library">
         <nav class="project-folders" id="project-folders" aria-label="Project folders" data-i18n-aria="folderMenu" hidden>
           <p class="folder-menu-label" data-i18n="folderMenu">Project folders</p>
